@@ -1,0 +1,45 @@
+/* Table — Figma Linha 23481:2117 (538x50: pad 8/0, borda inferior Stroke Neutral 150, células gap 16 pad 4), Table Container 19004:24037, Table Cell Variants 18983:23753. */
+.table { display: flex; flex-direction: column; font-family: var(--Family-Brand), sans-serif; color: var(--Text-Neutral-Neutral-800); }
+.table-row {
+  box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 8px 0; /* Figma: 8/0 e Celulas com gap 16 e pad 4 */
+  box-shadow: inset 0 -1px 0 var(--Stroke-Neutral-Neutral-150); /* stroke INSIDE: não altera a altura de 50 */
+}
+.table-row--secondary { background: var(--Background-Neutral-Overlay-Neutral-Overlay-50); }
+.table-row--selected { background: var(--Background-Primary-Overlay-Primary-Overlay-50); }
+.table-row--interactive { cursor: pointer; }
+.table-row:hover { background: var(--Background-Neutral-Overlay-Neutral-Overlay-50); }
+.table-row--secondary:hover { background: var(--Background-Neutral-Overlay-Neutral-Overlay-100); }
+.table-row--selected:hover { background: var(--Background-Primary-Overlay-Primary-Overlay-100); }
+.table-row:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: -2px; }
+
+.table-cell { box-sizing: border-box; display: flex; align-items: center; min-width: 0; padding: 4px; flex: 1 1 0; }
+.table-cell--fixed { flex: 0 0 auto; }
+.table-cell--end { justify-content: flex-end; }
+.table-cell--center { justify-content: center; }
+.table-cell__text { display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 40px; /* Figma Table Cell Variants: 88x40 */ }
+.table-cell__title { font-size: var(--Body-XS-Size); line-height: var(--Body-XS-Line); font-weight: var(--Weight-Regular); color: var(--Text-Neutral-Neutral-800); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.table-cell__description { font-size: var(--Body-XXS-Size); line-height: var(--Body-XXS-Line); font-weight: var(--Weight-Regular); color: var(--Text-Neutral-Neutral-500); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.table-cell__image { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; display: block; }
+
+/* Table Container: casca da célula (96x48, pad 4); Cell=Off+Background pinta a coluna; Cell=On mostra o título do switch */
+.table-container { box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; padding: 4px; min-width: 96px; }
+.table-container--background { background: var(--Background-Neutral-Overlay-Neutral-Overlay-50); }
+.table-container__caption { font-size: var(--Body-XXS-Size); line-height: var(--Body-XXS-Line); color: var(--Text-Neutral-Neutral-800); }
+/* Cell=On (Figma 88x66, altura fixa, space-between, sem padding): título no topo e célula de 40 no fundo */
+.table-container--captioned { padding: 0; min-width: 88px; min-height: 66px; justify-content: space-between; }
+
+/* Célula Dropdown (Figma 19485:621, 34x40) e menu Options (19485:1460): pad 4, gap 4, r12, stroke 1 inside; item 34 de altura, pad 8, gap 4, r8, texto 12/18 */
+.table-dropdown { position: relative; display: inline-flex; }
+.table-dropdown > .table-options { position: absolute; z-index: 30; top: 100%; right: 0; margin-top: 4px; }
+.table-options {
+  box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; padding: 4px; min-width: 115px; border-radius: 12px;
+  background: var(--Background-Neutral-Neutral-50); box-shadow: inset 0 0 0 1px var(--Stroke-Neutral-Neutral-150), 0 4px 12px var(--Shadow-Neutral-Overlay-Neutral-Overlay-100);
+  font-family: var(--Family-Brand), sans-serif;
+}
+.table-options__item {
+  box-sizing: border-box; appearance: none; margin: 0; border: 0; width: 100%; height: 34px; padding: 8px; border-radius: 8px; display: flex; align-items: center; gap: 4px;
+  background: transparent; color: var(--Text-Neutral-Neutral-900); font: inherit; font-size: var(--Body-XXS-Size); line-height: var(--Body-XXS-Line); text-align: left; cursor: pointer; white-space: nowrap;
+}
+.table-options__item:hover:not(:disabled) { background: var(--Background-Primary-Overlay-Primary-Overlay-100); }
+.table-options__item:disabled { color: var(--Text-Neutral-Neutral-500); cursor: default; }
+.table-options__item:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: -2px; }

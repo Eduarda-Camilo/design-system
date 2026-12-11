@@ -1,0 +1,14 @@
+// Gerado por scripts/generate-storybook.mjs.
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ComponentExample } from '../catalog';
+const meta = { title: 'Componentes/OutlineItem', tags: ['autodocs'], argTypes: {"level":{"description":"Figma: Nível 01–03.","table":{"type":{"summary":"1 | 2 | 3 | undefined"},"category":"Opcionais"}},"index":{"description":"Numeração (\"1.\", \"1.1.\"…).","table":{"type":{"summary":"ReactNode"},"category":"Opcionais"}},"children":{"description":"","table":{"type":{"summary":"ReactNode"},"category":"Obrigatórias"}},"selected":{"description":"Figma: Click (selecionado → mostra ações).","table":{"type":{"summary":"boolean | undefined"},"category":"Opcionais"}},"onSelectItem":{"description":"","table":{"type":{"summary":"(() => void) | undefined"},"category":"Opcionais"}},"actions":{"description":"Ações visíveis quando selecionado (padrão: nível 1 = move/add-sub/down/delete; demais = move/add-sub/down/up/delete).","table":{"type":{"summary":"OutlineAction[] | undefined"},"category":"Opcionais"}},"onAction":{"description":"","table":{"type":{"summary":"((action: OutlineAction) => void) | undefined"},"category":"Opcionais"}}}, render: (args) => <ComponentExample name="OutlineItem" overrides={args} /> } satisfies Meta;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Default_light: Story = { args: {}, globals: { theme: 'light' } };
+export const Selected_light: Story = { args: {"selected":true}, globals: { theme: 'light' } };
+export const Hover_light: Story = { globals: { theme: 'light' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) { const { userEvent } = await import('storybook/test'); await userEvent.hover(target); }; } };
+export const Focus_light: Story = { globals: { theme: 'light' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) target.focus(); } };
+export const Default_dark: Story = { args: {}, globals: { theme: 'dark' } };
+export const Selected_dark: Story = { args: {"selected":true}, globals: { theme: 'dark' } };
+export const Hover_dark: Story = { globals: { theme: 'dark' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) { const { userEvent } = await import('storybook/test'); await userEvent.hover(target); }; } };
+export const Focus_dark: Story = { globals: { theme: 'dark' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) target.focus(); } };

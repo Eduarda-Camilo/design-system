@@ -1,0 +1,177 @@
+[
+    {
+        "file":  "alertbox-integration.spec.cjs",
+        "title":  "AlertBox.css should NOT contain button visual styles",
+        "status":  "passed"
+    },
+    {
+        "file":  "alertbox-integration.spec.cjs",
+        "title":  "AlertBox HTML should import Button.css",
+        "status":  "passed"
+    },
+    {
+        "file":  "alertbox-integration.spec.cjs",
+        "title":  "AlertBox buttons should use correct Button classes",
+        "status":  "passed"
+    },
+    {
+        "file":  "alertbox-integration.spec.cjs",
+        "title":  "AlertBox buttons should inherit Button styles visually",
+        "status":  "passed"
+    },
+    {
+        "file":  "alertbox-integration.spec.cjs",
+        "title":  "AlertBox Subtle button should inherit Button styles",
+        "status":  "passed"
+    },
+    {
+        "file":  "alertbox-integration.spec.cjs",
+        "title":  "AlertBox Mobile buttons should use MD size",
+        "status":  "passed"
+    },
+    {
+        "file":  "alertbox-integration.spec.cjs",
+        "title":  "Dark mode: bot├Áes do AlertBox t├¬m os valores Figma do Button (dark)",
+        "status":  "passed"
+    },
+    {
+        "file":  "button-bindings.spec.cjs",
+        "title":  "sem cores literais em Button.css",
+        "status":  "passed"
+    },
+    {
+        "file":  "button-bindings.spec.cjs",
+        "title":  "toda var(--token) existe em dist/css ou ├® local --btn-*",
+        "status":  "passed"
+    },
+    {
+        "file":  "button-bindings.spec.cjs",
+        "title":  "├¡cone: data URI de Button.icons.css == bytes dos SVGs oficiais em assets/",
+        "status":  "passed"
+    },
+    {
+        "file":  "button-bindings.spec.cjs",
+        "title":  "callsites de texto do Button.html usam o slot de ├¡cone sem SVG inline",
+        "status":  "passed"
+    },
+    {
+        "file":  "button-ia-light-states.spec.cjs",
+        "title":  "Hover/Disable MD,SM,XS -\u003e Background/Neutral/Light; Click e LG -\u003e Text/Neutral/Light",
+        "status":  "passed"
+    },
+    {
+        "file":  "button-ia-light-states.spec.cjs",
+        "title":  "stroke 1.5px em LG e 1px em MD/SM/XS; gradiente de 6 stops do canto superior direito ao inferior esquerdo",
+        "status":  "passed"
+    },
+    {
+        "file":  "button-ia-light-states.spec.cjs",
+        "title":  "Hover: fill radial 20%; Click: fill linear 10% (4 stops); Disable: 4 stops sem fill",
+        "status":  "passed"
+    },
+    {
+        "file":  "button-ia-light-states.spec.cjs",
+        "title":  "nenhum \u003cbutton class=\"btn ...\"\u003e com style inline; estados via .is-hover/.is-active",
+        "status":  "passed"
+    },
+    {
+        "file":  "button-ia-light-states.spec.cjs",
+        "title":  ".is-hover/.is-active resolvem para o mesmo computed de :hover/:active (sem duplicar apar├¬ncia)",
+        "status":  "passed"
+    },
+    {
+        "file":  "button-theme-values.spec.cjs",
+        "title":  "todas as variantes/estados (sem IA) conferem com o Figma (light)",
+        "status":  "passed"
+    },
+    {
+        "file":  "button-theme-values.spec.cjs",
+        "title":  "todas as variantes/estados (sem IA) conferem com o Figma (dark)",
+        "status":  "passed"
+    },
+    {
+        "file":  "button-theme-values.spec.cjs",
+        "title":  "letter-spacing do Button vem dos tokens Body*/Tracking (0) por tamanho",
+        "status":  "passed"
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "Button Filled deve ter cores corretas em Light Mode",
+        "status":  "passed"
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "Button Filled deve ter cores corretas em Dark Mode",
+        "status":  "passed"
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "Button Subtle deve ter cores corretas em Light Mode",
+        "status":  "passed"
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "Button Subtle deve ter cor de texto diferente em Dark Mode",
+        "status":  "passed"
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "Button Light deve ter fundo e texto corretos em Light Mode",
+        "status":  "passed"
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "Button Light deve mudar em Dark Mode",
+        "status":  "passed"
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "Button Outline deve ter borda correta em Light Mode",
+        "status":  "passed"
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "AlertBox Filled Button deve ter cores corretas em Light Mode",
+        "status":  "passed"
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "AlertBox Subtle Button deve ter cores corretas em ambos os temas",
+        "status":  "passed"
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "Background-Primary-Primary-700 deve ser igual em ambos os temas",
+        "status":  "passed"
+    },
+    {
+        "file":  "verifier-behavior.spec.cjs",
+        "title":  "Verificador deve retornar PASS quando tudo est├í correto",
+        "status":  "passed"
+    },
+    {
+        "file":  "verifier-behavior.spec.cjs",
+        "title":  "Verificador deve considerar tokens.incorrect no status",
+        "status":  "passed"
+    },
+    {
+        "file":  "verifier-behavior.spec.cjs",
+        "title":  "Verificador deve identificar tokens CSS faltando",
+        "status":  "passed"
+    },
+    {
+        "file":  "verifier-behavior.spec.cjs",
+        "title":  "Verificador deve validar dimens├Áes dos tamanhos",
+        "status":  "passed"
+    },
+    {
+        "file":  "visual-comparison.spec.cjs",
+        "title":  "Captura Button Filled SM Default - Light Mode",
+        "status":  "passed"
+    },
+    {
+        "file":  "visual-comparison.spec.cjs",
+        "title":  "Compara├º├úo de propriedades Filled SM",
+        "status":  "passed"
+    }
+]

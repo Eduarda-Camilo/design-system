@@ -1,0 +1,44 @@
+{
+  "linux": {
+    "button:light": {
+      "maxPct": 12,
+      "maxDim": 0
+    },
+    "button:dark": {
+      "maxPct": 13,
+      "maxDim": 0
+    },
+    "action-icon:light": {
+      "maxPct": 9,
+      "maxDim": 0
+    },
+    "action-icon:dark": {
+      "maxPct": 9,
+      "maxDim": 0
+    },
+    "checkbox:light": {
+      "maxPct": 12,
+      "maxDim": 0
+    },
+    "checkbox:dark": {
+      "maxPct": 12,
+      "maxDim": 0
+    },
+    "tags:light": {
+      "maxPct": 3,
+      "maxDim": 0
+    },
+    "tags:dark": {
+      "maxPct": 4,
+      "maxDim": 0
+    },
+    "avatar:light": {
+      "maxPct": 4,
+      "maxDim": 0
+    },
+    "avatar:dark": {
+      "maxPct": 3,
+      "maxDim": 0
+    }
+  }
+}

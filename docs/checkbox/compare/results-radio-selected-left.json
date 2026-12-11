@@ -1,0 +1,28 @@
+[
+  {
+    "theme": "light",
+    "id": "8189:4069",
+    "variant": "Radio buttons",
+    "state": "Selected",
+    "side": "Left",
+    "figmaSize": "114x28",
+    "codeSize": "114.00x28",
+    "dW": 0,
+    "meanAbsDiff": 15.471,
+    "pctOverTol": 16.07,
+    "strip": "docs/checkbox/compare/light/R_Selected_Left_8189-4069.png"
+  },
+  {
+    "theme": "dark",
+    "id": "25405:6030",
+    "variant": "Radio buttons",
+    "state": "Selected",
+    "side": "Left",
+    "figmaSize": "114x28",
+    "codeSize": "114.00x28",
+    "dW": 0,
+    "meanAbsDiff": 17.293,
+    "pctOverTol": 15.73,
+    "strip": "docs/checkbox/compare/dark/R_Selected_Left_25405-6030.png"
+  }
+]

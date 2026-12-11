@@ -1,0 +1,19 @@
+/* Breadcrumbs — Figma 94:7170 (12/18) e variante pequena 25022:464 (10/14). Texto Default 700/Regular; Hover 950/SemiBold; Click (atual) 950/Bold. */
+.breadcrumbs { font-family: var(--Family-Brand), sans-serif; }
+.breadcrumbs__list { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.breadcrumbs__item { display: flex; align-items: center; gap: 4px; }
+.breadcrumbs__text {
+  display: inline-flex; align-items: center; justify-content: center; font: inherit; margin: 0; padding: 0; border: 0; background: transparent;
+  text-decoration: none; cursor: pointer; font-weight: var(--Weight-Regular); color: var(--Text-Neutral-Neutral-700);
+}
+.breadcrumbs--md .breadcrumbs__text, .breadcrumbs--md .breadcrumbs__ellipsis { font-size: var(--Body-XXS-Size); line-height: var(--Body-XXS-Line); }
+.breadcrumbs--sm .breadcrumbs__text, .breadcrumbs--sm .breadcrumbs__ellipsis { font-size: var(--Caption-XXXS-Size); line-height: var(--Caption-XXXS-Line); }
+.breadcrumbs--md .breadcrumbs__ellipsis { line-height: 14px; font-size: 10px; } /* Figma: "..." 10/14 */
+.breadcrumbs__text:hover { font-weight: var(--Weight-Semibold); color: var(--Text-Neutral-Neutral-950); }
+.breadcrumbs__text:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: 2px; border-radius: 2px; }
+.breadcrumbs__text[aria-current='page'] { font-weight: var(--Weight-Bold); color: var(--Text-Neutral-Neutral-950); cursor: default; }
+.breadcrumbs__ellipsis { color: var(--Text-Neutral-Neutral-700); font-weight: var(--Weight-Regular); }
+.breadcrumbs__sep { width: 12px; height: 12px; flex-shrink: 0; color: var(--Text-Neutral-Neutral-700); background-color: currentColor;
+  -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+/* Figma 94:7171: o item "..." é uma instância 12×14 (texto 8px centrado), não 8px. */
+.breadcrumbs__ellipsis { padding: 0 2px; }

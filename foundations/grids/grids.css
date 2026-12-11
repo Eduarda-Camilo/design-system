@@ -1,0 +1,292 @@
+/* ============================================
+   SENAI BR Design System - Grid System
+   Foundation: Responsive Layout Grid
+   ============================================ */
+
+:root {
+  /* Grid Tokens - Mobile (375px) */
+  --grid-mobile-columns: 4;
+  --grid-mobile-gutter: 12px;
+  --grid-mobile-margin: 16px;
+
+  /* Grid Tokens - Tablet (1280px) */
+  --grid-tablet-columns: 8;
+  --grid-tablet-gutter: 24px;
+  --grid-tablet-margin: 24px;
+
+  /* Grid Tokens - Notebook (1440px) */
+  --grid-notebook-columns: 12;
+  --grid-notebook-gutter: 24px;
+  --grid-notebook-margin: 48px;
+
+  /* Grid Tokens - Desktop (1920px) */
+  --grid-desktop-columns: 12;
+  --grid-desktop-gutter: 24px;
+  --grid-desktop-margin: 48px;
+}
+
+/* ============================================
+   Grid Container System
+   ============================================ */
+
+.grid-container {
+  width: 100%;
+  margin: 0 auto;
+  padding-left: var(--grid-mobile-margin);
+  padding-right: var(--grid-mobile-margin);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .grid-container {
+    padding-left: var(--grid-tablet-margin);
+    padding-right: var(--grid-tablet-margin);
+  }
+}
+
+/* Notebook */
+@media (min-width: 1280px) {
+  .grid-container {
+    padding-left: var(--grid-notebook-margin);
+    padding-right: var(--grid-notebook-margin);
+  }
+}
+
+/* Desktop */
+@media (min-width: 1440px) {
+  .grid-container {
+    padding-left: var(--grid-desktop-margin);
+    padding-right: var(--grid-desktop-margin);
+  }
+}
+
+/* Grid Row */
+.grid-row {
+  display: grid;
+  gap: var(--grid-mobile-gutter);
+  grid-template-columns: repeat(var(--grid-mobile-columns), 1fr);
+}
+
+@media (min-width: 768px) {
+  .grid-row {
+    gap: var(--grid-tablet-gutter);
+    grid-template-columns: repeat(var(--grid-tablet-columns), 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .grid-row {
+    gap: var(--grid-notebook-gutter);
+    grid-template-columns: repeat(var(--grid-notebook-columns), 1fr);
+  }
+}
+
+@media (min-width: 1440px) {
+  .grid-row {
+    gap: var(--grid-desktop-gutter);
+    grid-template-columns: repeat(var(--grid-desktop-columns), 1fr);
+  }
+}
+
+/* Column Spans - Mobile (4 columns) */
+.col-1 { grid-column: span 1; }
+.col-2 { grid-column: span 2; }
+.col-3 { grid-column: span 3; }
+.col-4 { grid-column: span 4; }
+
+/* Column Spans - Tablet (8 columns) */
+@media (min-width: 768px) {
+  .col-md-1 { grid-column: span 1; }
+  .col-md-2 { grid-column: span 2; }
+  .col-md-3 { grid-column: span 3; }
+  .col-md-4 { grid-column: span 4; }
+  .col-md-5 { grid-column: span 5; }
+  .col-md-6 { grid-column: span 6; }
+  .col-md-7 { grid-column: span 7; }
+  .col-md-8 { grid-column: span 8; }
+}
+
+/* Column Spans - Notebook/Desktop (12 columns) */
+@media (min-width: 1280px) {
+  .col-lg-1 { grid-column: span 1; }
+  .col-lg-2 { grid-column: span 2; }
+  .col-lg-3 { grid-column: span 3; }
+  .col-lg-4 { grid-column: span 4; }
+  .col-lg-5 { grid-column: span 5; }
+  .col-lg-6 { grid-column: span 6; }
+  .col-lg-7 { grid-column: span 7; }
+  .col-lg-8 { grid-column: span 8; }
+  .col-lg-9 { grid-column: span 9; }
+  .col-lg-10 { grid-column: span 10; }
+  .col-lg-11 { grid-column: span 11; }
+  .col-lg-12 { grid-column: span 12; }
+}
+
+/* ============================================
+   Grid Documentation Styles
+   ============================================ */
+
+.grids-container {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding: 64px;
+  background: #222728;
+  min-height: 100vh;
+}
+
+.grids-header {
+  margin-bottom: 0;
+}
+
+.grids-header .subtitle {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  color: #CBD4D6;
+  margin: 0 0 16px 0;
+}
+
+.grids-header h1 {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 64px;
+  color: #FFFFFF;
+  margin: 0 0 24px 0;
+}
+
+.grids-header .description {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  color: #CBD4D6;
+  margin: 0;
+  max-width: 1000px;
+}
+
+/* Grid Specification Section */
+.grid-spec-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.grid-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.grid-spec-table th,
+.grid-spec-table td {
+  padding: 8px 16px;
+  text-align: left;
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.grid-spec-table th {
+  color: #CBD4D6;
+  font-weight: 400;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.grid-spec-table td {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.grid-spec-table tr:nth-child(odd) td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Grid Preview */
+.grid-preview {
+  position: relative;
+  background: #2A2F30;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.grid-preview--mobile {
+  width: 375px;
+  height: 300px;
+}
+
+.grid-preview--tablet {
+  width: 100%;
+  max-width: 800px;
+  height: 300px;
+}
+
+.grid-preview--notebook {
+  width: 100%;
+  max-width: 1000px;
+  height: 300px;
+}
+
+.grid-preview--desktop {
+  width: 100%;
+  height: 300px;
+}
+
+.grid-preview-columns {
+  display: flex;
+  height: 100%;
+  padding: var(--preview-margin, 16px);
+  gap: var(--preview-gutter, 12px);
+}
+
+.grid-preview-column {
+  flex: 1;
+  background: rgba(18, 40, 89, 0.3);
+  border-radius: 4px;
+}
+
+.grid-preview-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+
+.grid-preview-specs {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #CBD4D6;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+/* Footer */
+.grids-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 32px;
+  border-top: 1px solid #3A3F40;
+}
+
+.grids-footer .logo {
+  color: #FFFFFF;
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.grids-footer .label {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 14px;
+  color: #CBD4D6;
+}

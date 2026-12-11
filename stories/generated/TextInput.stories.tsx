@@ -1,0 +1,24 @@
+// Gerado por scripts/generate-storybook.mjs.
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ComponentExample } from '../catalog';
+const meta = { title: 'Componentes/TextInput', tags: ['autodocs'], argTypes: {"size":{"description":"Figma: Size.","table":{"type":{"summary":"\"lg\" | \"md\" | \"sm\" | \"xs\" | undefined"},"category":"Opcionais"}},"label":{"description":"","table":{"type":{"summary":"ReactNode"},"category":"Opcionais"}},"required":{"description":"","table":{"type":{"summary":"boolean | undefined"},"category":"Opcionais"}},"help":{"description":"","table":{"type":{"summary":"boolean | undefined"},"category":"Opcionais"}},"icon":{"description":"Ícone opcional no fim do campo.","table":{"type":{"summary":"ElementType | undefined"},"category":"Opcionais"}},"error":{"description":"","table":{"type":{"summary":"boolean | undefined"},"category":"Opcionais"}},"success":{"description":"Figma: State = Sucess.","table":{"type":{"summary":"boolean | undefined"},"category":"Opcionais"}},"message":{"description":"","table":{"type":{"summary":"ReactNode"},"category":"Opcionais"}},"rowClassName":{"description":"","table":{"type":{"summary":"string | undefined"},"category":"Opcionais"}}}, render: (args) => <ComponentExample name="TextInput" overrides={args} /> } satisfies Meta;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Default_light: Story = { args: {}, globals: { theme: 'light' } };
+export const size_lg_light: Story = { args: {"size":"lg"}, globals: { theme: 'light' } };
+export const size_md_light: Story = { args: {"size":"md"}, globals: { theme: 'light' } };
+export const size_sm_light: Story = { args: {"size":"sm"}, globals: { theme: 'light' } };
+export const size_xs_light: Story = { args: {"size":"xs"}, globals: { theme: 'light' } };
+export const Disabled_light: Story = { args: {"disabled":true}, globals: { theme: 'light' } };
+export const Error_light: Story = { args: {"error":true,"message":"Revise este campo."}, globals: { theme: 'light' } };
+export const Hover_light: Story = { globals: { theme: 'light' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) { const { userEvent } = await import('storybook/test'); await userEvent.hover(target); }; } };
+export const Focus_light: Story = { globals: { theme: 'light' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) target.focus(); } };
+export const Default_dark: Story = { args: {}, globals: { theme: 'dark' } };
+export const size_lg_dark: Story = { args: {"size":"lg"}, globals: { theme: 'dark' } };
+export const size_md_dark: Story = { args: {"size":"md"}, globals: { theme: 'dark' } };
+export const size_sm_dark: Story = { args: {"size":"sm"}, globals: { theme: 'dark' } };
+export const size_xs_dark: Story = { args: {"size":"xs"}, globals: { theme: 'dark' } };
+export const Disabled_dark: Story = { args: {"disabled":true}, globals: { theme: 'dark' } };
+export const Error_dark: Story = { args: {"error":true,"message":"Revise este campo."}, globals: { theme: 'dark' } };
+export const Hover_dark: Story = { globals: { theme: 'dark' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) { const { userEvent } = await import('storybook/test'); await userEvent.hover(target); }; } };
+export const Focus_dark: Story = { globals: { theme: 'dark' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) target.focus(); } };

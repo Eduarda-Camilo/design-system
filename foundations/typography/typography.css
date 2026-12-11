@@ -1,0 +1,268 @@
+/**
+ * Typography - Design System SENAI BR
+ * Página de documentação da tipografia do sistema
+ */
+
+/* ===========================================
+   PAGE LAYOUT
+   =========================================== */
+.typography-page {
+  font-family: var(--Family-Brand), 'Open Sans', sans-serif;
+  background-color: var(--Background-Neutral-Neutral-50);
+  color: var(--Text-Neutral-Neutral-950);
+  min-height: 100vh;
+}
+
+.typography-page__body {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+/* ===========================================
+   HEADER
+   =========================================== */
+.typography-page__header {
+  margin-bottom: 48px;
+}
+
+.typography-page__subtitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.typography-page__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--Background-Primary-Primary-600);
+}
+
+.typography-page__subtitle-text {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--Text-Neutral-Neutral-700);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.typography-page__title {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--Text-Neutral-Neutral-950);
+  margin: 0;
+}
+
+/* ===========================================
+   TYPOGRAPHY ROW
+   =========================================== */
+.typography-row {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--Stroke-Neutral-Neutral-150);
+}
+
+.typography-row:last-child {
+  border-bottom: none;
+}
+
+/* ===========================================
+   NAME & DATA COLUMN
+   =========================================== */
+.typography-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.typography-row__name {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--Text-Neutral-Neutral-950);
+  margin: 0;
+}
+
+.typography-row__data {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.typography-row__data-item {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--Text-Neutral-Neutral-700);
+}
+
+.typography-row__data-label {
+  color: var(--Text-Neutral-Neutral-500);
+  min-width: 80px;
+}
+
+.typography-row__data-value {
+  font-weight: 500;
+  color: var(--Text-Neutral-Neutral-900);
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* Token name */
+.typography-row__token {
+  display: inline-block;
+  padding: 4px 8px;
+  background-color: var(--Background-Neutral-Overlay-Neutral-Overlay-100);
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  color: var(--Text-Neutral-Neutral-700);
+  margin-top: 8px;
+}
+
+/* ===========================================
+   EXAMPLES COLUMN
+   =========================================== */
+.typography-row__examples {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.typography-example {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.typography-example__label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--Text-Neutral-Neutral-700);
+}
+
+.typography-example__text {
+  color: var(--Text-Neutral-Neutral-950);
+  word-break: break-word;
+}
+
+/* Weight variants */
+.typography-example__text--regular {
+  font-weight: 400;
+}
+
+.typography-example__text--medium {
+  font-weight: 500;
+}
+
+.typography-example__text--semibold {
+  font-weight: 600;
+}
+
+.typography-example__text--bold {
+  font-weight: 700;
+}
+
+/* ===========================================
+   SCALE PREVIEW
+   =========================================== */
+.scale-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  background-color: var(--Background-Neutral-Overlay-Neutral-Overlay-50);
+  border-radius: 16px;
+  margin-bottom: 48px;
+}
+
+.scale-preview__title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--Text-Neutral-Neutral-900);
+  margin-bottom: 16px;
+}
+
+.scale-preview__item {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.scale-preview__name {
+  min-width: 140px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--Text-Neutral-Neutral-500);
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+.scale-preview__sample {
+  color: var(--Text-Neutral-Neutral-950);
+}
+
+/* ===========================================
+   FOOTER
+   =========================================== */
+.typography-page__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 0;
+  margin-top: 48px;
+  border-top: 1px solid var(--Stroke-Neutral-Neutral-150);
+}
+
+.typography-page__footer-text {
+  font-size: 14px;
+  color: var(--Text-Neutral-Neutral-600);
+}
+
+/* ===========================================
+   RESPONSIVE
+   =========================================== */
+@media (max-width: 1024px) {
+  .typography-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .typography-row__examples {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .typography-page__title {
+    font-size: 32px;
+  }
+}
+
+/* ===========================================
+   THEME TOGGLE
+   =========================================== */
+.theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--Background-Neutral-Neutral-50);
+  border: 1px solid var(--Stroke-Neutral-Neutral-200);
+  border-radius: 24px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--Text-Neutral-Neutral-700);
+  font-family: inherit;
+}
+
+.theme-toggle:hover {
+  background: var(--Background-Neutral-Overlay-Neutral-Overlay-100);
+}

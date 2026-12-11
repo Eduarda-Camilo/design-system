@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Viz - Design System SENAI BR</title>
+  
+  <!-- Tokens do Design System -->
+  <link rel="stylesheet" href="../../dist/css/primitives.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-light.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-dark.css">
+  <link rel="stylesheet" href="../../dist/css/size.css">
+  <link rel="stylesheet" href="../../dist/css/typography.css">
+  
+  <!-- Componente Data Viz -->
+  <link rel="stylesheet" href="DataViz.css">
+  
+  <!-- Google Fonts - Open Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: var(--Family-Brand), 'Open Sans', sans-serif;
+      background-color: var(--Background-Neutral-Neutral-50);
+      color: var(--Text-Neutral-Neutral-950);
+      padding: 32px;
+      transition: background-color 0.3s, color 0.3s;
+      min-height: 100vh;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--Stroke-Neutral-Neutral-200);
+    }
+    
+    .header h1 {
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--Text-Neutral-Neutral-950);
+    }
+    
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .toggle-btn {
+      padding: 8px 16px;
+      background: var(--Background-Primary-Primary-600);
+      color: var(--Text-Neutral-Light);
+      border: none;
+      border-radius: var(--Corner-XXS);
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .current-mode {
+      font-size: 14px;
+      padding: 4px 12px;
+      background: var(--Background-Primary-Overlay-Primary-Overlay-100);
+      color: var(--Text-Primary-Primary-700);
+      border-radius: 20px;
+    }
+    
+    .section {
+      margin-bottom: 48px;
+    }
+    
+    .section-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--Text-Neutral-Neutral-950);
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--Background-Primary-Primary-600);
+      display: inline-block;
+    }
+    
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 24px;
+    }
+    
+    .divider {
+      height: 1px;
+      background: var(--Stroke-Neutral-Neutral-200);
+      margin: 48px 0;
+    }
+    
+    .info-box {
+      margin-top: 48px;
+      padding: 24px;
+      background: var(--Background-Neutral-Neutral-100);
+      border-radius: var(--Corner-XS);
+      border-left: 4px solid var(--Background-Primary-Primary-600);
+    }
+    
+    .info-box h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: var(--Text-Neutral-Neutral-950);
+    }
+    
+    .info-box p {
+      font-size: 14px;
+      color: var(--Text-Neutral-Neutral-700);
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    
+    .info-box code {
+      background: var(--Background-Neutral-Overlay-Neutral-Overlay-200);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+    
+    .color-palette {
+      display: flex;
+      gap: 8px;
+      margin: 16px 0;
+    }
+    
+    .color-swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: white;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📊 Data Viz Components</h1>
+    <div class="theme-toggle">
+      <span class="current-mode" id="currentMode">Light Mode</span>
+      <button class="toggle-btn" onclick="toggleTheme()">Toggle Dark Mode</button>
+    </div>
+  </div>
+
+  <!-- PALETA DE CORES -->
+  <div class="section">
+    <h2 class="section-title">Paleta de Cores para Gráficos</h2>
+    <div class="color-palette">
+      <div class="color-swatch" style="background-color: var(--Dashboard-Primary-Primary-600);">600</div>
+      <div class="color-swatch" style="background-color: var(--Dashboard-Primary-Primary-500);">500</div>
+      <div class="color-swatch" style="background-color: var(--Dashboard-Primary-Primary-400);">400</div>
+      <div class="color-swatch" style="background-color: var(--Dashboard-Primary-Primary-300);">300</div>
+      <div class="color-swatch" style="background-color: var(--Dashboard-Primary-Primary-200); color: #333;">200</div>
+      <div class="color-swatch" style="background-color: var(--Dashboard-Primary-Primary-900);">900</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- GRÁFICO DE BARRAS VERTICAL -->
+  <div class="section">
+    <h2 class="section-title">Gráfico de Barras (Vertical)</h2>
+    
+    <div class="component-grid">
+      <!-- 4 Barras -->
+      <div class="dataviz-card">
+        <div class="dataviz-card__header">
+          <div>
+            <h3 class="dataviz-card__title">Vendas por Trimestre</h3>
+            <p class="dataviz-card__subtitle">Comparativo anual</p>
+          </div>
+        </div>
+        <div class="dataviz-card__body">
+          <div class="dataviz-bar-chart">
+            <div class="dataviz-bar-chart__container">
+              <div class="dataviz-bar-chart__group">
+                <div class="dataviz-bar dataviz-bar--1" style="height: 80%;"></div>
+                <div class="dataviz-bar dataviz-bar--2" style="height: 60%;"></div>
+                <div class="dataviz-bar dataviz-bar--3" style="height: 90%;"></div>
+                <div class="dataviz-bar dataviz-bar--4" style="height: 45%;"></div>
+              </div>
+              <div class="dataviz-bar-chart__group">
+                <div class="dataviz-bar dataviz-bar--1" style="height: 70%;"></div>
+                <div class="dataviz-bar dataviz-bar--2" style="height: 85%;"></div>
+                <div class="dataviz-bar dataviz-bar--3" style="height: 55%;"></div>
+                <div class="dataviz-bar dataviz-bar--4" style="height: 75%;"></div>
+              </div>
+              <div class="dataviz-bar-chart__group">
+                <div class="dataviz-bar dataviz-bar--1" style="height: 95%;"></div>
+                <div class="dataviz-bar dataviz-bar--2" style="height: 65%;"></div>
+                <div class="dataviz-bar dataviz-bar--3" style="height: 80%;"></div>
+                <div class="dataviz-bar dataviz-bar--4" style="height: 50%;"></div>
+              </div>
+            </div>
+            <div class="dataviz-bar-chart__labels">
+              <span class="dataviz-bar-chart__label">Jan</span>
+              <span class="dataviz-bar-chart__label">Fev</span>
+              <span class="dataviz-bar-chart__label">Mar</span>
+            </div>
+          </div>
+          <div class="dataviz-legend">
+            <div class="dataviz-legend__item">
+              <span class="dataviz-legend__color dataviz-legend__color--1"></span>
+              <span class="dataviz-legend__label">Produto A</span>
+            </div>
+            <div class="dataviz-legend__item">
+              <span class="dataviz-legend__color dataviz-legend__color--2"></span>
+              <span class="dataviz-legend__label">Produto B</span>
+            </div>
+            <div class="dataviz-legend__item">
+              <span class="dataviz-legend__color dataviz-legend__color--3"></span>
+              <span class="dataviz-legend__label">Produto C</span>
+            </div>
+            <div class="dataviz-legend__item">
+              <span class="dataviz-legend__color dataviz-legend__color--4"></span>
+              <span class="dataviz-legend__label">Produto D</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 2 Barras -->
+      <div class="dataviz-card">
+        <div class="dataviz-card__header">
+          <div>
+            <h3 class="dataviz-card__title">Comparativo de Metas</h3>
+            <p class="dataviz-card__subtitle">Realizado vs Previsto</p>
+          </div>
+        </div>
+        <div class="dataviz-card__body">
+          <div class="dataviz-bar-chart">
+            <div class="dataviz-bar-chart__container">
+              <div class="dataviz-bar-chart__group">
+                <div class="dataviz-bar dataviz-bar--1" style="height: 85%;"></div>
+                <div class="dataviz-bar dataviz-bar--3" style="height: 70%;"></div>
+              </div>
+              <div class="dataviz-bar-chart__group">
+                <div class="dataviz-bar dataviz-bar--1" style="height: 65%;"></div>
+                <div class="dataviz-bar dataviz-bar--3" style="height: 80%;"></div>
+              </div>
+              <div class="dataviz-bar-chart__group">
+                <div class="dataviz-bar dataviz-bar--1" style="height: 95%;"></div>
+                <div class="dataviz-bar dataviz-bar--3" style="height: 90%;"></div>
+              </div>
+              <div class="dataviz-bar-chart__group">
+                <div class="dataviz-bar dataviz-bar--1" style="height: 75%;"></div>
+                <div class="dataviz-bar dataviz-bar--3" style="height: 85%;"></div>
+              </div>
+            </div>
+            <div class="dataviz-bar-chart__labels">
+              <span class="dataviz-bar-chart__label">Q1</span>
+              <span class="dataviz-bar-chart__label">Q2</span>
+              <span class="dataviz-bar-chart__label">Q3</span>
+              <span class="dataviz-bar-chart__label">Q4</span>
+            </div>
+          </div>
+          <div class="dataviz-legend">
+            <div class="dataviz-legend__item">
+              <span class="dataviz-legend__color dataviz-legend__color--1"></span>
+              <span class="dataviz-legend__label">Realizado</span>
+            </div>
+            <div class="dataviz-legend__item">
+              <span class="dataviz-legend__color dataviz-legend__color--3"></span>
+              <span class="dataviz-legend__label">Previsto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- GRÁFICO DE BARRAS HORIZONTAL -->
+  <div class="section">
+    <h2 class="section-title">Gráfico de Barras (Horizontal)</h2>
+    
+    <div class="component-grid">
+      <div class="dataviz-card">
+        <div class="dataviz-card__header">
+          <div>
+            <h3 class="dataviz-card__title">Top 5 Cursos</h3>
+            <p class="dataviz-card__subtitle">Por número de matrículas</p>
+          </div>
+        </div>
+        <div class="dataviz-card__body">
+          <div class="dataviz-bar-chart dataviz-bar-chart--horizontal">
+            <div class="dataviz-bar-chart__container">
+              <div class="dataviz-bar-chart__row">
+                <span class="dataviz-bar-chart__row-label">Mecânica</span>
+                <div class="dataviz-bar dataviz-bar--1" style="width: 90%;"></div>
+                <span class="dataviz-bar-chart__row-value">1.250</span>
+              </div>
+              <div class="dataviz-bar-chart__row">
+                <span class="dataviz-bar-chart__row-label">Elétrica</span>
+                <div class="dataviz-bar dataviz-bar--1" style="width: 75%;"></div>
+                <span class="dataviz-bar-chart__row-value">980</span>
+              </div>
+              <div class="dataviz-bar-chart__row">
+                <span class="dataviz-bar-chart__row-label">TI</span>
+                <div class="dataviz-bar dataviz-bar--1" style="width: 65%;"></div>
+                <span class="dataviz-bar-chart__row-value">850</span>
+              </div>
+              <div class="dataviz-bar-chart__row">
+                <span class="dataviz-bar-chart__row-label">Logística</span>
+                <div class="dataviz-bar dataviz-bar--1" style="width: 50%;"></div>
+                <span class="dataviz-bar-chart__row-value">620</span>
+              </div>
+              <div class="dataviz-bar-chart__row">
+                <span class="dataviz-bar-chart__row-label">Química</span>
+                <div class="dataviz-bar dataviz-bar--1" style="width: 35%;"></div>
+                <span class="dataviz-bar-chart__row-value">450</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CIRCULAR PROGRESS BAR -->
+  <div class="section">
+    <h2 class="section-title">Circular Progress Bar</h2>
+    
+    <div class="component-grid">
+      <div class="dataviz-card">
+        <div class="dataviz-card__header">
+          <h3 class="dataviz-card__title">Progresso de Conclusão</h3>
+        </div>
+        <div class="dataviz-card__body" style="display: flex; justify-content: space-around; align-items: center; padding: 24px 0;">
+          <!-- 45% -->
+          <div class="dataviz-circular-progress dataviz-circular-progress--md">
+            <svg class="dataviz-circular-progress__svg" viewBox="0 0 100 100">
+              <circle class="dataviz-circular-progress__track" cx="50" cy="50" r="42"></circle>
+              <circle class="dataviz-circular-progress__fill" cx="50" cy="50" r="42" 
+                      stroke-dasharray="264" stroke-dashoffset="145"></circle>
+            </svg>
+            <span class="dataviz-circular-progress__value">45%</span>
+          </div>
+          
+          <!-- 66% -->
+          <div class="dataviz-circular-progress dataviz-circular-progress--md">
+            <svg class="dataviz-circular-progress__svg" viewBox="0 0 100 100">
+              <circle class="dataviz-circular-progress__track" cx="50" cy="50" r="42"></circle>
+              <circle class="dataviz-circular-progress__fill" cx="50" cy="50" r="42" 
+                      stroke-dasharray="264" stroke-dashoffset="90"></circle>
+            </svg>
+            <span class="dataviz-circular-progress__value">66%</span>
+          </div>
+          
+          <!-- 90% -->
+          <div class="dataviz-circular-progress dataviz-circular-progress--md">
+            <svg class="dataviz-circular-progress__svg" viewBox="0 0 100 100">
+              <circle class="dataviz-circular-progress__track" cx="50" cy="50" r="42"></circle>
+              <circle class="dataviz-circular-progress__fill" cx="50" cy="50" r="42" 
+                      stroke-dasharray="264" stroke-dashoffset="26"></circle>
+            </svg>
+            <span class="dataviz-circular-progress__value">90%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STACKED PROGRESS BAR -->
+  <div class="section">
+    <h2 class="section-title">Stacked Progress Bar</h2>
+    
+    <div class="component-grid">
+      <div class="dataviz-card">
+        <div class="dataviz-card__header">
+          <h3 class="dataviz-card__title">Distribuição de Alunos por Status</h3>
+        </div>
+        <div class="dataviz-card__body">
+          <div class="dataviz-stacked-bar">
+            <div class="dataviz-stacked-bar__track">
+              <div class="dataviz-stacked-bar__segment dataviz-stacked-bar__segment--1" style="width: 45%;"></div>
+              <div class="dataviz-stacked-bar__segment dataviz-stacked-bar__segment--2" style="width: 30%;"></div>
+              <div class="dataviz-stacked-bar__segment dataviz-stacked-bar__segment--3" style="width: 15%;"></div>
+              <div class="dataviz-stacked-bar__segment dataviz-stacked-bar__segment--4" style="width: 10%;"></div>
+            </div>
+          </div>
+          <div class="dataviz-legend">
+            <div class="dataviz-legend__item">
+              <span class="dataviz-legend__color dataviz-legend__color--1"></span>
+              <span class="dataviz-legend__label">Concluído (45%)</span>
+            </div>
+            <div class="dataviz-legend__item">
+              <span class="dataviz-legend__color dataviz-legend__color--2"></span>
+              <span class="dataviz-legend__label">Em andamento (30%)</span>
+            </div>
+            <div class="dataviz-legend__item">
+              <span class="dataviz-legend__color dataviz-legend__color--3"></span>
+              <span class="dataviz-legend__label">Pendente (15%)</span>
+            </div>
+            <div class="dataviz-legend__item">
+              <span class="dataviz-legend__color dataviz-legend__color--4"></span>
+              <span class="dataviz-legend__label">Cancelado (10%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PAINEL DE MÉTRICAS -->
+  <div class="section">
+    <h2 class="section-title">Painel de Métricas</h2>
+    
+    <div class="dataviz-metrics">
+      <div class="dataviz-metric">
+        <span class="dataviz-metric__label">Total de Alunos</span>
+        <span class="dataviz-metric__value">12.458</span>
+        <span class="dataviz-metric__change dataviz-metric__change--positive">
+          <svg class="dataviz-metric__change-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 14l5-5 5 5H7z"/>
+          </svg>
+          +12.5%
+        </span>
+      </div>
+      
+      <div class="dataviz-metric">
+        <span class="dataviz-metric__label">Taxa de Conclusão</span>
+        <span class="dataviz-metric__value">87%</span>
+        <span class="dataviz-metric__change dataviz-metric__change--positive">
+          <svg class="dataviz-metric__change-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 14l5-5 5 5H7z"/>
+          </svg>
+          +5.2%
+        </span>
+      </div>
+      
+      <div class="dataviz-metric">
+        <span class="dataviz-metric__label">NPS</span>
+        <span class="dataviz-metric__value">72</span>
+        <span class="dataviz-metric__change dataviz-metric__change--negative">
+          <svg class="dataviz-metric__change-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 10l5 5 5-5H7z"/>
+          </svg>
+          -2.1%
+        </span>
+      </div>
+      
+      <div class="dataviz-metric dataviz-metric--success">
+        <span class="dataviz-metric__label">Certificados Emitidos</span>
+        <span class="dataviz-metric__value">8.945</span>
+        <span class="dataviz-metric__change dataviz-metric__change--positive">
+          <svg class="dataviz-metric__change-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 14l5-5 5 5H7z"/>
+          </svg>
+          +18.3%
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- RANKING -->
+  <div class="section">
+    <h2 class="section-title">Top Courses Card (Ranking)</h2>
+    
+    <div class="component-grid">
+      <div class="dataviz-card">
+        <div class="dataviz-card__header">
+          <h3 class="dataviz-card__title">Cursos Mais Acessados</h3>
+        </div>
+        <div class="dataviz-card__body">
+          <div class="dataviz-ranking">
+            <div class="dataviz-ranking__item">
+              <span class="dataviz-ranking__position">1</span>
+              <div class="dataviz-ranking__content">
+                <span class="dataviz-ranking__title">Técnico em Mecânica Industrial</span>
+                <span class="dataviz-ranking__description">Presencial • 1.200h</span>
+              </div>
+              <span class="dataviz-ranking__value">3.450</span>
+            </div>
+            <div class="dataviz-ranking__item">
+              <span class="dataviz-ranking__position">2</span>
+              <div class="dataviz-ranking__content">
+                <span class="dataviz-ranking__title">Técnico em Eletrotécnica</span>
+                <span class="dataviz-ranking__description">Presencial • 1.000h</span>
+              </div>
+              <span class="dataviz-ranking__value">2.890</span>
+            </div>
+            <div class="dataviz-ranking__item">
+              <span class="dataviz-ranking__position">3</span>
+              <div class="dataviz-ranking__content">
+                <span class="dataviz-ranking__title">Desenvolvimento de Software</span>
+                <span class="dataviz-ranking__description">EAD • 800h</span>
+              </div>
+              <span class="dataviz-ranking__value">2.340</span>
+            </div>
+            <div class="dataviz-ranking__item">
+              <span class="dataviz-ranking__position">4</span>
+              <div class="dataviz-ranking__content">
+                <span class="dataviz-ranking__title">Logística Empresarial</span>
+                <span class="dataviz-ranking__description">Híbrido • 600h</span>
+              </div>
+              <span class="dataviz-ranking__value">1.780</span>
+            </div>
+            <div class="dataviz-ranking__item">
+              <span class="dataviz-ranking__position">5</span>
+              <div class="dataviz-ranking__content">
+                <span class="dataviz-ranking__title">Segurança do Trabalho</span>
+                <span class="dataviz-ranking__description">Presencial • 500h</span>
+              </div>
+              <span class="dataviz-ranking__value">1.520</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Variante simplificada -->
+      <div class="dataviz-card">
+        <div class="dataviz-card__header">
+          <h3 class="dataviz-card__title">Top Instrutores</h3>
+        </div>
+        <div class="dataviz-card__body">
+          <div class="dataviz-ranking">
+            <div class="dataviz-ranking__item">
+              <span class="dataviz-ranking__position">1</span>
+              <div class="dataviz-ranking__content">
+                <span class="dataviz-ranking__title">Carlos Silva</span>
+              </div>
+              <span class="dataviz-ranking__value">98.5</span>
+            </div>
+            <div class="dataviz-ranking__item">
+              <span class="dataviz-ranking__position">2</span>
+              <div class="dataviz-ranking__content">
+                <span class="dataviz-ranking__title">Maria Santos</span>
+              </div>
+              <span class="dataviz-ranking__value">97.2</span>
+            </div>
+            <div class="dataviz-ranking__item">
+              <span class="dataviz-ranking__position">3</span>
+              <div class="dataviz-ranking__content">
+                <span class="dataviz-ranking__title">João Oliveira</span>
+              </div>
+              <span class="dataviz-ranking__value">96.8</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ESTADOS -->
+  <div class="section">
+    <h2 class="section-title">Estados Especiais</h2>
+    
+    <div class="component-grid">
+      <!-- Empty State -->
+      <div class="dataviz-card">
+        <div class="dataviz-card__header">
+          <h3 class="dataviz-card__title">Dados Indisponíveis</h3>
+        </div>
+        <div class="dataviz-card__body">
+          <div class="dataviz-empty">
+            <svg class="dataviz-empty__icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7zm4-3h2v10h-2zm4 6h2v4h-2z"/>
+            </svg>
+            <span class="dataviz-empty__text">Nenhum dado disponível para o período selecionado</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Loading State -->
+      <div class="dataviz-card">
+        <div class="dataviz-card__header">
+          <h3 class="dataviz-card__title">Carregando Dados</h3>
+        </div>
+        <div class="dataviz-card__body">
+          <div class="dataviz-loading"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO BOX -->
+  <div class="info-box">
+    <h3>📋 Como usar</h3>
+    <p><strong>Card Container:</strong> <code>.dataviz-card</code> → wrapper para qualquer gráfico</p>
+    <p><strong>Barras Verticais:</strong> <code>.dataviz-bar-chart</code> + <code>.dataviz-bar--1</code> a <code>--4</code></p>
+    <p><strong>Barras Horizontais:</strong> <code>.dataviz-bar-chart--horizontal</code></p>
+    <p><strong>Circular Progress:</strong> <code>.dataviz-circular-progress</code> + tamanhos <code>--sm</code>, <code>--md</code>, <code>--lg</code></p>
+    <p><strong>Stacked Bar:</strong> <code>.dataviz-stacked-bar</code> + segmentos <code>--1</code> a <code>--6</code></p>
+    <p><strong>Métricas:</strong> <code>.dataviz-metrics</code> + <code>.dataviz-metric</code></p>
+    <p><strong>Ranking:</strong> <code>.dataviz-ranking</code> + <code>.dataviz-ranking__item</code></p>
+    <br>
+    <p><strong>Tokens de cores (Figma):</strong></p>
+    <p>• <code>Dashboard/Primary/Primary 200-900</code> → Paleta principal para gráficos</p>
+    <p>• <code>Background/Neutral/Neutral 50</code> → Fundo dos cards</p>
+    <p>• <code>Stroke/Neutral/Neutral 150</code> → Bordas e linhas de grid</p>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const body = document.body;
+      const currentMode = document.getElementById('currentMode');
+      
+      if (body.getAttribute('data-theme') === 'dark') {
+        body.removeAttribute('data-theme');
+        currentMode.textContent = 'Light Mode';
+      } else {
+        body.setAttribute('data-theme', 'dark');
+        currentMode.textContent = 'Dark Mode';
+      }
+    }
+  </script>
+</body>
+</html>

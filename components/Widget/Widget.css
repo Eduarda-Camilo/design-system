@@ -1,0 +1,4 @@
+/* Widget — Figma 6129:10715 (Desktop 1920/1440) e 6129:10773 (Mobile): r12, fundo Neutral Overlay 900 @90%, guias de padding Tight 8 / Loose 16. */
+.widget { box-sizing: border-box; display: block; border-radius: 12px; background: var(--Background-Neutral-Overlay-Neutral-Overlay-900); font-family: var(--Family-Brand), sans-serif; overflow: hidden; }
+.widget--tight { padding: 8px; }
+.widget--loose { padding: 16px; }

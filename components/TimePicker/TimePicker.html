@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Picker - Design System SENAI BR</title>
+  
+  <!-- Tokens do Design System -->
+  <link rel="stylesheet" href="../../dist/css/primitives.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-light.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-dark.css">
+  <link rel="stylesheet" href="../../dist/css/size.css">
+  <link rel="stylesheet" href="../../dist/css/typography.css">
+  
+  <!-- Componente Time Picker -->
+  <link rel="stylesheet" href="TimePicker.css">
+  
+  <!-- Google Fonts - Open Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: var(--Family-Brand), 'Open Sans', sans-serif;
+      background-color: var(--Background-Neutral-Neutral-50);
+      color: var(--Text-Neutral-Neutral-950);
+      padding: 32px;
+      transition: background-color 0.3s, color 0.3s;
+      min-height: 100vh;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--Stroke-Neutral-Neutral-200);
+    }
+    
+    .header h1 {
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--Text-Neutral-Neutral-950);
+    }
+    
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .theme-toggle span {
+      font-size: 14px;
+      color: var(--Text-Neutral-Neutral-700);
+    }
+    
+    .toggle-btn {
+      padding: 8px 16px;
+      background: var(--Background-Primary-Primary-600);
+      color: var(--Text-Neutral-Light);
+      border: none;
+      border-radius: var(--Corner-XXS);
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .section {
+      margin-bottom: 48px;
+    }
+    
+    .section-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--Text-Neutral-Neutral-950);
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--Background-Primary-Primary-600);
+      display: inline-block;
+    }
+    
+    .subsection {
+      margin-bottom: 32px;
+    }
+    
+    .subsection-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--Text-Neutral-Neutral-700);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .component-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    
+    .state-label {
+      font-size: 12px;
+      color: var(--Text-Neutral-Neutral-500);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    
+    .component-card {
+      padding: 24px;
+      background: var(--Background-Neutral-Neutral-50);
+      border-radius: var(--Corner-XXS);
+      border: 1px solid var(--Stroke-Neutral-Neutral-150);
+    }
+    
+    .info-box {
+      margin-top: 48px;
+      padding: 24px;
+      background: var(--Background-Neutral-Neutral-100);
+      border-radius: var(--Corner-XS);
+      border-left: 4px solid var(--Background-Primary-Primary-600);
+    }
+    
+    .info-box h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: var(--Text-Neutral-Neutral-950);
+    }
+    
+    .info-box p {
+      font-size: 14px;
+      color: var(--Text-Neutral-Neutral-700);
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    
+    .info-box code {
+      background: var(--Background-Neutral-Overlay-Neutral-Overlay-200);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+    
+    .current-mode {
+      font-size: 14px;
+      padding: 4px 12px;
+      background: var(--Background-Primary-Overlay-Primary-Overlay-100);
+      color: var(--Text-Primary-Primary-700);
+      border-radius: 20px;
+    }
+    
+    .divider {
+      height: 1px;
+      background: var(--Stroke-Neutral-Neutral-200);
+      margin: 48px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🕐 Time Picker Component</h1>
+    <div class="theme-toggle">
+      <span class="current-mode" id="currentMode">Light Mode</span>
+      <button class="toggle-btn" onclick="toggleTheme()">Toggle Dark Mode</button>
+    </div>
+  </div>
+
+  <!-- TAMANHOS -->
+  <div class="section">
+    <h2 class="section-title">Tamanhos</h2>
+    
+    <div class="component-row">
+      <!-- LG -->
+      <div class="time-picker time-picker--lg">
+        <div class="time-picker__label">
+          <span class="time-picker__label-text">Horário (LG - 56px)</span>
+          <span class="time-picker__label-required">*</span>
+        </div>
+        <div class="time-picker__input-wrapper">
+          <input type="text" class="time-picker__input" placeholder="00:00:00">
+          <div class="time-picker__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      
+      <!-- MD -->
+      <div class="time-picker time-picker--md">
+        <div class="time-picker__label">
+          <span class="time-picker__label-text">Horário (MD - 48px)</span>
+          <span class="time-picker__label-required">*</span>
+        </div>
+        <div class="time-picker__input-wrapper">
+          <input type="text" class="time-picker__input" placeholder="00:00:00">
+          <div class="time-picker__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      
+      <!-- SM -->
+      <div class="time-picker time-picker--sm">
+        <div class="time-picker__label">
+          <span class="time-picker__label-text">Horário (SM - 40px)</span>
+          <span class="time-picker__label-required">*</span>
+        </div>
+        <div class="time-picker__input-wrapper">
+          <input type="text" class="time-picker__input" placeholder="00:00:00">
+          <div class="time-picker__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      
+      <!-- XS -->
+      <div class="time-picker time-picker--xs">
+        <div class="time-picker__label">
+          <span class="time-picker__label-text">Horário (XS - 32px)</span>
+          <span class="time-picker__label-required">*</span>
+        </div>
+        <div class="time-picker__input-wrapper">
+          <input type="text" class="time-picker__input" placeholder="00:00:00">
+          <div class="time-picker__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ESTADOS -->
+  <div class="section">
+    <h2 class="section-title">Estados</h2>
+    
+    <div class="component-grid">
+      <!-- Default -->
+      <div class="component-card">
+        <p class="state-label">Default</p>
+        <div class="time-picker time-picker--lg">
+          <div class="time-picker__label">
+            <span class="time-picker__label-text">Horário</span>
+            <span class="time-picker__label-required">*</span>
+          </div>
+          <div class="time-picker__input-wrapper">
+            <input type="text" class="time-picker__input" placeholder="00:00:00">
+            <div class="time-picker__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Focus (clique no input para ver) -->
+      <div class="component-card">
+        <p class="state-label">Focus (clique no input)</p>
+        <div class="time-picker time-picker--lg">
+          <div class="time-picker__label">
+            <span class="time-picker__label-text">Horário</span>
+            <span class="time-picker__label-required">*</span>
+          </div>
+          <div class="time-picker__input-wrapper">
+            <input type="text" class="time-picker__input" placeholder="00:00:00">
+            <div class="time-picker__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Active (com valor) -->
+      <div class="component-card">
+        <p class="state-label">Active (com valor)</p>
+        <div class="time-picker time-picker--lg">
+          <div class="time-picker__label">
+            <span class="time-picker__label-text">Horário</span>
+            <span class="time-picker__label-required">*</span>
+          </div>
+          <div class="time-picker__input-wrapper time-picker__input-wrapper--active">
+            <input type="text" class="time-picker__input" value="14:30:00">
+            <div class="time-picker__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Typing -->
+      <div class="component-card">
+        <p class="state-label">Typing (digitando)</p>
+        <div class="time-picker time-picker--lg">
+          <div class="time-picker__label">
+            <span class="time-picker__label-text">Horário</span>
+            <span class="time-picker__label-required">*</span>
+          </div>
+          <div class="time-picker__input-wrapper time-picker__input-wrapper--typing">
+            <input type="text" class="time-picker__input" value="14:3">
+            <div class="time-picker__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Error -->
+      <div class="component-card">
+        <p class="state-label">Error</p>
+        <div class="time-picker time-picker--lg time-picker--error">
+          <div class="time-picker__label">
+            <span class="time-picker__label-text">Horário</span>
+            <span class="time-picker__label-required">*</span>
+          </div>
+          <div class="time-picker__input-wrapper time-picker__input-wrapper--error">
+            <input type="text" class="time-picker__input" placeholder="00:00:00">
+            <div class="time-picker__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+              </svg>
+            </div>
+          </div>
+          <span class="time-picker__error">Horário inválido</span>
+        </div>
+      </div>
+      
+      <!-- Disabled -->
+      <div class="component-card">
+        <p class="state-label">Disabled</p>
+        <div class="time-picker time-picker--lg">
+          <div class="time-picker__label">
+            <span class="time-picker__label-text">Horário</span>
+            <span class="time-picker__label-required">*</span>
+          </div>
+          <div class="time-picker__input-wrapper time-picker__input-wrapper--disabled">
+            <input type="text" class="time-picker__input" placeholder="00:00:00" disabled>
+            <div class="time-picker__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SEM LABEL -->
+  <div class="section">
+    <h2 class="section-title">Variações</h2>
+    
+    <div class="subsection">
+      <h3 class="subsection-title">Sem Label</h3>
+      <div class="component-row">
+        <div class="time-picker time-picker--lg">
+          <div class="time-picker__input-wrapper">
+            <input type="text" class="time-picker__input" placeholder="00:00:00">
+            <div class="time-picker__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        
+        <div class="time-picker time-picker--md">
+          <div class="time-picker__input-wrapper">
+            <input type="text" class="time-picker__input" placeholder="00:00:00">
+            <div class="time-picker__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="subsection">
+      <h3 class="subsection-title">Sem Asterisco (campo opcional)</h3>
+      <div class="component-row">
+        <div class="time-picker time-picker--lg">
+          <div class="time-picker__label">
+            <span class="time-picker__label-text">Horário de início</span>
+          </div>
+          <div class="time-picker__input-wrapper">
+            <input type="text" class="time-picker__input" placeholder="00:00:00">
+            <div class="time-picker__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="subsection">
+      <h3 class="subsection-title">Com Texto de Ajuda (Hint)</h3>
+      <div class="component-row">
+        <div class="time-picker time-picker--lg">
+          <div class="time-picker__label">
+            <span class="time-picker__label-text">Horário de início</span>
+            <span class="time-picker__label-required">*</span>
+          </div>
+          <div class="time-picker__input-wrapper">
+            <input type="text" class="time-picker__input" placeholder="00:00:00">
+            <div class="time-picker__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+              </svg>
+            </div>
+          </div>
+          <span class="time-picker__hint">Formato: HH:MM:SS</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="subsection">
+      <h3 class="subsection-title">Time Picker Group</h3>
+      <div class="time-picker-group">
+        <div class="time-picker time-picker--md">
+          <div class="time-picker__label">
+            <span class="time-picker__label-text">Início</span>
+            <span class="time-picker__label-required">*</span>
+          </div>
+          <div class="time-picker__input-wrapper">
+            <input type="text" class="time-picker__input" placeholder="00:00">
+            <div class="time-picker__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        
+        <div class="time-picker time-picker--md">
+          <div class="time-picker__label">
+            <span class="time-picker__label-text">Fim</span>
+            <span class="time-picker__label-required">*</span>
+          </div>
+          <div class="time-picker__input-wrapper">
+            <input type="text" class="time-picker__input" placeholder="00:00">
+            <div class="time-picker__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- COMPARAÇÃO DE TAMANHOS -->
+  <div class="section">
+    <h2 class="section-title">Comparação de Tamanhos</h2>
+    
+    <div class="component-row">
+      <div class="time-picker time-picker--lg">
+        <div class="time-picker__label">
+          <span class="time-picker__label-text">LG (56px)</span>
+        </div>
+        <div class="time-picker__input-wrapper">
+          <input type="text" class="time-picker__input" value="14:30:00">
+          <div class="time-picker__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      
+      <div class="time-picker time-picker--md">
+        <div class="time-picker__label">
+          <span class="time-picker__label-text">MD (48px)</span>
+        </div>
+        <div class="time-picker__input-wrapper">
+          <input type="text" class="time-picker__input" value="14:30:00">
+          <div class="time-picker__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      
+      <div class="time-picker time-picker--sm">
+        <div class="time-picker__label">
+          <span class="time-picker__label-text">SM (40px)</span>
+        </div>
+        <div class="time-picker__input-wrapper">
+          <input type="text" class="time-picker__input" value="14:30:00">
+          <div class="time-picker__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      
+      <div class="time-picker time-picker--xs">
+        <div class="time-picker__label">
+          <span class="time-picker__label-text">XS (32px)</span>
+        </div>
+        <div class="time-picker__input-wrapper">
+          <input type="text" class="time-picker__input" value="14:30:00">
+          <div class="time-picker__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO BOX -->
+  <div class="info-box">
+    <h3>📋 Como usar</h3>
+    <p><strong>Estrutura básica:</strong></p>
+    <p>Classes: <code>.time-picker</code> + tamanho (<code>.time-picker--lg</code>, <code>.time-picker--md</code>, <code>.time-picker--sm</code>, <code>.time-picker--xs</code>)</p>
+    <br>
+    <p><strong>Estados no input wrapper:</strong></p>
+    <p><code>.time-picker__input-wrapper--active</code> - Input com valor preenchido</p>
+    <p><code>.time-picker__input-wrapper--typing</code> - Usuário digitando</p>
+    <p><code>.time-picker__input-wrapper--error</code> - Estado de erro</p>
+    <p><code>.time-picker__input-wrapper--disabled</code> - Input desabilitado</p>
+    <br>
+    <p><strong>Tokens utilizados (Figma):</strong></p>
+    <p>• Border Default: <code>Stroke/Neutral/Neutral 150</code></p>
+    <p>• Border Focus: <code>Stroke/Primary/Primary 800</code></p>
+    <p>• Border Active: <code>Stroke/Primary/Primary 600</code></p>
+    <p>• Border Typing: <code>Stroke/Primary/Primary 400</code></p>
+    <p>• Border Error: <code>Stroke/Semantic/Danger/Danger 700</code></p>
+    <p>• Background: <code>Background/Neutral/Neutral 50</code></p>
+    <p>• Text: <code>Text/Neutral/Neutral 900</code></p>
+    <p>• Icon: <code>Icon/Neutral/Neutral 900</code></p>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const body = document.body;
+      const currentMode = document.getElementById('currentMode');
+      
+      if (body.getAttribute('data-theme') === 'dark') {
+        body.removeAttribute('data-theme');
+        currentMode.textContent = 'Light Mode';
+      } else {
+        body.setAttribute('data-theme', 'dark');
+        currentMode.textContent = 'Dark Mode';
+      }
+    }
+    
+    // Simular estados de typing/active baseado em eventos
+    document.querySelectorAll('.time-picker__input').forEach(input => {
+      input.addEventListener('input', function() {
+        const wrapper = this.closest('.time-picker__input-wrapper');
+        if (this.value.length > 0) {
+          wrapper.classList.add('time-picker__input-wrapper--typing');
+          wrapper.classList.remove('time-picker__input-wrapper--active');
+        } else {
+          wrapper.classList.remove('time-picker__input-wrapper--typing');
+          wrapper.classList.remove('time-picker__input-wrapper--active');
+        }
+      });
+      
+      input.addEventListener('blur', function() {
+        const wrapper = this.closest('.time-picker__input-wrapper');
+        wrapper.classList.remove('time-picker__input-wrapper--typing');
+        if (this.value.length > 0) {
+          wrapper.classList.add('time-picker__input-wrapper--active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

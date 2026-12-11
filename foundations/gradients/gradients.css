@@ -1,0 +1,381 @@
+/* ============================================
+   SENAI BR Design System - Holographic Gradients
+   Foundation: Brand Background Gradients
+   ============================================ */
+
+:root {
+  /* Holographic Gradient Colors */
+  --holographic-primary: rgba(232, 73, 16, 0.3);    /* Brand Orange 30% */
+  --holographic-secondary: rgba(22, 65, 148, 0.3);  /* Brand Blue 30% */
+  
+  /* Blur Values */
+  --holographic-blur: 500px;
+  --holographic-blur-sm: 250px;
+  --holographic-blur-lg: 750px;
+}
+
+/* ============================================
+   Holographic Gradient Container
+   ============================================ */
+
+.holographic-gradient {
+  position: relative;
+  overflow: hidden;
+  background: #222728;
+}
+
+.holographic-gradient::before,
+.holographic-gradient::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(var(--holographic-blur));
+  pointer-events: none;
+}
+
+/* ============================================
+   Home Gradient Variants
+   ============================================ */
+
+/* Home Gradient 1 - Orange Top Right, Blue Bottom Left */
+.holographic-gradient--home-1::before {
+  width: 60%;
+  height: 80%;
+  top: -20%;
+  right: -10%;
+  background: var(--holographic-primary);
+}
+
+.holographic-gradient--home-1::after {
+  width: 70%;
+  height: 90%;
+  bottom: -30%;
+  left: -20%;
+  background: var(--holographic-secondary);
+}
+
+/* Home Gradient 2 - Blue Top, Orange Bottom */
+.holographic-gradient--home-2::before {
+  width: 80%;
+  height: 60%;
+  top: -15%;
+  left: 10%;
+  background: var(--holographic-secondary);
+}
+
+.holographic-gradient--home-2::after {
+  width: 70%;
+  height: 70%;
+  bottom: -20%;
+  right: -10%;
+  background: var(--holographic-primary);
+}
+
+/* Home Gradient 3 - Centered Mix */
+.holographic-gradient--home-3::before {
+  width: 50%;
+  height: 50%;
+  top: 10%;
+  left: 20%;
+  background: var(--holographic-primary);
+}
+
+.holographic-gradient--home-3::after {
+  width: 60%;
+  height: 60%;
+  bottom: 10%;
+  right: 10%;
+  background: var(--holographic-secondary);
+}
+
+/* Home Gradient 4 - Diagonal */
+.holographic-gradient--home-4::before {
+  width: 80%;
+  height: 80%;
+  top: -30%;
+  left: -30%;
+  background: var(--holographic-secondary);
+}
+
+.holographic-gradient--home-4::after {
+  width: 80%;
+  height: 80%;
+  bottom: -30%;
+  right: -30%;
+  background: var(--holographic-primary);
+}
+
+/* ============================================
+   Secondary Gradient Variants
+   ============================================ */
+
+/* Secondary Gradient 1 */
+.holographic-gradient--secondary-1::before {
+  width: 40%;
+  height: 60%;
+  top: 0;
+  right: 0;
+  background: var(--holographic-primary);
+}
+
+.holographic-gradient--secondary-1::after {
+  width: 50%;
+  height: 70%;
+  bottom: 0;
+  left: 0;
+  background: var(--holographic-secondary);
+}
+
+/* Secondary Gradient 2 */
+.holographic-gradient--secondary-2::before {
+  width: 60%;
+  height: 40%;
+  top: 20%;
+  left: -10%;
+  background: var(--holographic-secondary);
+}
+
+.holographic-gradient--secondary-2::after {
+  width: 50%;
+  height: 50%;
+  bottom: 10%;
+  right: 10%;
+  background: var(--holographic-primary);
+}
+
+/* Secondary Gradient 3 */
+.holographic-gradient--secondary-3::before {
+  width: 45%;
+  height: 55%;
+  top: -10%;
+  right: 20%;
+  background: var(--holographic-primary);
+}
+
+.holographic-gradient--secondary-3::after {
+  width: 55%;
+  height: 45%;
+  bottom: -10%;
+  left: 20%;
+  background: var(--holographic-secondary);
+}
+
+/* Secondary Gradient 4 */
+.holographic-gradient--secondary-4::before {
+  width: 70%;
+  height: 50%;
+  top: 25%;
+  left: -20%;
+  background: var(--holographic-secondary);
+}
+
+.holographic-gradient--secondary-4::after {
+  width: 70%;
+  height: 50%;
+  top: 25%;
+  right: -20%;
+  background: var(--holographic-primary);
+}
+
+/* ============================================
+   Login Gradient Variants (Portrait)
+   ============================================ */
+
+.holographic-gradient--login::before {
+  width: 120%;
+  height: 50%;
+  top: -10%;
+  left: -10%;
+  background: var(--holographic-secondary);
+}
+
+.holographic-gradient--login::after {
+  width: 120%;
+  height: 50%;
+  bottom: -10%;
+  right: -10%;
+  background: var(--holographic-primary);
+}
+
+/* ============================================
+   Gradient Documentation Styles
+   ============================================ */
+
+.gradients-container {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 64px;
+  background: #222728;
+  min-height: 100vh;
+}
+
+.gradients-header {
+  margin-bottom: 0;
+}
+
+.gradients-header .subtitle {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  color: #CBD4D6;
+  margin: 0 0 16px 0;
+}
+
+.gradients-header h1 {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 64px;
+  color: #FFFFFF;
+  margin: 0 0 24px 0;
+}
+
+.gradients-header .description {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  color: #CBD4D6;
+  margin: 0;
+  max-width: 1000px;
+}
+
+.gradient-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.gradient-section-title {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 34px;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.gradient-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.gradient-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gradient-preview {
+  height: 200px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.gradient-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gradient-name {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #FFFFFF;
+}
+
+.gradient-class {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 18px;
+  color: #F37021;
+  background: rgba(243, 112, 33, 0.1);
+  padding: 4px 8px;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+/* Token Section */
+.token-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.token-section h3 {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin: 0 0 16px 0;
+}
+
+.token-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.token-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.token-swatch {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  filter: blur(10px);
+}
+
+.token-swatch--primary {
+  background: var(--holographic-primary);
+}
+
+.token-swatch--secondary {
+  background: var(--holographic-secondary);
+}
+
+.token-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.token-var {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: #F37021;
+}
+
+.token-value {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 14px;
+  color: #CBD4D6;
+}
+
+/* Footer */
+.gradients-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 32px;
+  border-top: 1px solid #3A3F40;
+}
+
+.gradients-footer .logo {
+  color: #FFFFFF;
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.gradients-footer .label {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 14px;
+  color: #CBD4D6;
+}

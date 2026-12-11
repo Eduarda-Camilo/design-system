@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filter - Design System SENAI BR</title>
+  <link rel="stylesheet" href="../../dist/css/primitives.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-light.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-dark.css">
+  <link rel="stylesheet" href="../../dist/css/size.css">
+  <link rel="stylesheet" href="../../dist/css/typography.css">
+  <link rel="stylesheet" href="Filter.css">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--Family-Brand), 'Open Sans', sans-serif;
+      background-color: var(--Background-Neutral-Neutral-50);
+      padding: 32px;
+      min-height: 100vh;
+    }
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 48px; padding-bottom: 24px;
+      border-bottom: 1px solid var(--Stroke-Neutral-Neutral-200);
+    }
+    .header h1 { font-size: 34px; font-weight: 700; }
+    .toggle-btn {
+      padding: 8px 16px; background: var(--Background-Primary-Primary-600);
+      color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .current-mode {
+      padding: 4px 12px; background: var(--Background-Primary-Overlay-Primary-Overlay-100);
+      color: var(--Text-Primary-Primary-700); border-radius: 20px; margin-right: 12px; font-size: 14px;
+    }
+    .section { margin-bottom: 48px; }
+    .section-title {
+      font-size: 24px; font-weight: 600; margin-bottom: 24px;
+      padding-bottom: 8px; border-bottom: 2px solid var(--Background-Primary-Primary-600);
+      display: inline-block;
+    }
+    .component-row { display: flex; gap: 32px; flex-wrap: wrap; }
+    .divider { height: 1px; background: var(--Stroke-Neutral-Neutral-200); margin: 48px 0; }
+    .info-box {
+      margin-top: 48px; padding: 24px; background: var(--Background-Neutral-Neutral-100);
+      border-radius: 12px; border-left: 4px solid var(--Background-Primary-Primary-600);
+    }
+    .info-box h3 { margin-bottom: 12px; }
+    .info-box p { font-size: 14px; color: var(--Text-Neutral-Neutral-700); line-height: 1.6; margin-bottom: 8px; }
+    .info-box code { background: var(--Background-Neutral-Overlay-Neutral-Overlay-200); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🔍 Filter Component</h1>
+    <div>
+      <span class="current-mode" id="currentMode">Light Mode</span>
+      <button class="toggle-btn" onclick="toggleTheme()">Toggle Dark Mode</button>
+    </div>
+  </div>
+
+  <!-- FILTER PADRÃO -->
+  <div class="section">
+    <h2 class="section-title">Filter Padrão</h2>
+    <div class="component-row">
+      <div class="filter">
+        <div class="filter__header">
+          <h3 class="filter__title">Filtro</h3>
+          <button class="filter__close">
+            <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+        </div>
+        
+        <div class="filter__body">
+          <div class="filter__group">
+            <span class="filter__group-label">Categoria</span>
+            <label class="filter__option">
+              <input type="checkbox" checked>
+              <span class="filter__option-checkbox">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+              <span class="filter__option-label">Mecânica</span>
+            </label>
+            <label class="filter__option">
+              <input type="checkbox">
+              <span class="filter__option-checkbox">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+              <span class="filter__option-label">Elétrica</span>
+            </label>
+            <label class="filter__option">
+              <input type="checkbox" checked>
+              <span class="filter__option-checkbox">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+              <span class="filter__option-label">Tecnologia da Informação</span>
+            </label>
+          </div>
+          
+          <div class="filter__divider"></div>
+          
+          <div class="filter__group">
+            <span class="filter__group-label">Modalidade</span>
+            <label class="filter__option">
+              <input type="checkbox">
+              <span class="filter__option-checkbox">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+              <span class="filter__option-label">Presencial</span>
+            </label>
+            <label class="filter__option">
+              <input type="checkbox">
+              <span class="filter__option-checkbox">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+              <span class="filter__option-label">EAD</span>
+            </label>
+            <label class="filter__option">
+              <input type="checkbox">
+              <span class="filter__option-checkbox">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+              <span class="filter__option-label">Híbrido</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="filter__footer">
+          <button class="filter__btn filter__btn--clear">Limpar</button>
+          <button class="filter__btn filter__btn--apply">Aplicar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TRIGGER BUTTON -->
+  <div class="section">
+    <h2 class="section-title">Filter Trigger Button</h2>
+    <div class="component-row">
+      <button class="filter-trigger">
+        <span class="filter-trigger__icon">
+          <svg viewBox="0 0 24 24"><path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/></svg>
+        </span>
+        Filtrar
+      </button>
+      
+      <button class="filter-trigger filter-trigger--active">
+        <span class="filter-trigger__icon">
+          <svg viewBox="0 0 24 24"><path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/></svg>
+        </span>
+        Filtrar
+        <span class="filter__badge">3</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- INFO BOX -->
+  <div class="info-box">
+    <h3>📋 Como usar</h3>
+    <p><strong>Painel:</strong> <code>.filter</code></p>
+    <p><strong>Trigger:</strong> <code>.filter-trigger</code> + <code>--active</code> quando há filtros aplicados</p>
+    <p><strong>Badge:</strong> <code>.filter__badge</code> para mostrar quantidade de filtros ativos</p>
+    <br>
+    <p><strong>Tokens (Figma):</strong></p>
+    <p>• Background: <code>Background/Neutral/Neutral 50</code></p>
+    <p>• Border: <code>Stroke/Neutral/Neutral 150</code></p>
+    <p>• Título: <code>Text/Neutral/Neutral 950</code></p>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const body = document.body;
+      const currentMode = document.getElementById('currentMode');
+      if (body.getAttribute('data-theme') === 'dark') {
+        body.removeAttribute('data-theme');
+        currentMode.textContent = 'Light Mode';
+      } else {
+        body.setAttribute('data-theme', 'dark');
+        currentMode.textContent = 'Dark Mode';
+      }
+    }
+  </script>
+</body>
+</html>

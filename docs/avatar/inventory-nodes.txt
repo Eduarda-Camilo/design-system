@@ -1,0 +1,100 @@
+light|17423:2834|Extra Small|Default|Text|30|54|32
+light|17995:10854|Small|Default|Text|142|50|40
+light|17423:3016|Medium|Default|Text|270|46|48
+light|5147:321|Extra Large|Default|Text|602|20|100
+light|5147:528|Large|Default|Text|414|35|70
+light|17423:2836|Extra Small|Notification|Text|28|202|32
+light|5147:556|Extra Small|Selected|Text|28|350|32
+light|7647:5069|Extra Small|Selected + Remove|Text|22|498|32
+light|7647:5251|Extra Small|Default + Remove|Text|22|646|32
+light|17995:10856|Small|Notification|Text|140|198|40
+light|5147:559|Small|Selected|Text|140|346|40
+light|7647:5078|Small|Selected + Remove|Text|134|494|40
+light|7647:5266|Small|Default + Remove|Text|130|642|40
+light|17423:3018|Medium|Notification|Text|268|194|48
+light|5147:562|Medium|Selected|Text|268|342|48
+light|7647:5099|Medium|Selected + Remove|Text|262|490|48
+light|7647:5281|Medium|Default + Remove|Text|262|638|48
+light|5147:318|Extra Large|Notification|Text|600|168|100
+light|5147:565|Extra Large|Selected|Text|600|316|100
+light|7647:5133|Extra Large|Selected + Remove|Text|594|464|100
+light|7647:5295|Extra Large|Default + Remove|Text|594|612|100
+light|5147:525|Large|Notification|Text|412|183|70
+light|5147:568|Large|Selected|Text|412|331|70
+light|17423:2839|Extra Small|Default|Image|86|54|32
+light|17995:10849|Small|Default|Image|206|50|40
+light|17423:3021|Medium|Default|Image|342|46|48
+light|5147:315|Extra Large|Default|Image|726|20|100
+light|5147:530|Large|Default|Image|508|35|70
+light|7647:5116|Large|Selected + Remove|Text|406|479|70
+light|7647:5288|Large|Default + Remove|Text|406|627|70
+light|17423:2840|Extra Small|Notification|Image|84|202|32
+light|5147:571|Extra Small|Selected|Image|84|350|32
+light|7647:5061|Extra Small|Selected + Remove|Image|78|498|32
+light|7647:5259|Extra Small|Default + Remove|Image|78|646|32
+light|17995:10852|Small|Notification|Image|204|198|40
+light|5147:573|Small|Selected|Image|204|346|40
+light|7647:5089|Small|Selected + Remove|Image|198|494|40
+light|7647:5274|Small|Default + Remove|Image|194|642|40
+light|17423:3022|Medium|Notification|Image|338|192|48
+light|5147:575|Medium|Selected|Image|338|340|48
+light|7647:5108|Medium|Selected + Remove|Image|332|488|48
+light|7647:5285|Medium|Default + Remove|Image|334|638|48
+light|5147:316|Extra Large|Notification|Image|720|164|100
+light|5147:577|Extra Large|Selected|Image|720|312|100
+light|7647:5136|Extra Large|Selected + Remove|Image|714|460|100
+light|7647:5299|Extra Large|Default + Remove|Image|718|612|100
+light|5147:523|Large|Notification|Image|503|180|70
+light|5147:579|Large|Selected|Image|503|328|70
+light|7647:5119|Large|Selected + Remove|Image|500|479|70
+light|7647:5292|Large|Default + Remove|Image|500|627|70
+dark|24962:3495|Extra Small|Default|Text|30|54|32
+dark|24962:3497|Small|Default|Text|142|50|40
+dark|24962:3499|Medium|Default|Text|270|46|48
+dark|24962:3501|Extra Large|Default|Text|602|20|100
+dark|24962:3503|Large|Default|Text|414|35|70
+dark|24962:3505|Extra Small|Notification|Text|28|202|32
+dark|24962:3508|Extra Small|Selected|Text|28|350|32
+dark|24962:3511|Extra Small|Selected + Remove|Text|22|498|32
+dark|24962:3515|Extra Small|Default + Remove|Text|22|646|32
+dark|24962:3519|Small|Notification|Text|140|198|40
+dark|24962:3522|Small|Selected|Text|140|346|40
+dark|24962:3525|Small|Selected + Remove|Text|134|494|40
+dark|24962:3529|Small|Default + Remove|Text|130|642|40
+dark|24962:3533|Medium|Notification|Text|268|194|48
+dark|24962:3536|Medium|Selected|Text|268|342|48
+dark|24962:3539|Medium|Selected + Remove|Text|262|490|48
+dark|24962:3543|Medium|Default + Remove|Text|262|638|48
+dark|24962:3547|Extra Large|Notification|Text|600|168|100
+dark|24962:3550|Extra Large|Selected|Text|600|316|100
+dark|24962:3553|Extra Large|Selected + Remove|Text|594|464|100
+dark|24962:3557|Extra Large|Default + Remove|Text|594|612|100
+dark|24962:3561|Large|Notification|Text|412|183|70
+dark|24962:3564|Large|Selected|Text|412|331|70
+dark|24962:3567|Extra Small|Default|Image|86|54|32
+dark|24962:3568|Small|Default|Image|206|50|40
+dark|24962:3569|Medium|Default|Image|342|46|48
+dark|24962:3570|Extra Large|Default|Image|726|20|100
+dark|24962:3571|Large|Default|Image|508|35|70
+dark|24962:3572|Large|Selected + Remove|Text|406|479|70
+dark|24962:3576|Large|Default + Remove|Text|406|627|70
+dark|24962:3580|Extra Small|Notification|Image|84|202|32
+dark|24962:3582|Extra Small|Selected|Image|84|350|32
+dark|24962:3584|Extra Small|Selected + Remove|Image|78|498|32
+dark|24962:3587|Extra Small|Default + Remove|Image|78|646|32
+dark|24962:3590|Small|Notification|Image|204|198|40
+dark|24962:3592|Small|Selected|Image|204|346|40
+dark|24962:3594|Small|Selected + Remove|Image|198|494|40
+dark|24962:3597|Small|Default + Remove|Image|194|642|40
+dark|24962:3600|Medium|Notification|Image|338|192|48
+dark|24962:3602|Medium|Selected|Image|338|340|48
+dark|24962:3604|Medium|Selected + Remove|Image|332|488|48
+dark|24962:3607|Medium|Default + Remove|Image|334|638|48
+dark|24962:3610|Extra Large|Notification|Image|720|164|100
+dark|24962:3612|Extra Large|Selected|Image|720|312|100
+dark|24962:3614|Extra Large|Selected + Remove|Image|714|460|100
+dark|24962:3617|Extra Large|Default + Remove|Image|718|612|100
+dark|24962:3620|Large|Notification|Image|503|180|70
+dark|24962:3622|Large|Selected|Image|503|328|70
+dark|24962:3624|Large|Selected + Remove|Image|500|479|70
+dark|24962:3627|Large|Default + Remove|Image|500|627|70

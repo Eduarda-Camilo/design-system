@@ -1,0 +1,14 @@
+{
+  "name": "@eduarda.camilo/design-system-css",
+  "version": "0.2.0",
+  "description": "CSS do Design System DN com tokens e fontes locais",
+  "license": "UNLICENSED",
+  "files": ["dist", "README.md"],
+  "sideEffects": ["**/*.css"],
+  "exports": {
+    "./styles.css": "./dist/styles.css",
+    "./base.css": "./dist/base.css",
+    "./*/styles.css": "./dist/styles/*.css",
+    "./package.json": "./package.json"
+  }
+}

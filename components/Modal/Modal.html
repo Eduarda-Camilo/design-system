@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modal - Design System SENAI BR</title>
+  <link rel="stylesheet" href="../../dist/css/primitives.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-light.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-dark.css">
+  <link rel="stylesheet" href="../../dist/css/size.css">
+  <link rel="stylesheet" href="../../dist/css/typography.css">
+  <link rel="stylesheet" href="Modal.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: var(--Background-Neutral-Neutral-50);
+      color: var(--Text-Neutral-Neutral-950);
+      min-height: 100vh;
+    }
+    
+    .demo-container {
+      padding: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .demo-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--Text-Neutral-Neutral-950);
+      margin-bottom: 8px;
+    }
+    
+    .demo-description {
+      font-size: 14px;
+      color: var(--Text-Neutral-Neutral-600);
+      margin-bottom: 32px;
+    }
+    
+    .demo-section {
+      margin-bottom: 48px;
+    }
+    
+    .demo-section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--Text-Neutral-Neutral-900);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--Stroke-Neutral-Neutral-150);
+    }
+    
+    .demo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    
+    .demo-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background-color: var(--Background-Primary-Primary-700);
+      color: var(--Text-Neutral-Light);
+      border: none;
+      border-radius: var(--Corner-XS);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    
+    .demo-trigger-btn:hover {
+      background-color: var(--Background-Primary-Primary-600);
+    }
+    
+    .demo-trigger-btn--secondary {
+      background-color: transparent;
+      color: var(--Text-Primary-Primary-700);
+      border: 1px solid var(--Stroke-Primary-Primary-700);
+    }
+    
+    .demo-trigger-btn--secondary:hover {
+      background-color: var(--Background-Primary-Overlay-Primary-Overlay-50);
+    }
+    
+    /* Theme toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--Background-Neutral-Neutral-50);
+      border: 1px solid var(--Stroke-Neutral-Neutral-200);
+      border-radius: 24px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--Text-Neutral-Neutral-700);
+    }
+    
+    .theme-toggle:hover {
+      background: var(--Background-Neutral-Overlay-Neutral-Overlay-100);
+    }
+    
+    /* Static modal preview */
+    .modal-preview {
+      position: relative;
+      padding: 48px;
+      background-color: var(--Background-Neutral-Overlay-Neutral-Overlay-100);
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+    }
+    
+    .modal-preview .modal {
+      position: relative;
+      transform: none;
+      opacity: 1;
+    }
+    
+    .demo-label {
+      font-size: 12px;
+      color: var(--Text-Neutral-Neutral-600);
+      margin-top: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" onclick="toggleTheme()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 3a1 1 0 011 1v1a1 1 0 11-2 0V4a1 1 0 011-1zm0 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm9-6a1 1 0 110 2h-1a1 1 0 110-2h1zM5 12a1 1 0 110 2H4a1 1 0 110-2h1zM12 8a4 4 0 100 8 4 4 0 000-8z"/>
+    </svg>
+    <span id="themeLabel">Light</span>
+  </button>
+  
+  <div class="demo-container">
+    <h1 class="demo-title">Modal Component</h1>
+    <p class="demo-description">
+      Componente de diálogo modal do Design System SENAI BR. Suporta diferentes tamanhos, variantes de formulário e confirmação.
+    </p>
+    
+    <!-- Interactive Demos -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Demonstrações Interativas</h2>
+      
+      <div class="demo-grid">
+        <button class="demo-trigger-btn" onclick="openModal('modal-basic')">
+          Abrir Modal Básico
+        </button>
+        <button class="demo-trigger-btn" onclick="openModal('modal-sheet')">
+          Abrir Modal Sheet (Form)
+        </button>
+        <button class="demo-trigger-btn demo-trigger-btn--secondary" onclick="openModal('modal-confirm-warning')">
+          Abrir Confirmação
+        </button>
+        <button class="demo-trigger-btn demo-trigger-btn--secondary" onclick="openModal('modal-confirm-danger')">
+          Abrir Confirmação Danger
+        </button>
+      </div>
+    </section>
+    
+    <!-- Basic Modal Static -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Modal Básico</h2>
+      
+      <div class="modal-preview">
+        <div class="modal" style="max-width: 500px;">
+          <div class="modal__header">
+            <div class="modal__header-content">
+              <h2 class="modal__title">Título do Modal</h2>
+              <p class="modal__description">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's.</p>
+            </div>
+            <button class="modal__close" aria-label="Fechar">
+              <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+          </div>
+          <div class="modal__body">
+            <p style="color: var(--Text-Neutral-Neutral-700); font-size: 14px; line-height: 1.6;">
+              Este é o conteúdo do modal. Você pode colocar qualquer tipo de conteúdo aqui, incluindo texto, imagens, formulários, listas e outros componentes.
+            </p>
+          </div>
+          <div class="modal__footer">
+            <button class="modal__btn modal__btn--secondary">Cancelar</button>
+            <button class="modal__btn modal__btn--primary">Confirmar</button>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Modal Default - 500px</p>
+    </section>
+    
+    <!-- Modal Sheet (Form) Static -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Modal Sheet (Formulário)</h2>
+      
+      <div class="modal-preview">
+        <div class="modal modal--sheet" style="max-width: 500px;">
+          <div class="modal__header">
+            <div class="modal__header-content">
+              <h2 class="modal__title">Criar Nova Conta</h2>
+              <p class="modal__description">Preencha os dados abaixo para criar sua conta no sistema.</p>
+            </div>
+            <button class="modal__close" aria-label="Fechar">
+              <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+          </div>
+          <div class="modal__body">
+            <div class="modal__form-row">
+              <label class="modal__label">Nome completo</label>
+              <input type="text" class="modal__input" placeholder="Digite seu nome">
+            </div>
+            <div class="modal__form-row">
+              <label class="modal__label">E-mail</label>
+              <input type="email" class="modal__input" placeholder="seu@email.com">
+            </div>
+            <div class="modal__form-row modal__form-row--horizontal">
+              <div class="modal__form-row">
+                <label class="modal__label">Telefone</label>
+                <input type="tel" class="modal__input" placeholder="(00) 00000-0000">
+              </div>
+              <div class="modal__form-row">
+                <label class="modal__label">CPF</label>
+                <input type="text" class="modal__input" placeholder="000.000.000-00">
+              </div>
+            </div>
+            <div class="modal__form-row">
+              <label class="modal__label">Senha</label>
+              <input type="password" class="modal__input" placeholder="••••••••">
+            </div>
+          </div>
+          <div class="modal__footer">
+            <button class="modal__btn modal__btn--secondary">Cancelar</button>
+            <button class="modal__btn modal__btn--primary">Criar conta</button>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Modal Sheet - Com formulário</p>
+    </section>
+    
+    <!-- Confirmation Modals Static -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Modais de Confirmação</h2>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+        <!-- Warning -->
+        <div class="modal-preview">
+          <div class="modal modal--confirmation">
+            <div class="modal__header">
+              <div class="modal__header-content">
+                <div class="modal__icon modal__icon--warning">
+                  <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                </div>
+                <h2 class="modal__title">Atenção</h2>
+                <p class="modal__description">Tem certeza que deseja continuar com esta ação?</p>
+              </div>
+            </div>
+            <div class="modal__footer">
+              <button class="modal__btn modal__btn--secondary">Cancelar</button>
+              <button class="modal__btn modal__btn--primary">Continuar</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Error/Danger -->
+        <div class="modal-preview">
+          <div class="modal modal--confirmation">
+            <div class="modal__header">
+              <div class="modal__header-content">
+                <div class="modal__icon modal__icon--error">
+                  <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                </div>
+                <h2 class="modal__title">Excluir item</h2>
+                <p class="modal__description">Esta ação não pode ser desfeita. Tem certeza?</p>
+              </div>
+            </div>
+            <div class="modal__footer">
+              <button class="modal__btn modal__btn--secondary">Cancelar</button>
+              <button class="modal__btn modal__btn--danger">Excluir</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Success -->
+        <div class="modal-preview">
+          <div class="modal modal--confirmation">
+            <div class="modal__header">
+              <div class="modal__header-content">
+                <div class="modal__icon modal__icon--success">
+                  <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
+                <h2 class="modal__title">Sucesso!</h2>
+                <p class="modal__description">Sua ação foi concluída com sucesso.</p>
+              </div>
+            </div>
+            <div class="modal__footer">
+              <button class="modal__btn modal__btn--primary">Entendido</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Info -->
+        <div class="modal-preview">
+          <div class="modal modal--confirmation">
+            <div class="modal__header">
+              <div class="modal__header-content">
+                <div class="modal__icon modal__icon--info">
+                  <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                </div>
+                <h2 class="modal__title">Informação</h2>
+                <p class="modal__description">Este é um aviso informativo para o usuário.</p>
+              </div>
+            </div>
+            <div class="modal__footer">
+              <button class="modal__btn modal__btn--primary">OK</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Size Variants -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Variantes de Tamanho</h2>
+      
+      <div class="demo-grid">
+        <button class="demo-trigger-btn demo-trigger-btn--secondary" onclick="openModal('modal-small')">
+          Small (400px)
+        </button>
+        <button class="demo-trigger-btn demo-trigger-btn--secondary" onclick="openModal('modal-default')">
+          Default (617px)
+        </button>
+        <button class="demo-trigger-btn demo-trigger-btn--secondary" onclick="openModal('modal-large')">
+          Large (800px)
+        </button>
+      </div>
+    </section>
+    
+    <!-- Scrollable Modal -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Modal com Scroll</h2>
+      
+      <div class="demo-grid">
+        <button class="demo-trigger-btn" onclick="openModal('modal-scrollable')">
+          Abrir Modal com Conteúdo Longo
+        </button>
+      </div>
+    </section>
+  </div>
+  
+  <!-- MODAIS INTERATIVOS -->
+  
+  <!-- Modal Básico -->
+  <div class="modal-overlay" id="modal-basic">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-basic-title">
+      <div class="modal__header">
+        <div class="modal__header-content">
+          <h2 class="modal__title" id="modal-basic-title">Título do Modal</h2>
+          <p class="modal__description">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+        </div>
+        <button class="modal__close" onclick="closeModal('modal-basic')" aria-label="Fechar">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p style="color: var(--Text-Neutral-Neutral-700); font-size: 14px; line-height: 1.6;">
+          Este é o conteúdo do modal básico. Você pode adicionar qualquer tipo de conteúdo aqui.
+        </p>
+      </div>
+      <div class="modal__footer">
+        <button class="modal__btn modal__btn--secondary" onclick="closeModal('modal-basic')">Cancelar</button>
+        <button class="modal__btn modal__btn--primary" onclick="closeModal('modal-basic')">Confirmar</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Sheet -->
+  <div class="modal-overlay" id="modal-sheet">
+    <div class="modal modal--sheet" role="dialog" aria-modal="true" aria-labelledby="modal-sheet-title">
+      <div class="modal__header">
+        <div class="modal__header-content">
+          <h2 class="modal__title" id="modal-sheet-title">Novo Usuário</h2>
+          <p class="modal__description">Preencha os dados para cadastrar um novo usuário.</p>
+        </div>
+        <button class="modal__close" onclick="closeModal('modal-sheet')" aria-label="Fechar">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <div class="modal__form-row">
+          <label class="modal__label">Nome completo</label>
+          <input type="text" class="modal__input" placeholder="Digite o nome">
+        </div>
+        <div class="modal__form-row">
+          <label class="modal__label">E-mail</label>
+          <input type="email" class="modal__input" placeholder="email@exemplo.com">
+        </div>
+        <div class="modal__form-row">
+          <label class="modal__label">Departamento</label>
+          <input type="text" class="modal__input" placeholder="Selecione...">
+        </div>
+        <div class="modal__form-row">
+          <label class="modal__label">Cargo</label>
+          <input type="text" class="modal__input" placeholder="Digite o cargo">
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="modal__btn modal__btn--secondary" onclick="closeModal('modal-sheet')">Cancelar</button>
+        <button class="modal__btn modal__btn--primary">Salvar</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Confirmation Warning -->
+  <div class="modal-overlay" id="modal-confirm-warning">
+    <div class="modal modal--confirmation" role="alertdialog" aria-modal="true" aria-labelledby="modal-confirm-warning-title">
+      <div class="modal__header">
+        <div class="modal__header-content">
+          <div class="modal__icon modal__icon--warning">
+            <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+          </div>
+          <h2 class="modal__title" id="modal-confirm-warning-title">Atenção</h2>
+          <p class="modal__description">Tem certeza que deseja continuar com esta ação? Esta operação pode afetar outros registros.</p>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="modal__btn modal__btn--secondary" onclick="closeModal('modal-confirm-warning')">Cancelar</button>
+        <button class="modal__btn modal__btn--primary" onclick="closeModal('modal-confirm-warning')">Continuar</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Confirmation Danger -->
+  <div class="modal-overlay" id="modal-confirm-danger">
+    <div class="modal modal--confirmation" role="alertdialog" aria-modal="true" aria-labelledby="modal-confirm-danger-title">
+      <div class="modal__header">
+        <div class="modal__header-content">
+          <div class="modal__icon modal__icon--error">
+            <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          </div>
+          <h2 class="modal__title" id="modal-confirm-danger-title">Excluir permanentemente</h2>
+          <p class="modal__description">Esta ação não pode ser desfeita. Todos os dados relacionados serão perdidos.</p>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="modal__btn modal__btn--secondary" onclick="closeModal('modal-confirm-danger')">Cancelar</button>
+        <button class="modal__btn modal__btn--danger" onclick="closeModal('modal-confirm-danger')">Excluir</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Small -->
+  <div class="modal-overlay" id="modal-small">
+    <div class="modal modal--small" role="dialog" aria-modal="true">
+      <div class="modal__header">
+        <div class="modal__header-content">
+          <h2 class="modal__title">Modal Pequeno</h2>
+          <p class="modal__description">Largura máxima de 400px.</p>
+        </div>
+        <button class="modal__close" onclick="closeModal('modal-small')" aria-label="Fechar">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p style="color: var(--Text-Neutral-Neutral-700); font-size: 14px;">Ideal para mensagens curtas ou confirmações simples.</p>
+      </div>
+      <div class="modal__footer">
+        <button class="modal__btn modal__btn--primary" onclick="closeModal('modal-small')">OK</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Default -->
+  <div class="modal-overlay" id="modal-default">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal__header">
+        <div class="modal__header-content">
+          <h2 class="modal__title">Modal Padrão</h2>
+          <p class="modal__description">Largura máxima de 617px - tamanho padrão do Figma.</p>
+        </div>
+        <button class="modal__close" onclick="closeModal('modal-default')" aria-label="Fechar">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p style="color: var(--Text-Neutral-Neutral-700); font-size: 14px;">Tamanho padrão para a maioria dos casos de uso.</p>
+      </div>
+      <div class="modal__footer">
+        <button class="modal__btn modal__btn--secondary" onclick="closeModal('modal-default')">Cancelar</button>
+        <button class="modal__btn modal__btn--primary" onclick="closeModal('modal-default')">Confirmar</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Large -->
+  <div class="modal-overlay" id="modal-large">
+    <div class="modal modal--large" role="dialog" aria-modal="true">
+      <div class="modal__header">
+        <div class="modal__header-content">
+          <h2 class="modal__title">Modal Grande</h2>
+          <p class="modal__description">Largura máxima de 800px - para conteúdos complexos.</p>
+        </div>
+        <button class="modal__close" onclick="closeModal('modal-large')" aria-label="Fechar">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p style="color: var(--Text-Neutral-Neutral-700); font-size: 14px;">Ideal para tabelas, formulários extensos ou conteúdo rico.</p>
+      </div>
+      <div class="modal__footer">
+        <button class="modal__btn modal__btn--secondary" onclick="closeModal('modal-large')">Cancelar</button>
+        <button class="modal__btn modal__btn--primary" onclick="closeModal('modal-large')">Confirmar</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Scrollable -->
+  <div class="modal-overlay" id="modal-scrollable">
+    <div class="modal modal--scrollable" role="dialog" aria-modal="true">
+      <div class="modal__header">
+        <div class="modal__header-content">
+          <h2 class="modal__title">Termos de Uso</h2>
+          <p class="modal__description">Leia atentamente os termos abaixo antes de continuar.</p>
+        </div>
+        <button class="modal__close" onclick="closeModal('modal-scrollable')" aria-label="Fechar">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal__body" style="max-height: 300px;">
+        <div style="color: var(--Text-Neutral-Neutral-700); font-size: 14px; line-height: 1.6;">
+          <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--Text-Neutral-Neutral-950);">1. Aceitação dos Termos</h3>
+          <p style="margin-bottom: 16px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          
+          <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--Text-Neutral-Neutral-950);">2. Uso do Serviço</h3>
+          <p style="margin-bottom: 16px;">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+          
+          <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--Text-Neutral-Neutral-950);">3. Privacidade</h3>
+          <p style="margin-bottom: 16px;">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+          
+          <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--Text-Neutral-Neutral-950);">4. Responsabilidades</h3>
+          <p style="margin-bottom: 16px;">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+          
+          <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--Text-Neutral-Neutral-950);">5. Modificações</h3>
+          <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="modal__btn modal__btn--secondary" onclick="closeModal('modal-scrollable')">Recusar</button>
+        <button class="modal__btn modal__btn--primary" onclick="closeModal('modal-scrollable')">Aceitar</button>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const label = document.getElementById('themeLabel');
+      
+      if (html.getAttribute('data-theme') === 'dark') {
+        html.removeAttribute('data-theme');
+        label.textContent = 'Light';
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        label.textContent = 'Dark';
+      }
+    }
+    
+    function openModal(id) {
+      const overlay = document.getElementById(id);
+      if (overlay) {
+        overlay.classList.add('modal-overlay--visible');
+        document.body.style.overflow = 'hidden';
+        
+        // Focus first focusable element
+        const modal = overlay.querySelector('.modal');
+        const focusable = modal.querySelector('button, input, [tabindex]:not([tabindex="-1"])');
+        if (focusable) focusable.focus();
+      }
+    }
+    
+    function closeModal(id) {
+      const overlay = document.getElementById(id);
+      if (overlay) {
+        overlay.classList.remove('modal-overlay--visible');
+        document.body.style.overflow = '';
+      }
+    }
+    
+    // Close on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          overlay.classList.remove('modal-overlay--visible');
+          document.body.style.overflow = '';
+        }
+      });
+    });
+    
+    // Close on ESC key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const visibleModal = document.querySelector('.modal-overlay--visible');
+        if (visibleModal) {
+          visibleModal.classList.remove('modal-overlay--visible');
+          document.body.style.overflow = '';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

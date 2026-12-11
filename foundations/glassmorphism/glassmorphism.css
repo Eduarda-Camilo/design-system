@@ -1,0 +1,278 @@
+/* ============================================
+   SENAI BR Design System - Glassmorphism
+   Foundation: Background Blur Effects
+   ============================================ */
+
+:root {
+  /* Base Color for Glass Effect */
+  --glass-base-color: 34, 39, 42; /* #22272A in RGB */
+  
+  /* Glassmorphism Tokens */
+  --glass-300-blur: 8px;
+  --glass-300-opacity: 0.3;
+  --glass-300-bg: rgba(var(--glass-base-color), 0.3);
+  
+  --glass-400-blur: 16px;
+  --glass-400-opacity: 0.4;
+  --glass-400-bg: rgba(var(--glass-base-color), 0.4);
+  
+  --glass-500-blur: 32px;
+  --glass-500-opacity: 0.5;
+  --glass-500-bg: rgba(var(--glass-base-color), 0.5);
+  
+  --glass-700-blur: 48px;
+  --glass-700-opacity: 0.7;
+  --glass-700-bg: rgba(var(--glass-base-color), 0.7);
+  
+  --glass-900-blur: 64px;
+  --glass-900-opacity: 0.9;
+  --glass-900-bg: rgba(var(--glass-base-color), 0.9);
+}
+
+/* ============================================
+   Glassmorphism Classes
+   ============================================ */
+
+.glass {
+  border-radius: 16px;
+}
+
+.glass-300 {
+  background: var(--glass-300-bg);
+  backdrop-filter: blur(var(--glass-300-blur));
+  -webkit-backdrop-filter: blur(var(--glass-300-blur));
+}
+
+.glass-400 {
+  background: var(--glass-400-bg);
+  backdrop-filter: blur(var(--glass-400-blur));
+  -webkit-backdrop-filter: blur(var(--glass-400-blur));
+}
+
+.glass-500 {
+  background: var(--glass-500-bg);
+  backdrop-filter: blur(var(--glass-500-blur));
+  -webkit-backdrop-filter: blur(var(--glass-500-blur));
+}
+
+.glass-700 {
+  background: var(--glass-700-bg);
+  backdrop-filter: blur(var(--glass-700-blur));
+  -webkit-backdrop-filter: blur(var(--glass-700-blur));
+}
+
+.glass-900 {
+  background: var(--glass-900-bg);
+  backdrop-filter: blur(var(--glass-900-blur));
+  -webkit-backdrop-filter: blur(var(--glass-900-blur));
+}
+
+/* ============================================
+   Glassmorphism Documentation Styles
+   ============================================ */
+
+.glassmorphism-container {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 64px;
+  background: #222728;
+  min-height: 100vh;
+}
+
+.glassmorphism-header {
+  margin-bottom: 0;
+}
+
+.glassmorphism-header .subtitle {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  color: #CBD4D6;
+  margin: 0 0 16px 0;
+}
+
+.glassmorphism-header h1 {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 64px;
+  color: #FFFFFF;
+  margin: 0 0 24px 0;
+}
+
+.glassmorphism-header .description {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  color: #CBD4D6;
+  margin: 0;
+  max-width: 1000px;
+}
+
+.glass-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 32px;
+}
+
+.glass-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.glass-preview {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  background: #222728;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Holographic background for preview */
+.glass-preview::before {
+  content: '';
+  position: absolute;
+  width: 345px;
+  height: 294px;
+  top: -50px;
+  left: -50px;
+  background: rgba(19, 72, 186, 1);
+  filter: blur(181px);
+}
+
+.glass-preview::after {
+  content: '';
+  position: absolute;
+  width: 495px;
+  height: 537px;
+  bottom: -150px;
+  right: -150px;
+  background: rgba(245, 99, 26, 1);
+  filter: blur(181px);
+}
+
+.glass-sample {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  border-radius: 16px;
+  z-index: 1;
+}
+
+.glass-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.glass-level {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  color: #FFFFFF;
+}
+
+.glass-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.glass-spec {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  color: #CBD4D6;
+}
+
+.glass-token {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 18px;
+  color: #F37021;
+  background: rgba(243, 112, 33, 0.1);
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-top: 8px;
+  display: inline-block;
+}
+
+/* Token Reference Section */
+.token-reference {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 16px;
+}
+
+.token-reference h3 {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin: 0 0 16px 0;
+}
+
+.token-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.token-table th,
+.token-table td {
+  padding: 12px 16px;
+  text-align: left;
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.token-table th {
+  color: #CBD4D6;
+  font-weight: 400;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.token-table td {
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.token-table code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: #F37021;
+  background: rgba(243, 112, 33, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Footer */
+.glassmorphism-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 32px;
+  border-top: 1px solid #3A3F40;
+}
+
+.glassmorphism-footer .logo {
+  color: #FFFFFF;
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.glassmorphism-footer .label {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 14px;
+  color: #CBD4D6;
+}

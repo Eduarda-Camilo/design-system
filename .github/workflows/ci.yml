@@ -1,0 +1,48 @@
+name: Design System CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/quality/package-lock.json
+      - run: npm ci
+      - run: npm --prefix tools/quality ci
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm run typecheck:tooling
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run test:package
+      - run: npm run test:package:types
+      - run: npm run size:check
+      - run: npm run docs:generate
+      - run: npm run docs:check
+      - run: npm run storybook:generate
+      - run: git diff --exit-code -- docs/componentes docs/TOKENS-GERADOS.md docs/API-CONSISTENCIA.md stories/generated
+      - run: npm run storybook:build
+      - run: npm run package:pack
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npx playwright install --with-deps chromium
+      - run: npm run storybook:verify
+      - run: npm run consumer:install
+      - run: npm --prefix examples/consumer run build
+      - run: npm run test:package:browser
+      - run: npm run test:a11y
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: design-system-reports
+          path: artifacts/
+          retention-days: 14

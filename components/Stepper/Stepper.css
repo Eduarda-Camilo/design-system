@@ -1,0 +1,8 @@
+/* Stepper (Step) — Figma 12694:10091: passo pad 12/8/12/4, gap 12, ícone 24 + texto 16/24; Default Neutral 500; Selected Primary 600 + SemiBold Text 900. */
+.stepper { display: flex; align-items: center; flex-wrap: wrap; font-family: var(--Family-Brand), sans-serif; list-style: none; margin: 0; padding: 0; }
+.step { box-sizing: border-box; display: inline-flex; align-items: center; gap: 12px; padding: 12px 8px 12px 4px; margin: 0; border: 0; background: none; cursor: pointer; font: var(--Body-S-Weight-Regular) var(--Body-S-Size)/var(--Body-S-Line) var(--Family-Brand), sans-serif; color: var(--Text-Neutral-Neutral-500); border-radius: 8px; }
+.step__icon { width: 24px; height: 24px; flex-shrink: 0; color: var(--Icon-Neutral-Neutral-500); background-color: currentColor; -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.step:hover { color: var(--Text-Neutral-Neutral-900); }
+.step:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: 2px; }
+.step[aria-current="step"] { font-weight: var(--Weight-Semibold); color: var(--Text-Neutral-Neutral-900); }
+.step[aria-current="step"] .step__icon { color: var(--Color-Primitives-Primary-600); }

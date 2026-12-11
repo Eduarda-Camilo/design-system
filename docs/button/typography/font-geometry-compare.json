@@ -1,0 +1,200 @@
+[
+  {
+    "figmaNode": "5608:390",
+    "variant": "filled",
+    "size": "lg",
+    "figma": {
+      "btn": "167x56",
+      "textBox": "103x28 @32,14",
+      "ink": "100.556x13.025 d(0.264,8.15)"
+    },
+    "browser": {
+      "btn": "166.219x56",
+      "textWidthFrac": 102.219,
+      "textX": 32,
+      "lineBoxTop": 14,
+      "baselineY": 33,
+      "advance": 102.208,
+      "inkW": 102.773,
+      "inkAscent": 13,
+      "inkDescent": 0,
+      "fontBoxAsc": 19,
+      "fontBoxDesc": 5
+    },
+    "deltas": {
+      "textWidth_figmaMinusBrowser": 0.781,
+      "btnWidth_figmaMinusBrowser": 0.781,
+      "textX_figmaMinusBrowser": 0,
+      "inkW_figmaMinusBrowser": -2.218,
+      "inkTopInTextBox_figma": 8.15,
+      "inkTopInTextBox_browser": 6,
+      "inkLeftInTextBox_figma": 0.264,
+      "inkLeftInTextBox_browser": -1
+    }
+  },
+  {
+    "figmaNode": "5608:422",
+    "variant": "filled",
+    "size": "md",
+    "figma": {
+      "btn": "139x48",
+      "textBox": "91x24 @24,12",
+      "ink": "89.383x11.578 d(0.234,6.578)"
+    },
+    "browser": {
+      "btn": "138.859x48",
+      "textWidthFrac": 90.859,
+      "textX": 24,
+      "lineBoxTop": 12,
+      "baselineY": 29,
+      "advance": 90.852,
+      "inkW": 91.688,
+      "inkAscent": 12,
+      "inkDescent": 0,
+      "fontBoxAsc": 17,
+      "fontBoxDesc": 5
+    },
+    "deltas": {
+      "textWidth_figmaMinusBrowser": 0.141,
+      "btnWidth_figmaMinusBrowser": 0.141,
+      "textX_figmaMinusBrowser": 0,
+      "inkW_figmaMinusBrowser": -2.305,
+      "inkTopInTextBox_figma": 6.578,
+      "inkTopInTextBox_browser": 5,
+      "inkLeftInTextBox_figma": 0.234,
+      "inkLeftInTextBox_browser": -1
+    }
+  },
+  {
+    "figmaNode": "5608:488",
+    "variant": "filled",
+    "size": "sm",
+    "figma": {
+      "btn": "112x40",
+      "textBox": "80x20 @16,10",
+      "ink": "78.210x10.131 d(0.205,5.006)"
+    },
+    "browser": {
+      "btn": "111.500x40",
+      "textWidthFrac": 79.5,
+      "textX": 16,
+      "lineBoxTop": 10,
+      "baselineY": 25,
+      "advance": 79.495,
+      "inkW": 80.602,
+      "inkAscent": 10,
+      "inkDescent": 0,
+      "fontBoxAsc": 15,
+      "fontBoxDesc": 4
+    },
+    "deltas": {
+      "textWidth_figmaMinusBrowser": 0.5,
+      "btnWidth_figmaMinusBrowser": 0.5,
+      "textX_figmaMinusBrowser": 0,
+      "inkW_figmaMinusBrowser": -2.392,
+      "inkTopInTextBox_figma": 5.006,
+      "inkTopInTextBox_browser": 5,
+      "inkLeftInTextBox_figma": 0.205,
+      "inkLeftInTextBox_browser": -1
+    }
+  },
+  {
+    "figmaNode": "5608:554",
+    "variant": "filled",
+    "size": "xs",
+    "figma": {
+      "btn": "93x32",
+      "textBox": "69x18 @12,7",
+      "ink": "67.037x8.684 d(0.176,5.434)"
+    },
+    "browser": {
+      "btn": "92.141x32",
+      "textWidthFrac": 68.141,
+      "textX": 12,
+      "lineBoxTop": 7,
+      "baselineY": 20,
+      "advance": 68.139,
+      "inkW": 68.516,
+      "inkAscent": 9,
+      "inkDescent": 0,
+      "fontBoxAsc": 13,
+      "fontBoxDesc": 4
+    },
+    "deltas": {
+      "textWidth_figmaMinusBrowser": 0.859,
+      "btnWidth_figmaMinusBrowser": 0.859,
+      "textX_figmaMinusBrowser": 0,
+      "inkW_figmaMinusBrowser": -1.479,
+      "inkTopInTextBox_figma": 5.434,
+      "inkTopInTextBox_browser": 4,
+      "inkLeftInTextBox_figma": 0.176,
+      "inkLeftInTextBox_browser": -1
+    }
+  },
+  {
+    "figmaNode": "5608:556",
+    "variant": "outline",
+    "size": "xs",
+    "figma": {
+      "btn": "93x32",
+      "textBox": "69x18 @12,7",
+      "ink": "67.037x8.684 d(0.176,5.434)"
+    },
+    "browser": {
+      "btn": "92.141x32",
+      "textWidthFrac": 68.141,
+      "textX": 12,
+      "lineBoxTop": 7,
+      "baselineY": 20,
+      "advance": 68.139,
+      "inkW": 68.516,
+      "inkAscent": 9,
+      "inkDescent": 0,
+      "fontBoxAsc": 13,
+      "fontBoxDesc": 4
+    },
+    "deltas": {
+      "textWidth_figmaMinusBrowser": 0.859,
+      "btnWidth_figmaMinusBrowser": 0.859,
+      "textX_figmaMinusBrowser": 0,
+      "inkW_figmaMinusBrowser": -1.479,
+      "inkTopInTextBox_figma": 5.434,
+      "inkTopInTextBox_browser": 4,
+      "inkLeftInTextBox_figma": 0.176,
+      "inkLeftInTextBox_browser": -1
+    }
+  },
+  {
+    "figmaNode": "26219:10090",
+    "variant": "outline",
+    "size": "xs",
+    "figma": {
+      "btn": "93x32",
+      "textBox": "69x18 @12,7",
+      "ink": "67.037x8.684 d(0.176,5.434)"
+    },
+    "browser": {
+      "btn": "92.141x32",
+      "textWidthFrac": 68.141,
+      "textX": 12,
+      "lineBoxTop": 7,
+      "baselineY": 20,
+      "advance": 68.139,
+      "inkW": 68.516,
+      "inkAscent": 9,
+      "inkDescent": 0,
+      "fontBoxAsc": 13,
+      "fontBoxDesc": 4
+    },
+    "deltas": {
+      "textWidth_figmaMinusBrowser": 0.859,
+      "btnWidth_figmaMinusBrowser": 0.859,
+      "textX_figmaMinusBrowser": 0,
+      "inkW_figmaMinusBrowser": -1.479,
+      "inkTopInTextBox_figma": 5.434,
+      "inkTopInTextBox_browser": 4,
+      "inkLeftInTextBox_figma": 0.176,
+      "inkLeftInTextBox_browser": -1
+    }
+  }
+]

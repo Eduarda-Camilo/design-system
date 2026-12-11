@@ -1,0 +1,600 @@
+/**
+ * Button Component - Design System SENAI BR
+ * Fonte canônica - Todos os consumidores devem importar este arquivo
+ * 
+ * Referência Figma: https://www.figma.com/design/KDg6yfY533rksuzdYeYnmm/Design-System-DN?node-id=5608-389
+ * 
+ * BUTTON (com texto):
+ *   Variantes: Filled, Outline, Subtle, IA, Light
+ *   Tamanhos: LG, MD, SM, XS
+ *   Estados: Default, Hover, Click (Active), Disable
+ *   Posição ícone: Off, Left, Right
+ * 
+ * ACTION ICON (só ícone):
+ *   Variantes: Filled, Outline, Subtle, Light
+ *   Tamanhos: LG, MD, SM, XS
+ *   Estados: Default, Hover, Click (Active), Disable
+ */
+
+/* ===========================================
+   BASE BUTTON
+   =========================================== */
+/* Os ícones vêm de @mui/icons-material (src/icons/iconMask.ts injeta --btn-icon no slot). */
+
+/* Estados para documentacao/captura: .is-hover e .is-active reutilizam a MESMA regra de :hover/:active
+   (seletor alternativo na mesma declaracao; nenhuma aparencia duplicada). Nao usar em producao. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  font-family: var(--Family-Brand), sans-serif;
+  font-weight: var(--Weight-Semibold);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.btn:disabled,
+.btn.btn--disabled {
+  cursor: not-allowed;
+}
+
+/* ===========================================
+   TAMANHOS - BUTTON (com texto)
+   Tokens mapeados do Figma
+   =========================================== */
+
+/* LG - Large: 56px height */
+.btn--lg {
+  padding: var(--Spacing-S) var(--Spacing-L);  /* 16px 32px */
+  border-radius: var(--Corner-XS);              /* 12px */
+  gap: var(--Spacing-XXS);                      /* 8px */
+  font-size: var(--Body-M-Size);                /* 18px */
+  line-height: var(--Body-M-Line);              /* 28px */
+  letter-spacing: var(--Body-Large-Tracking);
+  height: 56px;
+}
+
+/* MD - Medium: 48px height */
+.btn--md {
+  padding: var(--Spacing-XS) var(--Spacing-M);  /* 12px 24px */
+  border-radius: var(--Corner-XS);              /* 12px */
+  gap: var(--Spacing-XXS);                      /* 8px */
+  font-size: var(--Body-S-Size);                /* 16px */
+  line-height: var(--Body-S-Line);              /* 24px */
+  letter-spacing: var(--Body-Medium-Tracking);
+  height: 48px;
+}
+
+/* SM - Small: 40px height */
+.btn--sm {
+  padding: var(--Spacing-XXS) var(--Spacing-S); /* 8px 16px */
+  border-radius: var(--Corner-XXS);             /* 8px */
+  gap: var(--Spacing-XXS);                      /* 8px */
+  font-size: var(--Body-XS-Size);               /* 14px */
+  line-height: var(--Body-XS-Line);             /* 20px */
+  letter-spacing: var(--Body-Small-Tracking);
+  height: 40px;
+}
+
+/* XS - Extra Small: 32px height */
+.btn--xs {
+  padding: var(--Spacing-XXS) var(--Spacing-XS); /* 8px 12px */
+  border-radius: var(--Corner-XXS);              /* 8px */
+  gap: var(--Spacing-XXXS);                      /* 4px */
+  font-size: var(--Body-XXS-Size);               /* 12px */
+  line-height: var(--Body-XXS-Line);             /* 18px */
+  letter-spacing: var(--Body-Extra-Small-Tracking);
+  height: 32px;
+}
+
+/* ===========================================
+   VARIANTE: FILLED
+   Background: Primary 700 → 600 (hover) → 800 (active)
+   Text: Neutral Light
+   =========================================== */
+.btn--filled {
+  background-color: var(--Background-Primary-Primary-700);
+  color: var(--Text-Neutral-Light);
+  border: none;
+}
+
+.btn--filled:hover:not(:disabled):not(.btn--disabled),
+.btn--filled.is-hover:not(:disabled):not(.btn--disabled) {
+  background-color: var(--Background-Primary-Primary-600);
+}
+
+.btn--filled:active:not(:disabled):not(.btn--disabled),
+.btn--filled.is-active:not(:disabled):not(.btn--disabled) {
+  background-color: var(--Background-Primary-Primary-800);
+}
+
+.btn--filled:disabled,
+.btn--filled.btn--disabled {
+  background-color: var(--Background-Primary-Overlay-Primary-Overlay-300);
+  color: var(--Text-Neutral-Light);
+}
+
+/* ===========================================
+   VARIANTE: OUTLINE
+   Border: Primary 700 (1.5px) → 600 (hover) → 800 (active)
+   Text: Primary 700
+   =========================================== */
+.btn--outline {
+  background-color: transparent;
+  color: var(--Text-Primary-Primary-700);
+  /* Stroke interno 1.5px (Figma: inside). Sem border: Chrome arredonda 1.5px para 1px em DPR 1 e altera o layout. */
+  --btn-stroke: var(--Stroke-Primary-Primary-700);
+  box-shadow: inset 0 0 0 1.5px var(--btn-stroke);
+}
+
+.btn--outline:hover:not(:disabled):not(.btn--disabled),
+.btn--outline.is-hover:not(:disabled):not(.btn--disabled) {
+  color: var(--Text-Primary-Primary-600);
+  background-color: var(--Background-Primary-Overlay-Primary-Overlay-50);
+  --btn-stroke: var(--Stroke-Primary-Primary-600);
+}
+
+.btn--outline:active:not(:disabled):not(.btn--disabled),
+.btn--outline.is-active:not(:disabled):not(.btn--disabled) {
+  color: var(--Text-Primary-Primary-800);
+  background-color: var(--Background-Primary-Overlay-Primary-Overlay-100);
+  --btn-stroke: var(--Stroke-Primary-Primary-800);
+}
+
+.btn--outline:disabled,
+.btn--outline.btn--disabled {
+  background-color: transparent;
+  color: var(--Text-Neutral-Neutral-500);
+  --btn-stroke: var(--Stroke-Neutral-Neutral-500);
+}
+
+/* ===========================================
+   VARIANTE: SUBTLE
+   Background: transparent → Overlay 50 (hover) → Overlay 100 (active)
+   Text: Primary 700
+   =========================================== */
+.btn--subtle {
+  background-color: transparent;
+  color: var(--Text-Primary-Primary-700);
+  border: none;
+}
+
+.btn--subtle:hover:not(:disabled):not(.btn--disabled),
+.btn--subtle.is-hover:not(:disabled):not(.btn--disabled) {
+  color: var(--Text-Primary-Primary-600);
+  background-color: var(--Background-Primary-Overlay-Primary-Overlay-50);
+}
+
+.btn--subtle:active:not(:disabled):not(.btn--disabled),
+.btn--subtle.is-active:not(:disabled):not(.btn--disabled) {
+  color: var(--Text-Primary-Primary-800);
+  background-color: var(--Background-Primary-Overlay-Primary-Overlay-100);
+}
+
+.btn--subtle:disabled,
+.btn--subtle.btn--disabled {
+  color: var(--Text-Neutral-Neutral-500);
+}
+
+/* ===========================================
+   VARIANTE: LIGHT
+   Background: Neutral Overlay 900 -> Primary 600 (hover) -> Primary 800 (active)
+   Texto (binding original do Figma, audit-figma-patterns.json):
+     Default: Text/Primary/Primary 700
+     Hover e Disable: MD/SM/XS -> Background/Neutral/Light; LG -> Text/Neutral/Light
+     Click: todos os tamanhos -> Text/Neutral/Light
+   =========================================== */
+.btn--light {
+  background-color: var(--Background-Neutral-Overlay-Neutral-Overlay-900);
+  color: var(--Text-Primary-Primary-700);
+  border: none;
+}
+
+.btn--light:hover:not(:disabled):not(.btn--disabled),
+.btn--light.is-hover:not(:disabled):not(.btn--disabled) {
+  background-color: var(--Background-Primary-Primary-600);
+  color: var(--Background-Neutral-Light);
+}
+
+.btn--light:active:not(:disabled):not(.btn--disabled),
+.btn--light.is-active:not(:disabled):not(.btn--disabled) {
+  background-color: var(--Background-Primary-Primary-800);
+  color: var(--Text-Neutral-Light);
+}
+
+.btn--light:disabled,
+.btn--light.btn--disabled {
+  background-color: var(--Background-Primary-Overlay-Primary-Overlay-300);
+  color: var(--Background-Neutral-Light);
+}
+
+/* LG liga Hover e Disable a Text/Neutral/Light */
+.btn--light.btn--lg:hover:not(:disabled):not(.btn--disabled),
+.btn--light.btn--lg.is-hover:not(:disabled):not(.btn--disabled),
+.btn--light.btn--lg:disabled,
+.btn--light.btn--lg.btn--disabled {
+  color: var(--Text-Neutral-Light);
+}
+/* ===========================================
+   VARIANTE: IA (Gradiente)
+   Fonte: audit-ia-gradients.json + audit-figma-patterns.json (Figma Plugin API)
+   - Stroke e texto: gradiente linear "to bottom left" (matriz Figma ~(-0.50, 0.50) = canto
+     superior direito 0% -> inferior esquerdo 100%), 6 stops Secondary 700/600, Primary 600/500/400/300.
+   - Stroke 1px em MD/SM/XS e 1.5px em LG (strokeWeight do Figma).
+   - Hover: fill radial (Overlay Primary 500 -> Overlay Warning 50) com opacidade 20%.
+   - Click: fill linear (Secondary 100/400, Neutral 300, Primary 300) com opacidade 10%.
+   - Disable: stroke, texto e icone em gradiente de 4 stops (Secondary 100/400, Neutral 300, Primary 300).
+   =========================================== */
+.btn--ia,
+.btn-icon--ia,
+.avatar--notification {
+  --btn-ia-gradient: linear-gradient(
+    to bottom left,
+    var(--Color-Primitives-Secondary-700) 0%,
+    var(--Color-Primitives-Secondary-600) 5%,
+    var(--Color-Primitives-Primary-600) 54.1667%,
+    var(--Color-Primitives-Primary-500) 71.6667%,
+    var(--Color-Primitives-Primary-400) 88.6667%,
+    var(--Color-Primitives-Primary-300) 100%
+  );
+  --btn-ia-fill: linear-gradient(transparent, transparent);
+  --btn-ia-sw: 1px;
+  --btn-ia-hover-opacity: 20%;
+}
+
+/* Action Icon: Hover radial com 30% (Figma 5608:827), nao 20% */
+.btn-icon--ia {
+  --btn-ia-hover-opacity: 30%;
+}
+
+.btn--ia {
+  position: relative;
+  border: none;
+  background-color: transparent;
+  /* fill do estado (Hover/Click); o gradiente do texto fica em .btn__label */
+  background-image: var(--btn-ia-fill);
+  -webkit-text-fill-color: transparent;
+}
+
+/* Gradiente do texto isolado na caixa do texto (Figma: texto 91x24 em MD), sem incluir icone/gap.
+   Markup: <button class="btn btn--ia ..."><span class="btn__label">Text Button</span></button> */
+.btn--ia .btn__label {
+  display: inline-block;
+  background-image: var(--btn-ia-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.btn--ia.btn--lg,
+.btn-icon--ia.btn-icon--lg {
+  --btn-ia-sw: 1.5px;
+}
+
+/* Stroke em gradiente via pseudo-elemento mascarado */
+.btn--ia::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--btn-ia-sw);
+  background: var(--btn-ia-gradient);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.btn--ia:hover:not(:disabled):not(.btn--disabled),
+.btn--ia.is-hover:not(:disabled):not(.btn--disabled),
+.btn-icon--ia:hover:not(:disabled):not(.btn-icon--disabled),
+.btn-icon--ia.is-hover:not(:disabled):not(.btn-icon--disabled) {
+  --btn-ia-fill: radial-gradient(
+    ellipse closest-side at 50% 50%,
+    color-mix(in srgb, var(--Overlay-Primary-500) var(--btn-ia-hover-opacity), transparent),
+    color-mix(in srgb, var(--Overlay-Warning-50) var(--btn-ia-hover-opacity), transparent)
+  );
+}
+
+.btn--ia:active:not(:disabled):not(.btn--disabled),
+.btn--ia.is-active:not(:disabled):not(.btn--disabled),
+.btn-icon--ia:active:not(:disabled):not(.btn-icon--disabled),
+.btn-icon--ia.is-active:not(:disabled):not(.btn-icon--disabled) {
+  --btn-ia-fill: linear-gradient(
+    to bottom left,
+    color-mix(in srgb, var(--Color-Primitives-Secondary-100) 10%, transparent) 0%,
+    color-mix(in srgb, var(--Color-Primitives-Secondary-400) 10%, transparent) 34%,
+    color-mix(in srgb, var(--Color-Primitives-Neutral-300) 10%, transparent) 58%,
+    color-mix(in srgb, var(--Color-Primitives-Primary-300) 10%, transparent) 82%
+  );
+}
+
+.btn--ia:disabled,
+.btn--ia.btn--disabled,
+.btn-icon--ia:disabled,
+.btn-icon--ia.btn-icon--disabled {
+  --btn-ia-gradient: linear-gradient(
+    to bottom left,
+    var(--Color-Primitives-Secondary-100) 0%,
+    var(--Color-Primitives-Secondary-400) 34%,
+    var(--Color-Primitives-Neutral-300) 58%,
+    var(--Color-Primitives-Primary-300) 82%
+  );
+}
+/* ===========================================
+   ÍCONES DENTRO DO BUTTON
+   =========================================== */
+.btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn__icon svg {
+  fill: currentColor;
+}
+
+/* Icone por tamanho: SVG oficial do Figma (um arquivo por tamanho, raiz nativa),
+   colorido por mascara para herdar a cor do estado. Figma: LG 24, MD 20, SM 18, XS 16.
+   A mascara (--btn-icon) vem do icone MUI (inline no slot, src/icons/iconMask.ts). */
+.btn__icon {
+  background-color: currentColor;
+  -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat;
+  mask: var(--btn-icon) center / 100% 100% no-repeat;
+}
+
+.btn--lg .btn__icon { width: 24px; height: 24px; }
+.btn--md .btn__icon { width: 20px; height: 20px; }
+.btn--sm .btn__icon { width: 18px; height: 18px; }
+.btn--xs .btn__icon { width: 16px; height: 16px; }
+
+/* IA: o icone usa o mesmo gradiente do estado (texto fica transparente) */
+.btn--ia .btn__icon {
+  background-color: transparent;
+  background-image: var(--btn-ia-gradient);
+  /* Figma: o gradiente pinta o Vector do glyph (10,833 de 20 em MD = 54,1667%; mesma proporcao em
+     LG 13/24, SM 9,75/18, XS 8,667/16, conforme o bbox do path dos SVGs oficiais), nao o slot inteiro.
+     A mascara do SVG oficial e o tamanho/posicao do slot nao mudam. */
+  background-size: 54.1667% 54.1667%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+/* ===========================================
+   FULL WIDTH
+   =========================================== */
+.btn--full {
+  width: 100%;
+}
+
+/* ===========================================
+   ACTION ICON (botao so com icone)  Figma 5608:827 (Light) / 26219:10497 (Dark)
+   Variantes: Filled, Outline, Subtle, Light, IA. Tamanhos LG 56/12, MD 48/12, SM 40/8, XS 32/8.
+   Icone: SVG oficial por tamanho (mesmos assets do Button) 24/20/18/16, centralizado.
+   Tokens de cor de icone/stroke conforme bindings do Figma (ver docs/action-icon/ENTREGA-1.md).
+   Estados para documentacao: .is-hover / .is-active (mesma regra de :hover/:active).
+   =========================================== */
+.btn-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  box-sizing: border-box;
+  background-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-icon:disabled,
+.btn-icon.btn-icon--disabled {
+  cursor: not-allowed;
+}
+
+.btn-icon--lg { width: 56px; height: 56px; padding: var(--Spacing-S);   border-radius: var(--Corner-XS); }
+.btn-icon--md { width: 48px; height: 48px; padding: var(--Spacing-XS);  border-radius: var(--Corner-XS); }
+.btn-icon--sm { width: 40px; height: 40px; padding: var(--Spacing-XXS); border-radius: var(--Corner-XXS); }
+.btn-icon--xs { width: 32px; height: 32px; padding: var(--Spacing-XXS); border-radius: var(--Corner-XXS); }
+/* XXS 22: filho do helper Button remove (Figma 7642:4085): 22x22, padding 8, raio 8, icone 18 */
+.btn-icon--xxs { width: 22px; height: 22px; padding: var(--Spacing-XXS); border-radius: var(--Corner-XXS); }
+
+/* Glifo: mascara do SVG oficial do tamanho (--btn-icon vem do icone MUI, inline no slot). */
+.btn-icon__glyph {
+  display: block;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat;
+  mask: var(--btn-icon) center / 100% 100% no-repeat;
+}
+
+.btn-icon--lg .btn-icon__glyph { width: 24px; height: 24px; }
+.btn-icon--md .btn-icon__glyph { width: 20px; height: 20px; }
+.btn-icon--sm .btn-icon__glyph { width: 18px; height: 18px; }
+.btn-icon--xs .btn-icon__glyph { width: 16px; height: 16px; }
+.btn-icon--xxs .btn-icon__glyph { width: 18px; height: 18px; }
+
+/* Consumidores que ainda colocam <svg> inline (ex.: Badges) herdam a cor e o tamanho do slot. */
+.btn-icon svg { fill: currentColor; flex: none; }
+.btn-icon--lg svg { width: 24px; height: 24px; }
+.btn-icon--md svg { width: 20px; height: 20px; }
+.btn-icon--sm svg { width: 18px; height: 18px; }
+.btn-icon--xs svg { width: 16px; height: 16px; }
+
+/* ---- FILLED: bg Primary 700/600/800; icone Icon/Neutral/Light; Disable overlay 300 ---- */
+.btn-icon--filled {
+  background-color: var(--Background-Primary-Primary-700);
+  color: var(--Icon-Neutral-Light);
+}
+
+.btn-icon--filled:hover:not(:disabled):not(.btn-icon--disabled),
+.btn-icon--filled.is-hover:not(:disabled):not(.btn-icon--disabled) {
+  background-color: var(--Background-Primary-Primary-600);
+}
+
+.btn-icon--filled:active:not(:disabled):not(.btn-icon--disabled),
+.btn-icon--filled.is-active:not(:disabled):not(.btn-icon--disabled) {
+  background-color: var(--Background-Primary-Primary-800);
+}
+
+.btn-icon--filled:disabled,
+.btn-icon--filled.btn-icon--disabled {
+  background-color: var(--Background-Primary-Overlay-Primary-Overlay-300);
+}
+
+/* ---- OUTLINE: stroke interno 1.5px (Stroke/Primary 700/600/800; Disable Stroke/Neutral 700);
+   icone Icon/Primary 700/600/800; Disable Icon/Neutral 700 ---- */
+.btn-icon--outline {
+  --btn-stroke: var(--Stroke-Primary-Primary-700);
+  color: var(--Icon-Primary-Primary-700);
+  box-shadow: inset 0 0 0 1.5px var(--btn-stroke);
+}
+
+.btn-icon--outline:hover:not(:disabled):not(.btn-icon--disabled),
+.btn-icon--outline.is-hover:not(:disabled):not(.btn-icon--disabled) {
+  --btn-stroke: var(--Stroke-Primary-Primary-600);
+  background-color: var(--Background-Primary-Overlay-Primary-Overlay-50);
+  color: var(--Icon-Primary-Primary-600);
+}
+
+.btn-icon--outline:active:not(:disabled):not(.btn-icon--disabled),
+.btn-icon--outline.is-active:not(:disabled):not(.btn-icon--disabled) {
+  --btn-stroke: var(--Stroke-Primary-Primary-800);
+  background-color: var(--Background-Primary-Overlay-Primary-Overlay-100);
+  color: var(--Icon-Primary-Primary-800);
+}
+
+.btn-icon--outline:disabled,
+.btn-icon--outline.btn-icon--disabled {
+  --btn-stroke: var(--Stroke-Neutral-Neutral-700);
+  color: var(--Icon-Neutral-Neutral-700);
+}
+
+/* ---- SUBTLE: icone Icon/Primary 700; Hover 600 (LG fica em 700); Click 800; Disable Icon/Neutral 700 ---- */
+.btn-icon--subtle {
+  color: var(--Icon-Primary-Primary-700);
+}
+
+.btn-icon--subtle:hover:not(:disabled):not(.btn-icon--disabled),
+.btn-icon--subtle.is-hover:not(:disabled):not(.btn-icon--disabled) {
+  background-color: var(--Background-Primary-Overlay-Primary-Overlay-50);
+  color: var(--Icon-Primary-Primary-600);
+}
+
+.btn-icon--subtle.btn-icon--lg:hover:not(:disabled):not(.btn-icon--disabled),
+.btn-icon--subtle.btn-icon--lg.is-hover:not(:disabled):not(.btn-icon--disabled) {
+  color: var(--Icon-Primary-Primary-700);
+}
+
+/* Click no LG: a regra de Hover acima tem especificidade maior e vence :active (pressionar = hover + active) */
+.btn-icon--subtle.btn-icon--lg:active:not(:disabled):not(.btn-icon--disabled),
+.btn-icon--subtle.btn-icon--lg.is-active:not(:disabled):not(.btn-icon--disabled) {
+  color: var(--Icon-Primary-Primary-800);
+}
+
+.btn-icon--subtle:active:not(:disabled):not(.btn-icon--disabled),
+.btn-icon--subtle.is-active:not(:disabled):not(.btn-icon--disabled) {
+  background-color: var(--Background-Primary-Overlay-Primary-Overlay-100);
+  color: var(--Icon-Primary-Primary-800);
+}
+
+.btn-icon--subtle:disabled,
+.btn-icon--subtle.btn-icon--disabled {
+  color: var(--Icon-Neutral-Neutral-700);
+}
+
+/* ---- LIGHT: bg Neutral Overlay 900; icone Icon/Primary 700; Hover/Click bg Primary 600/800 e icone Light;
+   Disable overlay 300 e icone Light ---- */
+.btn-icon--light {
+  background-color: var(--Background-Neutral-Overlay-Neutral-Overlay-900);
+  color: var(--Icon-Primary-Primary-700);
+}
+
+.btn-icon--light:hover:not(:disabled):not(.btn-icon--disabled),
+.btn-icon--light.is-hover:not(:disabled):not(.btn-icon--disabled) {
+  background-color: var(--Background-Primary-Primary-600);
+  color: var(--Icon-Neutral-Light);
+}
+
+.btn-icon--light:active:not(:disabled):not(.btn-icon--disabled),
+.btn-icon--light.is-active:not(:disabled):not(.btn-icon--disabled) {
+  background-color: var(--Background-Primary-Primary-800);
+  color: var(--Icon-Neutral-Light);
+}
+
+.btn-icon--light:disabled,
+.btn-icon--light.btn-icon--disabled {
+  background-color: var(--Background-Primary-Overlay-Primary-Overlay-300);
+  color: var(--Icon-Neutral-Light);
+}
+
+/* ---- IA: gradientes/fills compartilhados com Button (.btn--ia, .btn-icon--ia). Stroke 1.5 LG / 1 demais.
+   O gradiente do icone pinta so o Vector (54,1667% do slot), como no Button. ---- */
+.btn-icon--ia {
+  background-image: var(--btn-ia-fill);
+}
+
+.btn-icon--ia::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--btn-ia-sw);
+  background: var(--btn-ia-gradient);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.btn-icon--ia .btn-icon__glyph {
+  background-color: transparent;
+  background-image: var(--btn-ia-gradient);
+  background-size: 54.1667% 54.1667%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ===========================================
+   BUTTON REMOVE (helper compartilhado; Figma 7642:4096 "Button remove")
+   So COMPOE: wrapper 30x30 (padding 4, gap 4, raio 12, Background/Neutral Overlay/Neutral Overlay 100) em volta de um
+   Action Icon canonico (variante Light, tamanho 22 .btn-icon--xxs, glifo oficial "remove"). A aparencia do filho
+   (22x22, padding 8, raio 8, Overlay 900, icone Primary 700 de 18px) vem do bloco Action Icon acima, de modo que uma
+   mudanca central no Action Icon alcanca este helper e seus consumidores (ex.: Avatar). O Action Icon XS canonico
+   (32x32, icone 16) NAO e este filho: a instancia 7642:4085 usa o tamanho 22 e o glifo "remove" (fonte orfa 5608:874).
+   Markup: <button class="btn-remove" aria-label="Remover"><span class="btn-icon btn-icon--light btn-icon--xxs"><span class="btn-icon__glyph btn-icon__glyph--remove" aria-hidden="true"></span></span></button>
+   =========================================== */
+.btn-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--Spacing-XXXS);
+  padding: var(--Spacing-XXXS);
+  border: none;
+  border-radius: var(--Corner-XS);
+  background-color: var(--Background-Neutral-Overlay-Neutral-Overlay-100);
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+/* Foco por teclado (extra de acessibilidade; sem referencia no Figma) */
+.btn-remove:focus-visible {
+  outline: 2px solid var(--Stroke-Primary-Primary-700);
+  outline-offset: 2px;
+}
+/* ===========================================
+   FOCO POR TECLADO (extra de acessibilidade; sem referencia no Figma)
+   =========================================== */
+.btn:focus-visible,
+.btn-icon:focus-visible {
+  outline: 2px solid var(--Stroke-Primary-Primary-700);
+  outline-offset: 2px;
+}

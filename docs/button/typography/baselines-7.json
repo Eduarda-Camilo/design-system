@@ -1,0 +1,140 @@
+﻿[
+    {
+        "test":  "captura visual - Comparação de Tamanhos",
+        "status":  "failed",
+        "expectedSize":  "1216px by 205px",
+        "actualSize":  "1216px by 201px",
+        "diffPixels":  "4562",
+        "ratio":  "0.02",
+        "attachments":  [
+                            "button-sizes-light-expected.png=.\\tests\\button.spec.cjs-snapshots\\button-sizes-light-chromium-win32.png",
+                            "button-sizes-light-actual.png=.\\test-results\\button-Button-Component-Li-ba43f-al---Comparação-de-Tamanhos-chromium\\button-sizes-light-actual.png",
+                            "button-sizes-light-diff.png=.\\test-results\\button-Button-Component-Li-ba43f-al---Comparação-de-Tamanhos-chromium\\button-sizes-light-diff.png",
+                            "screenshot=.\\test-results\\button-Button-Component-Li-ba43f-al---Comparação-de-Tamanhos-chromium\\test-failed-1.png",
+                            "error-context=.\\test-results\\button-Button-Component-Li-ba43f-al---Comparação-de-Tamanhos-chromium\\error-context.md"
+                        ]
+    },
+    {
+        "test":  "captura visual - Variante Filled",
+        "status":  "failed",
+        "expectedSize":  "1216px by 859px",
+        "actualSize":  "1216px by 853px",
+        "diffPixels":  "22183",
+        "ratio":  "0.03",
+        "attachments":  [
+                            "button-filled-light-expected.png=.\\tests\\button.spec.cjs-snapshots\\button-filled-light-chromium-win32.png",
+                            "button-filled-light-actual.png=.\\test-results\\button-Button-Component-Li-40595-ra-visual---Variante-Filled-chromium\\button-filled-light-actual.png",
+                            "button-filled-light-diff.png=.\\test-results\\button-Button-Component-Li-40595-ra-visual---Variante-Filled-chromium\\button-filled-light-diff.png",
+                            "screenshot=.\\test-results\\button-Button-Component-Li-40595-ra-visual---Variante-Filled-chromium\\test-failed-1.png",
+                            "error-context=.\\test-results\\button-Button-Component-Li-40595-ra-visual---Variante-Filled-chromium\\error-context.md"
+                        ]
+    },
+    {
+        "test":  "captura visual - Variante Outline",
+        "status":  "failed",
+        "expectedSize":  "1216px by 399px",
+        "actualSize":  "1216px by 393px",
+        "diffPixels":  "",
+        "ratio":  "",
+        "attachments":  [
+                            "button-outline-light-expected.png=.\\tests\\button.spec.cjs-snapshots\\button-outline-light-chromium-win32.png",
+                            "button-outline-light-actual.png=.\\test-results\\button-Button-Component-Li-3ac4f-a-visual---Variante-Outline-chromium\\button-outline-light-actual.png",
+                            "button-outline-light-diff.png=.\\test-results\\button-Button-Component-Li-3ac4f-a-visual---Variante-Outline-chromium\\button-outline-light-diff.png",
+                            "screenshot=.\\test-results\\button-Button-Component-Li-3ac4f-a-visual---Variante-Outline-chromium\\test-failed-1.png",
+                            "error-context=.\\test-results\\button-Button-Component-Li-3ac4f-a-visual---Variante-Outline-chromium\\error-context.md"
+                        ]
+    },
+    {
+        "test":  "captura visual - Variante Subtle",
+        "status":  "failed",
+        "expectedSize":  "1216px by 397px",
+        "actualSize":  "1216px by 393px",
+        "diffPixels":  "",
+        "ratio":  "",
+        "attachments":  [
+                            "button-subtle-light-expected.png=.\\tests\\button.spec.cjs-snapshots\\button-subtle-light-chromium-win32.png",
+                            "button-subtle-light-actual.png=.\\test-results\\button-Button-Component-Li-08717-ra-visual---Variante-Subtle-chromium\\button-subtle-light-actual.png",
+                            "button-subtle-light-diff.png=.\\test-results\\button-Button-Component-Li-08717-ra-visual---Variante-Subtle-chromium\\button-subtle-light-diff.png",
+                            "screenshot=.\\test-results\\button-Button-Component-Li-08717-ra-visual---Variante-Subtle-chromium\\test-failed-1.png",
+                            "error-context=.\\test-results\\button-Button-Component-Li-08717-ra-visual---Variante-Subtle-chromium\\error-context.md"
+                        ]
+    },
+    {
+        "test":  "captura visual - Variante Light",
+        "status":  "failed",
+        "expectedSize":  "1216px by 397px",
+        "actualSize":  "1216px by 393px",
+        "diffPixels":  "",
+        "ratio":  "",
+        "attachments":  [
+                            "button-light-variant-light-expected.png=.\\tests\\button.spec.cjs-snapshots\\button-light-variant-light-chromium-win32.png",
+                            "button-light-variant-light-actual.png=.\\test-results\\button-Button-Component-Li-66d03-ura-visual---Variante-Light-chromium\\button-light-variant-light-actual.png",
+                            "button-light-variant-light-diff.png=.\\test-results\\button-Button-Component-Li-66d03-ura-visual---Variante-Light-chromium\\button-light-variant-light-diff.png",
+                            "screenshot=.\\test-results\\button-Button-Component-Li-66d03-ura-visual---Variante-Light-chromium\\test-failed-1.png",
+                            "error-context=.\\test-results\\button-Button-Component-Li-66d03-ura-visual---Variante-Light-chromium\\error-context.md"
+                        ]
+    },
+    {
+        "test":  "captura visual - Variante IA",
+        "status":  "failed",
+        "expectedSize":  "1216px by 397px",
+        "actualSize":  "1216px by 393px",
+        "diffPixels":  "",
+        "ratio":  "",
+        "attachments":  [
+                            "button-ia-light-expected.png=.\\tests\\button.spec.cjs-snapshots\\button-ia-light-chromium-win32.png",
+                            "button-ia-light-actual.png=.\\test-results\\button-Button-Component-Li-89603-aptura-visual---Variante-IA-chromium\\button-ia-light-actual.png",
+                            "button-ia-light-diff.png=.\\test-results\\button-Button-Component-Li-89603-aptura-visual---Variante-IA-chromium\\button-ia-light-diff.png",
+                            "screenshot=.\\test-results\\button-Button-Component-Li-89603-aptura-visual---Variante-IA-chromium\\test-failed-1.png",
+                            "error-context=.\\test-results\\button-Button-Component-Li-89603-aptura-visual---Variante-IA-chromium\\error-context.md"
+                        ]
+    },
+    {
+        "test":  "captura visual - Action Icons",
+        "status":  "passed",
+        "expectedSize":  "",
+        "actualSize":  "",
+        "diffPixels":  "",
+        "ratio":  "",
+        "attachments":  [
+
+                        ]
+    },
+    {
+        "test":  "captura visual - Variantes Alert Box",
+        "status":  "passed",
+        "expectedSize":  "",
+        "actualSize":  "",
+        "diffPixels":  "",
+        "ratio":  "",
+        "attachments":  [
+
+                        ]
+    },
+    {
+        "test":  "captura visual - Comparação de Tamanhos Dark",
+        "status":  "failed",
+        "expectedSize":  "1216px by 205px",
+        "actualSize":  "1216px by 201px",
+        "diffPixels":  "9437",
+        "ratio":  "0.04",
+        "attachments":  [
+                            "button-sizes-dark-expected.png=.\\tests\\button.spec.cjs-snapshots\\button-sizes-dark-chromium-win32.png",
+                            "button-sizes-dark-actual.png=.\\test-results\\button-Button-Component-Da-4b355-Comparação-de-Tamanhos-Dark-chromium\\button-sizes-dark-actual.png",
+                            "button-sizes-dark-diff.png=.\\test-results\\button-Button-Component-Da-4b355-Comparação-de-Tamanhos-Dark-chromium\\button-sizes-dark-diff.png",
+                            "screenshot=.\\test-results\\button-Button-Component-Da-4b355-Comparação-de-Tamanhos-Dark-chromium\\test-failed-1.png",
+                            "error-context=.\\test-results\\button-Button-Component-Da-4b355-Comparação-de-Tamanhos-Dark-chromium\\error-context.md"
+                        ]
+    },
+    {
+        "test":  "captura visual - Variantes Alert Box Dark",
+        "status":  "passed",
+        "expectedSize":  "",
+        "actualSize":  "",
+        "diffPixels":  "",
+        "ratio":  "",
+        "attachments":  [
+
+                        ]
+    }
+]

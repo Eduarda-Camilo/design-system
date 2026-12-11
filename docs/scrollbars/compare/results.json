@@ -1,0 +1,38 @@
+[
+  {
+    "variant": "Vertical",
+    "figmaSize": "4x277",
+    "codeSize": "4x277",
+    "meanAbsDiff": 0.714,
+    "pctOverTol6": 5.6,
+    "thumbCode": {
+      "first": 0,
+      "last": 60,
+      "len": 61
+    },
+    "thumbFigma": {
+      "first": 0,
+      "last": 60,
+      "len": 61
+    },
+    "strip": "docs/scrollbars/compare/Vertical.png"
+  },
+  {
+    "variant": "Horizontal",
+    "figmaSize": "277x4",
+    "codeSize": "277x4",
+    "meanAbsDiff": 0.287,
+    "pctOverTol6": 0.45,
+    "thumbCode": {
+      "first": 216,
+      "last": 276,
+      "len": 61
+    },
+    "thumbFigma": {
+      "first": 216,
+      "last": 276,
+      "len": 61
+    },
+    "strip": "docs/scrollbars/compare/Horizontal.png"
+  }
+]

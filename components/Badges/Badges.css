@@ -1,0 +1,111 @@
+/**
+ * Badges Component - Design System SENAI BR
+ * Tokens extraídos diretamente do Figma via MCP
+ * 
+ * Variants: Error, Warning, Info, Success, Disable
+ * Types: Number (com número), Dot (apenas indicador)
+ */
+
+/* ===========================================
+   BASE BADGE
+   =========================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--Corner-Full);
+  font-family: var(--Family-Brand);
+  font-size: var(--Caption-XXXS-Size);
+  line-height: var(--Caption-XXXS-Line);
+  font-weight: var(--Caption-XXXS-Weight-Bold);
+  box-sizing: border-box;
+}
+
+/* ===========================================
+   TYPE: NUMBER (com número)
+   =========================================== */
+.badge--number {
+  min-width: 22px;
+  height: 22px;
+  padding: var(--Spacing-XXXS) var(--Spacing-XXS);
+  gap: var(--Spacing-XXXS);
+}
+
+/* ===========================================
+   TYPE: DOT (apenas indicador, sem número)
+   =========================================== */
+.badge--dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+}
+
+/* ===========================================
+   VARIANT: ERROR
+   =========================================== */
+.badge--error {
+  background-color: var(--Background-Semantic-Danger-Danger-600);
+  color: var(--Text-Neutral-Light);
+}
+
+/* ===========================================
+   VARIANT: WARNING
+   =========================================== */
+.badge--warning {
+  background-color: var(--Background-Semantic-Warning-Warning-600);
+  color: var(--Text-Neutral-Light);
+}
+
+/* ===========================================
+   VARIANT: INFO
+   =========================================== */
+.badge--info {
+  background-color: var(--Background-Semantic-Info-Info-600);
+  color: var(--Text-Neutral-Light);
+}
+
+/* ===========================================
+   VARIANT: SUCCESS
+   =========================================== */
+.badge--success {
+  background-color: var(--Background-Semantic-Sucess-Sucess-700);
+  color: var(--Text-Neutral-Light);
+}
+
+/* ===========================================
+   VARIANT: DISABLE
+   =========================================== */
+.badge--disable {
+  background-color: var(--Background-Neutral-Overlay-Neutral-Overlay-350);
+  color: var(--Text-Neutral-Neutral-950);
+}
+
+/* ===========================================
+   BADGE POSICIONADO (para usar sobre ícones/botões)
+   =========================================== */
+.badge-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.badge-wrapper .badge {
+  position: absolute;
+}
+
+/* Posição padrão: top-right */
+.badge-wrapper .badge--number {
+  top: -6px;
+  right: -6px;
+}
+
+.badge-wrapper .badge--dot {
+  top: -2px;
+  right: -2px;
+}
+
+/* ===========================================
+   BADGE COM BORDA (para uso sobre elementos coloridos)
+   =========================================== */
+.badge--bordered {
+  border: 2px solid var(--Background-Neutral-Neutral-50);
+}

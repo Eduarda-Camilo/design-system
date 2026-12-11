@@ -1,0 +1,4 @@
+/* IconButton — base única dos botões só com glifo (X do Modal, voltar, mais…). :where() mantém especificidade 0: tamanho, cor e raio ficam com a classe de cada componente. */
+:where(.icon-button) { appearance: none; box-sizing: border-box; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+:where(.icon-button:disabled) { cursor: not-allowed; }
+:where(.icon-button:focus-visible) { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: 2px; }

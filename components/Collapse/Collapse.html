@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collapse - Design System SENAI</title>
+  
+  <!-- Design Tokens -->
+  <link rel="stylesheet" href="../../dist/css/primitives.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-light.css" id="theme-tokens">
+  <link rel="stylesheet" href="../../dist/css/typography.css">
+  
+  <!-- Component CSS -->
+  <link rel="stylesheet" href="Collapse.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: var(--Family-Brand), 'Open Sans', sans-serif;
+      background-color: var(--Background-Neutral-Neutral-50);
+      padding: 32px;
+      min-height: 100vh;
+      transition: background-color 0.3s ease;
+    }
+    
+    .theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      padding: 8px 16px;
+      background: var(--Background-Primary-Primary-500);
+      color: var(--Text-Neutral-White);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 1000;
+    }
+    
+    .theme-toggle:hover {
+      background: var(--Background-Primary-Primary-600);
+    }
+    
+    h1 {
+      font-size: var(--Headline-XXL-Size);
+      line-height: var(--Headline-XXL-Line);
+      font-weight: var(--Headline-XXL-Weight-Bold);
+      color: var(--Text-Neutral-Neutral-900);
+      margin-bottom: 8px;
+    }
+    
+    .subtitle {
+      font-size: var(--Body-M-Size);
+      line-height: var(--Body-M-Line);
+      color: var(--Text-Neutral-Neutral-700);
+      margin-bottom: 48px;
+    }
+    
+    .section {
+      margin-bottom: 48px;
+    }
+    
+    .section-title {
+      font-size: var(--Title-L-Size);
+      line-height: var(--Title-L-Line);
+      font-weight: var(--Title-L-Weight-Bold);
+      color: var(--Text-Neutral-Neutral-900);
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--Border-Neutral-Neutral-200);
+    }
+    
+    .demo-container {
+      max-width: 500px;
+    }
+    
+    .component-label {
+      font-size: var(--Body-XS-Size);
+      line-height: var(--Body-XS-Line);
+      color: var(--Text-Neutral-Neutral-500);
+      font-weight: var(--Body-XS-Weight-Semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+  
+  <h1>Collapse</h1>
+  <p class="subtitle">Componente expansível para organizar e ocultar conteúdos de forma compacta.</p>
+  
+  <!-- Single Collapse -->
+  <section class="section">
+    <h2 class="section-title">Collapse Individual</h2>
+    
+    <div class="demo-container">
+      <p class="component-label">Clique para expandir/recolher</p>
+      
+      <div class="collapse" data-collapse>
+        <div class="collapse__header" role="button" tabindex="0" aria-expanded="false">
+          <div class="collapse__text">
+            <h3 class="collapse__title">O que é o SENAI?</h3>
+            <p class="collapse__description">Descrição breve sobre o tópico</p>
+          </div>
+          <span class="collapse__icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+          </span>
+        </div>
+        <div class="collapse__content">
+          <div class="collapse__content-inner">
+            O Serviço Nacional de Aprendizagem Industrial (SENAI) é uma instituição brasileira de educação profissional e tecnológica, voltada para a qualificação de trabalhadores da indústria. Fundado em 1942, o SENAI oferece cursos técnicos, de qualificação profissional e de aperfeiçoamento em diversas áreas.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Collapse with Progress -->
+  <section class="section">
+    <h2 class="section-title">Collapse com Barra de Progresso</h2>
+    
+    <div class="demo-container">
+      <div class="collapse collapse--open" data-collapse>
+        <div class="collapse__header" role="button" tabindex="0" aria-expanded="true">
+          <div class="collapse__text">
+            <h3 class="collapse__title">Módulo 1: Introdução</h3>
+            <p class="collapse__description">4 de 6 aulas concluídas</p>
+          </div>
+          <span class="collapse__icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+          </span>
+        </div>
+        <div class="collapse__progress">
+          <div class="collapse__progress-bar" style="width: 66%;"></div>
+        </div>
+        <div class="collapse__content">
+          <div class="collapse__content-inner">
+            <p>Este módulo aborda os conceitos fundamentais do curso, preparando você para os próximos passos da jornada de aprendizado.</p>
+            <ul style="margin-top: 12px; padding-left: 20px;">
+              <li>✅ Aula 1: Boas-vindas</li>
+              <li>✅ Aula 2: Objetivos do curso</li>
+              <li>✅ Aula 3: Materiais necessários</li>
+              <li>✅ Aula 4: Primeiros passos</li>
+              <li>⬜ Aula 5: Avaliação inicial</li>
+              <li>⬜ Aula 6: Conclusão do módulo</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Collapse Group (FAQ) -->
+  <section class="section">
+    <h2 class="section-title">Grupo de Collapses (FAQ)</h2>
+    
+    <div class="demo-container">
+      <p class="component-label">Modo Accordion (apenas um aberto por vez)</p>
+      
+      <div class="collapse-group collapse-group--accordion" data-accordion>
+        <div class="collapse" data-collapse>
+          <div class="collapse__header" role="button" tabindex="0" aria-expanded="false">
+            <div class="collapse__text">
+              <h3 class="collapse__title">Como me inscrevo em um curso?</h3>
+            </div>
+            <span class="collapse__icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </span>
+          </div>
+          <div class="collapse__content">
+            <div class="collapse__content-inner">
+              Para se inscrever, acesse a página do curso desejado e clique no botão "Inscrever-se". Você precisará criar uma conta ou fazer login caso já tenha cadastro. Após a inscrição, você receberá um e-mail de confirmação com as instruções de acesso.
+            </div>
+          </div>
+        </div>
+        
+        <div class="collapse" data-collapse>
+          <div class="collapse__header" role="button" tabindex="0" aria-expanded="false">
+            <div class="collapse__text">
+              <h3 class="collapse__title">Quais são as formas de pagamento?</h3>
+            </div>
+            <span class="collapse__icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </span>
+          </div>
+          <div class="collapse__content">
+            <div class="collapse__content-inner">
+              Aceitamos cartão de crédito (em até 12x), boleto bancário, PIX e transferência bancária. Para empresas, também oferecemos faturamento direto mediante análise de crédito.
+            </div>
+          </div>
+        </div>
+        
+        <div class="collapse" data-collapse>
+          <div class="collapse__header" role="button" tabindex="0" aria-expanded="false">
+            <div class="collapse__text">
+              <h3 class="collapse__title">Os certificados são reconhecidos?</h3>
+            </div>
+            <span class="collapse__icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </span>
+          </div>
+          <div class="collapse__content">
+            <div class="collapse__content-inner">
+              Sim! Todos os certificados do SENAI são reconhecidos nacionalmente e válidos em todo o território brasileiro. Para cursos técnicos, o registro é feito junto ao Ministério da Educação.
+            </div>
+          </div>
+        </div>
+        
+        <div class="collapse" data-collapse>
+          <div class="collapse__header" role="button" tabindex="0" aria-expanded="false">
+            <div class="collapse__text">
+              <h3 class="collapse__title">Posso cancelar minha matrícula?</h3>
+            </div>
+            <span class="collapse__icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </span>
+          </div>
+          <div class="collapse__content">
+            <div class="collapse__content-inner">
+              Sim, você pode solicitar o cancelamento em até 7 dias após a matrícula, com reembolso integral. Após esse prazo, o reembolso é proporcional às aulas não assistidas, conforme nossa política de cancelamento.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Borderless Variant -->
+  <section class="section">
+    <h2 class="section-title">Variante Borderless</h2>
+    
+    <div class="demo-container" style="background: var(--Background-Neutral-White); padding: 24px; border-radius: 12px; border: 1px solid var(--Border-Neutral-Neutral-200);">
+      <div class="collapse-group">
+        <div class="collapse collapse--borderless" data-collapse>
+          <div class="collapse__header" role="button" tabindex="0" aria-expanded="false">
+            <div class="collapse__text">
+              <h3 class="collapse__title">Requisitos do Sistema</h3>
+            </div>
+            <span class="collapse__icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </span>
+          </div>
+          <div class="collapse__content">
+            <div class="collapse__content-inner">
+              Navegador atualizado (Chrome, Firefox, Safari ou Edge), conexão de internet estável e 4GB de memória RAM mínimo.
+            </div>
+          </div>
+        </div>
+        
+        <div class="collapse collapse--borderless" data-collapse>
+          <div class="collapse__header" role="button" tabindex="0" aria-expanded="false">
+            <div class="collapse__text">
+              <h3 class="collapse__title">Suporte Técnico</h3>
+            </div>
+            <span class="collapse__icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </span>
+          </div>
+          <div class="collapse__content">
+            <div class="collapse__content-inner">
+              Nosso suporte está disponível de segunda a sexta, das 8h às 18h. Entre em contato pelo chat ou pelo e-mail suporte@senai.br.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <script>
+    // Theme toggle
+    let isDarkMode = false;
+    
+    function toggleTheme() {
+      isDarkMode = !isDarkMode;
+      const themeLink = document.getElementById('theme-tokens');
+      const toggleBtn = document.querySelector('.theme-toggle');
+      
+      if (isDarkMode) {
+        themeLink.href = '../../dist/css/tokens-dark.css';
+        toggleBtn.textContent = '☀️ Light Mode';
+      } else {
+        themeLink.href = '../../dist/css/tokens-light.css';
+        toggleBtn.textContent = '🌙 Dark Mode';
+      }
+    }
+    
+    // Collapse functionality
+    document.querySelectorAll('[data-collapse]').forEach(collapse => {
+      const header = collapse.querySelector('.collapse__header');
+      
+      header.addEventListener('click', () => {
+        const isOpen = collapse.classList.contains('collapse--open');
+        const accordion = collapse.closest('[data-accordion]');
+        
+        // If in accordion mode, close all others first
+        if (accordion && !isOpen) {
+          accordion.querySelectorAll('.collapse--open').forEach(openCollapse => {
+            openCollapse.classList.remove('collapse--open');
+            openCollapse.querySelector('.collapse__header').setAttribute('aria-expanded', 'false');
+          });
+        }
+        
+        // Toggle current
+        collapse.classList.toggle('collapse--open');
+        header.setAttribute('aria-expanded', !isOpen);
+      });
+      
+      // Keyboard support
+      header.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          header.click();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

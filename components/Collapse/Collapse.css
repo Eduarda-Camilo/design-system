@@ -1,0 +1,16 @@
+/* Collapse — Figma 12694:9202: 408 (pad 16, gap 16, r12, stroke INSIDE). Default 112 / Opened 190 (conteúdo 62, pad 8, r12). */
+.collapse { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 16px; width: 408px; max-width: 100%;
+  background: var(--Background-Neutral-Neutral-50); box-shadow: inset 0 0 0 1px var(--Stroke-Neutral-Neutral-150); border-radius: 12px; font-family: var(--Family-Brand), sans-serif; }
+.collapse__header { appearance: none; border: 0; background: transparent; padding: 0; margin: 0; width: 100%; text-align: left; font: inherit; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; color: inherit; }
+.collapse__header:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: 2px; border-radius: 4px; }
+.collapse__text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.collapse__title { font-size: var(--Body-S-Size); line-height: var(--Body-S-Line); font-weight: var(--Weight-Semibold); color: var(--Text-Neutral-Neutral-950); }
+.collapse__description { font-size: var(--Body-XXS-Size); line-height: var(--Body-XXS-Line); font-weight: var(--Weight-Regular); color: var(--Text-Neutral-Neutral-900); }
+.collapse__icon { width: 24px; height: 24px; flex-shrink: 0; color: var(--Icon-Neutral-Neutral-700); background-color: currentColor;
+  -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.collapse__progress { display: flex; align-items: center; justify-content: center; gap: 12px; height: 18px; }
+.collapse__track { box-sizing: border-box; flex: 1; height: 10px; padding: 2px 3px; border-radius: 12px; background: var(--Background-Neutral-Overlay-Neutral-Overlay-50); }
+.collapse__fill { height: 6px; border-radius: 12px; background: var(--Color-Primitives-Sucess-500); }
+.collapse__percent { font-size: var(--Body-XXS-Size); line-height: var(--Body-XXS-Line); color: var(--Text-Neutral-Neutral-500); min-width: 31px; }
+.collapse__content { box-sizing: border-box; padding: 8px; border-radius: 12px; background: var(--Background-Neutral-Neutral-50); min-height: 62px; }

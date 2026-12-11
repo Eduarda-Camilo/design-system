@@ -1,0 +1,13 @@
+/* Suporte — Figma 20738:7304: 634×556, pad 24, gap 24, r16, bg Neutral 50; cabeçalho (título 20/30 bold + descrição 12/18 + fechar 24), formulário gap 12 (3 Text Input + Text Area) e botão MD 48 "Enviar". */
+.support { box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; width: 634px; max-width: 100%; padding: 24px; border-radius: 16px; background: var(--Background-Neutral-Neutral-50); font-family: var(--Family-Brand), sans-serif; }
+.support__header { display: flex; align-items: flex-start; gap: 24px; }
+.support__heading { flex: 1; min-width: 0; }
+.support__title { margin: 0; font-size: var(--Title-L-Size); line-height: var(--Title-L-Line); font-weight: var(--Weight-Bold); color: var(--Text-Neutral-Neutral-950); }
+.support__description { margin: 0; font-size: var(--Body-XXS-Size); line-height: var(--Body-XXS-Line); color: var(--Text-Neutral-Neutral-950); }
+.support__close { appearance: none; border: 0; background: transparent; padding: 0; width: 24px; height: 24px; cursor: pointer; color: var(--Icon-Neutral-Neutral-900); display: flex; align-items: center; justify-content: center; border-radius: 4px; flex-shrink: 0; }
+.support__close:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: 2px; }
+.support__close-icon { width: 24px; height: 24px; background-color: currentColor; -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.support__form { display: flex; flex-direction: column; gap: 24px; }
+.support__fields { display: flex; flex-direction: column; gap: 12px; }
+.support__field .field__box { height: 44px; border-radius: 12px; }
+.support .btn { width: 100%; }

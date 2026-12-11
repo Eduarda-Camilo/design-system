@@ -1,0 +1,28 @@
+{
+ "key": "card:light",
+ "themeUsed": "light",
+ "items": 2,
+ "meanPct": 18.65,
+ "maxPct": 19.15,
+ "maxDim": 80,
+ "results": [
+  {
+   "name": "Variant=Default",
+   "pct": 19.15,
+   "meanAbsDiff": 18.552,
+   "figmaSize": "398x658",
+   "codeSize": "398x738",
+   "dw": 0,
+   "dh": 80
+  },
+  {
+   "name": "Variant=Hover",
+   "pct": 18.15,
+   "meanAbsDiff": 18.339,
+   "figmaSize": "422x682",
+   "codeSize": "422x762",
+   "dw": 0,
+   "dh": 80
+  }
+ ]
+}

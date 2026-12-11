@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar - Design System SENAI</title>
+  
+  <!-- Design Tokens -->
+  <link rel="stylesheet" href="../../dist/css/primitives.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-light.css" id="theme-tokens">
+  <link rel="stylesheet" href="../../dist/css/typography.css">
+  
+  <!-- Component CSS -->
+  <link rel="stylesheet" href="Calendar.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: var(--Family-Brand), 'Open Sans', sans-serif;
+      background-color: var(--Background-Neutral-Neutral-50);
+      padding: 32px;
+      min-height: 100vh;
+      transition: background-color 0.3s ease;
+    }
+    
+    .theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      padding: 8px 16px;
+      background: var(--Background-Primary-Primary-500);
+      color: var(--Text-Neutral-White);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 1000;
+    }
+    
+    .theme-toggle:hover {
+      background: var(--Background-Primary-Primary-600);
+    }
+    
+    h1 {
+      font-size: var(--Headline-XXL-Size);
+      line-height: var(--Headline-XXL-Line);
+      font-weight: var(--Headline-XXL-Weight-Bold);
+      color: var(--Text-Neutral-Neutral-900);
+      margin-bottom: 8px;
+    }
+    
+    .subtitle {
+      font-size: var(--Body-M-Size);
+      line-height: var(--Body-M-Line);
+      color: var(--Text-Neutral-Neutral-700);
+      margin-bottom: 48px;
+    }
+    
+    .section {
+      margin-bottom: 48px;
+    }
+    
+    .section-title {
+      font-size: var(--Title-L-Size);
+      line-height: var(--Title-L-Line);
+      font-weight: var(--Title-L-Weight-Bold);
+      color: var(--Text-Neutral-Neutral-900);
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--Border-Neutral-Neutral-200);
+    }
+    
+    .component-row {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    
+    .component-item {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .component-label {
+      font-size: var(--Body-XS-Size);
+      line-height: var(--Body-XS-Line);
+      color: var(--Text-Neutral-Neutral-500);
+      font-weight: var(--Body-XS-Weight-Semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .demo-container {
+      background: var(--Background-Neutral-White);
+      border: 1px solid var(--Border-Neutral-Neutral-200);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    
+    /* Day states demo */
+    .states-demo {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .state-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .state-label {
+      font-size: 11px;
+      color: var(--Text-Neutral-Neutral-500);
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+  
+  <h1>Calendar</h1>
+  <p class="subtitle">Componente de calendário para seleção de datas, visualização de eventos e navegação temporal.</p>
+  
+  <!-- Month View -->
+  <section class="section">
+    <h2 class="section-title">Month View (Padrão)</h2>
+    
+    <div class="component-row">
+      <div class="component-item">
+        <span class="component-label">Calendário Interativo</span>
+        <div class="calendar" id="calendar-demo">
+          <!-- Header -->
+          <div class="calendar__header">
+            <button class="calendar__nav-btn" id="prev-month" aria-label="Mês anterior">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+              </svg>
+            </button>
+            <button class="calendar__month-btn" id="month-year-btn">
+              <span id="month-year-text">Janeiro 2025</span>
+            </button>
+            <button class="calendar__nav-btn" id="next-month" aria-label="Próximo mês">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+              </svg>
+            </button>
+          </div>
+          
+          <!-- Grid -->
+          <div class="calendar__grid">
+            <!-- Weekdays -->
+            <div class="calendar__weekdays">
+              <div class="calendar__weekday">D</div>
+              <div class="calendar__weekday">S</div>
+              <div class="calendar__weekday">T</div>
+              <div class="calendar__weekday">Q</div>
+              <div class="calendar__weekday">Q</div>
+              <div class="calendar__weekday">S</div>
+              <div class="calendar__weekday">S</div>
+            </div>
+            
+            <!-- Days (populated by JS) -->
+            <div class="calendar__days" id="calendar-days"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Day States -->
+  <section class="section">
+    <h2 class="section-title">Estados do Dia</h2>
+    
+    <div class="demo-container">
+      <div class="states-demo">
+        <div class="state-item">
+          <button class="calendar__day">15</button>
+          <span class="state-label">Default</span>
+        </div>
+        
+        <div class="state-item">
+          <button class="calendar__day calendar__day--today">20</button>
+          <span class="state-label">Hoje</span>
+        </div>
+        
+        <div class="state-item">
+          <button class="calendar__day calendar__day--selected">10</button>
+          <span class="state-label">Selecionado</span>
+        </div>
+        
+        <div class="state-item">
+          <button class="calendar__day calendar__day--disabled">05</button>
+          <span class="state-label">Desabilitado</span>
+        </div>
+        
+        <div class="state-item">
+          <button class="calendar__day calendar__day--range-start">12</button>
+          <span class="state-label">Início Range</span>
+        </div>
+        
+        <div class="state-item">
+          <button class="calendar__day calendar__day--in-range">13</button>
+          <span class="state-label">No Range</span>
+        </div>
+        
+        <div class="state-item">
+          <button class="calendar__day calendar__day--range-end">14</button>
+          <span class="state-label">Fim Range</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Period Selection -->
+  <section class="section">
+    <h2 class="section-title">Seleção de Período</h2>
+    
+    <div class="component-row">
+      <div class="component-item">
+        <span class="component-label">Range de Datas</span>
+        <div class="calendar" id="calendar-range">
+          <div class="calendar__header">
+            <button class="calendar__nav-btn" aria-label="Mês anterior">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+              </svg>
+            </button>
+            <button class="calendar__month-btn">
+              <span>Maio 2025</span>
+            </button>
+            <button class="calendar__nav-btn" aria-label="Próximo mês">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+              </svg>
+            </button>
+          </div>
+          
+          <div class="calendar__grid">
+            <div class="calendar__weekdays">
+              <div class="calendar__weekday">D</div>
+              <div class="calendar__weekday">S</div>
+              <div class="calendar__weekday">T</div>
+              <div class="calendar__weekday">Q</div>
+              <div class="calendar__weekday">Q</div>
+              <div class="calendar__weekday">S</div>
+              <div class="calendar__weekday">S</div>
+            </div>
+            
+            <div class="calendar__days">
+              <!-- Week 1 -->
+              <button class="calendar__day calendar__day--empty"></button>
+              <button class="calendar__day calendar__day--empty"></button>
+              <button class="calendar__day calendar__day--empty"></button>
+              <button class="calendar__day calendar__day--empty"></button>
+              <button class="calendar__day">01</button>
+              <button class="calendar__day">02</button>
+              <button class="calendar__day">03</button>
+              <!-- Week 2 -->
+              <button class="calendar__day">04</button>
+              <button class="calendar__day">05</button>
+              <button class="calendar__day">06</button>
+              <button class="calendar__day">07</button>
+              <button class="calendar__day">08</button>
+              <button class="calendar__day">09</button>
+              <button class="calendar__day">10</button>
+              <!-- Week 3 -->
+              <button class="calendar__day">11</button>
+              <button class="calendar__day calendar__day--range-start">12</button>
+              <button class="calendar__day calendar__day--in-range">13</button>
+              <button class="calendar__day calendar__day--in-range">14</button>
+              <button class="calendar__day calendar__day--in-range">15</button>
+              <button class="calendar__day calendar__day--range-end">16</button>
+              <button class="calendar__day">17</button>
+              <!-- Week 4 -->
+              <button class="calendar__day">18</button>
+              <button class="calendar__day">19</button>
+              <button class="calendar__day">20</button>
+              <button class="calendar__day">21</button>
+              <button class="calendar__day">22</button>
+              <button class="calendar__day">23</button>
+              <button class="calendar__day">24</button>
+              <!-- Week 5 -->
+              <button class="calendar__day">25</button>
+              <button class="calendar__day">26</button>
+              <button class="calendar__day">27</button>
+              <button class="calendar__day">28</button>
+              <button class="calendar__day">29</button>
+              <button class="calendar__day">30</button>
+              <button class="calendar__day">31</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Month Selector View -->
+  <section class="section">
+    <h2 class="section-title">Seleção de Mês</h2>
+    
+    <div class="component-row">
+      <div class="component-item">
+        <span class="component-label">Escolher Mês</span>
+        <div class="calendar">
+          <div class="calendar__header">
+            <button class="calendar__nav-btn" aria-label="Ano anterior">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+              </svg>
+            </button>
+            <span class="calendar__year-text">2025</span>
+            <button class="calendar__nav-btn" aria-label="Próximo ano">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+              </svg>
+            </button>
+          </div>
+          
+          <div class="calendar__months-grid">
+            <button class="calendar__month-item calendar__month-item--current">Jan</button>
+            <button class="calendar__month-item">Fev</button>
+            <button class="calendar__month-item">Mar</button>
+            <button class="calendar__month-item">Abr</button>
+            <button class="calendar__month-item calendar__month-item--selected">Mai</button>
+            <button class="calendar__month-item">Jun</button>
+            <button class="calendar__month-item">Jul</button>
+            <button class="calendar__month-item">Ago</button>
+            <button class="calendar__month-item">Set</button>
+            <button class="calendar__month-item">Out</button>
+            <button class="calendar__month-item">Nov</button>
+            <button class="calendar__month-item">Dez</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Year Selector View -->
+  <section class="section">
+    <h2 class="section-title">Seleção de Ano</h2>
+    
+    <div class="component-row">
+      <div class="component-item">
+        <span class="component-label">Escolher Ano</span>
+        <div class="calendar">
+          <div class="calendar__header">
+            <button class="calendar__nav-btn" aria-label="Anos anteriores">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+              </svg>
+            </button>
+            <span class="calendar__year-text">2020 - 2031</span>
+            <button class="calendar__nav-btn" aria-label="Próximos anos">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+              </svg>
+            </button>
+          </div>
+          
+          <div class="calendar__years-grid">
+            <button class="calendar__year-item">2020</button>
+            <button class="calendar__year-item">2021</button>
+            <button class="calendar__year-item">2022</button>
+            <button class="calendar__year-item">2023</button>
+            <button class="calendar__year-item">2024</button>
+            <button class="calendar__year-item calendar__year-item--current calendar__year-item--selected">2025</button>
+            <button class="calendar__year-item">2026</button>
+            <button class="calendar__year-item">2027</button>
+            <button class="calendar__year-item">2028</button>
+            <button class="calendar__year-item">2029</button>
+            <button class="calendar__year-item">2030</button>
+            <button class="calendar__year-item">2031</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <script>
+    // Theme toggle
+    let isDarkMode = false;
+    
+    function toggleTheme() {
+      isDarkMode = !isDarkMode;
+      const themeLink = document.getElementById('theme-tokens');
+      const toggleBtn = document.querySelector('.theme-toggle');
+      
+      if (isDarkMode) {
+        themeLink.href = '../../dist/css/tokens-dark.css';
+        toggleBtn.textContent = '☀️ Light Mode';
+      } else {
+        themeLink.href = '../../dist/css/tokens-light.css';
+        toggleBtn.textContent = '🌙 Dark Mode';
+      }
+    }
+    
+    // Calendar logic
+    const monthNames = [
+      'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+      'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+    ];
+    
+    let currentDate = new Date();
+    let selectedDate = null;
+    
+    function renderCalendar() {
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+      
+      // Update header
+      document.getElementById('month-year-text').textContent = `${monthNames[month]} ${year}`;
+      
+      // Get first day of month and total days
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      
+      // Get today
+      const today = new Date();
+      const isCurrentMonth = today.getFullYear() === year && today.getMonth() === month;
+      const todayDate = today.getDate();
+      
+      // Build days grid
+      const daysContainer = document.getElementById('calendar-days');
+      daysContainer.innerHTML = '';
+      
+      // Add empty days for alignment
+      for (let i = 0; i < firstDay; i++) {
+        const emptyDay = document.createElement('button');
+        emptyDay.className = 'calendar__day calendar__day--empty';
+        daysContainer.appendChild(emptyDay);
+      }
+      
+      // Add month days
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dayBtn = document.createElement('button');
+        dayBtn.className = 'calendar__day';
+        dayBtn.textContent = String(day).padStart(2, '0');
+        
+        // Today
+        if (isCurrentMonth && day === todayDate) {
+          dayBtn.classList.add('calendar__day--today');
+        }
+        
+        // Selected
+        if (selectedDate && 
+            selectedDate.getFullYear() === year && 
+            selectedDate.getMonth() === month && 
+            selectedDate.getDate() === day) {
+          dayBtn.classList.add('calendar__day--selected');
+        }
+        
+        // Click handler
+        dayBtn.addEventListener('click', () => {
+          selectedDate = new Date(year, month, day);
+          renderCalendar();
+        });
+        
+        daysContainer.appendChild(dayBtn);
+      }
+    }
+    
+    // Navigation
+    document.getElementById('prev-month').addEventListener('click', () => {
+      currentDate.setMonth(currentDate.getMonth() - 1);
+      renderCalendar();
+    });
+    
+    document.getElementById('next-month').addEventListener('click', () => {
+      currentDate.setMonth(currentDate.getMonth() + 1);
+      renderCalendar();
+    });
+    
+    // Initialize
+    renderCalendar();
+  </script>
+</body>
+</html>

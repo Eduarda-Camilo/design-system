@@ -1,0 +1,51 @@
+/* Number Button — Figma 14662:31020 (Design System DN). 4 tamanhos x Default/Hover/Disable. */
+.number-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--Family-Brand), sans-serif;
+  font-weight: var(--Weight-Bold);
+  color: var(--Text-Neutral-Neutral-900);
+}
+.number-button--lg { font-size: var(--Title-L-Size); line-height: var(--Title-L-Line); --nb-value-w: 35px; }
+.number-button--md { font-size: var(--Body-M-Size); line-height: var(--Body-M-Line); --nb-value-w: 31px; }
+.number-button--sm { font-size: var(--Body-S-Size); line-height: var(--Body-S-Line); --nb-value-w: 28px; }
+.number-button--xs { font-size: var(--Body-XS-Size); line-height: var(--Body-XS-Line); --nb-value-w: 25px; }
+
+.number-button__value {
+  /* Figma: largura do "000" por tamanho (LG 35, MD 31, SM 28, XS 25) */
+  min-width: var(--nb-value-w, 3ch);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.number-button__step {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--Icon-Neutral-Neutral-700);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.number-button__step:hover { background: var(--Background-Primary-Overlay-Primary-Overlay-100); }
+.number-button__step:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600, currentColor); outline-offset: 1px; }
+.number-button__step:disabled { cursor: default; background: transparent; }
+
+.number-button__icon {
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat;
+  mask: var(--btn-icon) center / 100% 100% no-repeat;
+}
+
+/* Figma Disable: só o número muda (Text/Neutral 500); os ícones mantêm Icon/Neutral 700. */
+.number-button--disabled { color: var(--Text-Neutral-Neutral-500); }

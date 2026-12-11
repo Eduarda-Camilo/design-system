@@ -1,0 +1,43 @@
+/* Icon — Material Symbols Rounded (fonte variável local, @material-symbols/font-300): Fill 0 (outlined), weight 300, Grade 0 e
+   tamanho óptico (opsz) automático pelo tamanho do ícone (20–48). O ícone é a ligadura do nome (snake_case do Figma).
+   O invólucro `.ms-icon` mantém as regras de tamanho/cor dos slots do DS: o fundo (cor sólida ou gradiente do Button IA)
+   aparece só dentro do glifo via background-clip:text. Por padrão o fundo é currentColor (o ícone herda a cor do texto, sem que cada
+   componente precise declarar background-color); :where() mantém especificidade 0 para o gradiente IA e cores próprias do slot vencerem. */
+:where(.ms-icon) { background-color: currentColor; }
+.ms-icon {
+  box-sizing: border-box;
+  flex: none;
+  overflow: hidden;
+  container-type: size;
+  -webkit-mask: none !important;
+  mask: none !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent;
+  user-select: none;
+}
+.ms-icon > .ms-glyph {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: 'Material Symbols Rounded', sans-serif;
+  font-weight: 300;
+  font-style: normal;
+  font-size: min(100cqw, 100cqh);
+  line-height: min(100cqw, 100cqh);
+  text-align: center;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  font-variation-settings: 'FILL' 0, 'GRAD' 0;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Button/ActionIcon IA: o gradiente pintava só o Vector do SVG oficial (54,17% do slot); com a fonte o glifo ocupa o slot inteiro. */
+.btn--ia .btn__icon.ms-icon,
+.btn-icon--ia .btn-icon__glyph.ms-icon { background-size: 100% 100%; }

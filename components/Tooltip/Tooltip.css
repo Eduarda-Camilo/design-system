@@ -1,0 +1,89 @@
+/**
+ * Tooltip - Design System SENAI BR
+ * Figma (Design System DN, KDg6yfY533rksuzdYeYnmm): conjunto 6034:1213 — 13 variantes: Default (sem seta) e 12 posições
+ * (Top/Bottom x Left/Center/Right, Left/Right x Top/Center/Bottom). Nomes do Figma = posição do balão em relação ao alvo.
+ * Balão: padding 8/12, raio 8 (Corner-XXS), fundo Background/Neutral Overlay/Neutral Overlay 900, texto Text/Neutral/Neutral 950
+ * Body-XXS Regular (12/18), sombra 0 0 5px spread 1 (Shadow/Neutral Overlay 100), desfoque de fundo 8px.
+ * Seta 8x4 (4x8 nas laterais): triângulo central, ou triângulo retângulo colado à quina (o canto do balão vira reto).
+ */
+.tooltip {
+  display: inline-flex;
+  box-sizing: border-box;
+  font-family: var(--Family-Brand), sans-serif;
+  pointer-events: none;
+}
+
+.tooltip__content {
+  box-sizing: border-box;
+  padding: var(--Spacing-XXS) var(--Spacing-XS);
+  border-radius: var(--Corner-XXS);
+  background-color: var(--Background-Neutral-Overlay-Neutral-Overlay-900);
+  color: var(--Text-Neutral-Neutral-950);
+  font-size: var(--Body-XXS-Size);
+  line-height: var(--Body-XXS-Line);
+  font-weight: var(--Body-XXS-Weight-Regular);
+  box-shadow: 0 0 5px 1px var(--Shadow-Neutral-Overlay-Neutral-Overlay-100);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.tooltip__arrow {
+  flex: none;
+  background-color: var(--Background-Neutral-Overlay-Neutral-Overlay-900);
+  filter: drop-shadow(0 0 2.5px var(--Shadow-Neutral-Overlay-Neutral-Overlay-100));
+}
+
+/* ---- balão ABAIXO do alvo (seta em cima, apontando para cima) ---- */
+.tooltip--bottom-start, .tooltip--bottom-center, .tooltip--bottom-end { flex-direction: column; }
+.tooltip--bottom-start .tooltip__arrow, .tooltip--bottom-center .tooltip__arrow, .tooltip--bottom-end .tooltip__arrow,
+.tooltip--top-start .tooltip__arrow, .tooltip--top-center .tooltip__arrow, .tooltip--top-end .tooltip__arrow { width: 8px; height: 4px; }
+.tooltip--bottom-start .tooltip__arrow { align-self: flex-start; clip-path: polygon(0 100%, 100% 100%, 0 0); }
+.tooltip--bottom-center .tooltip__arrow { align-self: center; clip-path: polygon(0 100%, 100% 100%, 50% 0); }
+.tooltip--bottom-end .tooltip__arrow { align-self: flex-end; clip-path: polygon(0 100%, 100% 100%, 100% 0); }
+.tooltip--bottom-start .tooltip__content { border-top-left-radius: 0; }
+.tooltip--bottom-end .tooltip__content { border-top-right-radius: 0; }
+
+/* ---- balão ACIMA do alvo (seta embaixo, apontando para baixo) ---- */
+.tooltip--top-start, .tooltip--top-center, .tooltip--top-end { flex-direction: column-reverse; }
+.tooltip--top-start .tooltip__arrow { align-self: flex-start; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.tooltip--top-center .tooltip__arrow { align-self: center; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.tooltip--top-end .tooltip__arrow { align-self: flex-end; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.tooltip--top-start .tooltip__content { border-bottom-left-radius: 0; }
+.tooltip--top-end .tooltip__content { border-bottom-right-radius: 0; }
+
+/* ---- balão À ESQUERDA do alvo (seta à direita, apontando para a direita) ---- */
+.tooltip--left-start, .tooltip--left-center, .tooltip--left-end { flex-direction: row-reverse; }
+.tooltip--left-start .tooltip__arrow, .tooltip--left-center .tooltip__arrow, .tooltip--left-end .tooltip__arrow,
+.tooltip--right-start .tooltip__arrow, .tooltip--right-center .tooltip__arrow, .tooltip--right-end .tooltip__arrow { width: 4px; height: 8px; }
+.tooltip--left-start .tooltip__arrow { align-self: flex-start; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.tooltip--left-center .tooltip__arrow { align-self: center; clip-path: polygon(0 0, 0 100%, 100% 50%); }
+.tooltip--left-end .tooltip__arrow { align-self: flex-end; clip-path: polygon(0 0, 0 100%, 100% 100%); }
+.tooltip--left-start .tooltip__content { border-top-right-radius: 0; }
+.tooltip--left-end .tooltip__content { border-bottom-right-radius: 0; }
+
+/* ---- balão À DIREITA do alvo (seta à esquerda, apontando para a esquerda) ---- */
+.tooltip--right-start, .tooltip--right-center, .tooltip--right-end { flex-direction: row; }
+.tooltip--right-start .tooltip__arrow { align-self: flex-start; clip-path: polygon(100% 0, 100% 100%, 0 0); }
+.tooltip--right-center .tooltip__arrow { align-self: center; clip-path: polygon(100% 0, 100% 100%, 0 50%); }
+.tooltip--right-end .tooltip__arrow { align-self: flex-end; clip-path: polygon(100% 100%, 100% 0, 0 100%); }
+.tooltip--right-start .tooltip__content { border-top-left-radius: 0; }
+.tooltip--right-end .tooltip__content { border-bottom-left-radius: 0; }
+
+/* ---- Anchor: posiciona o balão ao redor do elemento alvo ---- */
+.tooltip-anchor { position: relative; display: inline-flex; }
+.tooltip-anchor > .tooltip {
+  position: absolute;
+  z-index: 1000;
+  width: max-content;
+  max-width: 320px;
+}
+.tooltip-anchor > .tooltip--bottom-start, .tooltip-anchor > .tooltip--bottom-center, .tooltip-anchor > .tooltip--bottom-end { top: 100%; }
+.tooltip-anchor > .tooltip--top-start, .tooltip-anchor > .tooltip--top-center, .tooltip-anchor > .tooltip--top-end { bottom: 100%; }
+.tooltip-anchor > .tooltip--bottom-start, .tooltip-anchor > .tooltip--top-start { left: 0; }
+.tooltip-anchor > .tooltip--bottom-center, .tooltip-anchor > .tooltip--top-center { left: 50%; transform: translateX(-50%); }
+.tooltip-anchor > .tooltip--bottom-end, .tooltip-anchor > .tooltip--top-end { right: 0; }
+.tooltip-anchor > .tooltip--left-start, .tooltip-anchor > .tooltip--left-center, .tooltip-anchor > .tooltip--left-end { right: 100%; }
+.tooltip-anchor > .tooltip--right-start, .tooltip-anchor > .tooltip--right-center, .tooltip-anchor > .tooltip--right-end { left: 100%; }
+.tooltip-anchor > .tooltip--left-start, .tooltip-anchor > .tooltip--right-start { top: 0; }
+.tooltip-anchor > .tooltip--left-center, .tooltip-anchor > .tooltip--right-center { top: 50%; transform: translateY(-50%); }
+.tooltip-anchor > .tooltip--left-end, .tooltip-anchor > .tooltip--right-end { bottom: 0; }

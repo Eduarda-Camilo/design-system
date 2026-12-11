@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alert Box - Design System SENAI BR</title>
+  
+  <!-- Tokens do Design System -->
+  <link rel="stylesheet" href="../../dist/css/primitives.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-light.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-dark.css">
+  <link rel="stylesheet" href="../../dist/css/size.css">
+  <link rel="stylesheet" href="../../dist/css/typography.css">
+  
+  <!-- Componentes reutilizados -->
+  <link rel="stylesheet" href="../Button/Button.css">
+  
+  <!-- Componente -->
+  <link rel="stylesheet" href="AlertBox.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: var(--Family-Brand), 'Open Sans', sans-serif;
+      background-color: var(--Background-Neutral-Neutral-100);
+      color: var(--Text-Neutral-Neutral-950);
+      padding: 32px;
+      min-height: 100vh;
+    }
+    
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+    
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+    }
+    
+    .theme-toggle {
+      padding: 8px 16px;
+      background: var(--Background-Primary-Primary-600);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    
+    .section {
+      margin-bottom: 48px;
+    }
+    
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--Text-Neutral-Neutral-500);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+    
+    .alert-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    
+    .variant-label {
+      font-size: 12px;
+      color: var(--Text-Neutral-Neutral-500);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-header">
+    <h1 class="page-title">Alert Box</h1>
+    <button class="theme-toggle" onclick="toggleTheme()">Toggle Dark Mode</button>
+  </div>
+
+  <!-- VARIANTE DESKTOP (botões lado a lado) -->
+  <div class="section">
+    <h2 class="section-title">Desktop (Botões Horizontais)</h2>
+    
+    <div class="alert-grid">
+      <!-- DANGER -->
+      <div>
+        <div class="variant-label">Danger</div>
+        <div class="alert-box alert-box--danger alert-box--desktop">
+          <div class="alert-box__icon-container">
+            <!-- cancel icon (X em círculo) - corresponde ao Figma -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M15 9L9 15M9 9L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="alert-box__content">
+            <h3 class="alert-box__title">Você tem alterações não salvas.</h3>
+            <p class="alert-box__description">Se sair agora, suas modificações serão perdidas. Deseja sair sem salvar?</p>
+          </div>
+          <div class="alert-box__buttons">
+            <button class="btn btn--subtle btn--sm">Text Button</button>
+            <button class="btn btn--filled btn--sm">Text Button</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- INFO -->
+      <div>
+        <div class="variant-label">Info</div>
+        <div class="alert-box alert-box--info alert-box--desktop">
+          <div class="alert-box__icon-container">
+            <!-- info icon (i em círculo) - corresponde ao Figma -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 16V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="currentColor" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="alert-box__content">
+            <h3 class="alert-box__title">Você tem alterações não salvas.</h3>
+            <p class="alert-box__description">Se sair agora, suas modificações serão perdidas. Deseja sair sem salvar?</p>
+          </div>
+          <div class="alert-box__buttons">
+            <button class="btn btn--subtle btn--sm">Text Button</button>
+            <button class="btn btn--filled btn--sm">Text Button</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div>
+        <div class="variant-label">Success</div>
+        <div class="alert-box alert-box--success alert-box--desktop">
+          <div class="alert-box__icon-container">
+            <!-- check_circle icon - corresponde ao Figma -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="alert-box__content">
+            <h3 class="alert-box__title">Você tem alterações não salvas.</h3>
+            <p class="alert-box__description">Se sair agora, suas modificações serão perdidas. Deseja sair sem salvar?</p>
+          </div>
+          <div class="alert-box__buttons">
+            <button class="btn btn--subtle btn--sm">Text Button</button>
+            <button class="btn btn--filled btn--sm">Text Button</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- WARNING -->
+      <div>
+        <div class="variant-label">Warning</div>
+        <div class="alert-box alert-box--warning alert-box--desktop">
+          <div class="alert-box__icon-container">
+            <!-- info icon (i em círculo) - mesmo do Info, cor diferente -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 16V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="currentColor" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="alert-box__content">
+            <h3 class="alert-box__title">Você tem alterações não salvas.</h3>
+            <p class="alert-box__description">Se sair agora, suas modificações serão perdidas. Deseja sair sem salvar?</p>
+          </div>
+          <div class="alert-box__buttons">
+            <button class="btn btn--subtle btn--sm">Text Button</button>
+            <button class="btn btn--filled btn--sm">Text Button</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VARIANTE MOBILE (botões empilhados) -->
+  <div class="section">
+    <h2 class="section-title">Mobile (Botões Verticais)</h2>
+    
+    <div class="alert-grid">
+      <!-- DANGER MOBILE -->
+      <div>
+        <div class="variant-label">Danger</div>
+        <div class="alert-box alert-box--danger alert-box--mobile">
+          <div class="alert-box__icon-container">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M15 9L9 15M9 9L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="alert-box__content">
+            <h3 class="alert-box__title">Você tem alterações não salvas.</h3>
+            <p class="alert-box__description">Se sair agora, suas modificações serão perdidas. Deseja sair sem salvar?</p>
+          </div>
+          <div class="alert-box__buttons">
+            <button class="btn btn--filled btn--md">Text Button</button>
+            <button class="btn btn--subtle btn--md">Text Button</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- INFO MOBILE -->
+      <div>
+        <div class="variant-label">Info</div>
+        <div class="alert-box alert-box--info alert-box--mobile">
+          <div class="alert-box__icon-container">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 16V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="currentColor" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="alert-box__content">
+            <h3 class="alert-box__title">Você tem alterações não salvas.</h3>
+            <p class="alert-box__description">Se sair agora, suas modificações serão perdidas. Deseja sair sem salvar?</p>
+          </div>
+          <div class="alert-box__buttons">
+            <button class="btn btn--filled btn--md">Text Button</button>
+            <button class="btn btn--subtle btn--md">Text Button</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCCESS MOBILE -->
+      <div>
+        <div class="variant-label">Success</div>
+        <div class="alert-box alert-box--success alert-box--mobile">
+          <div class="alert-box__icon-container">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="alert-box__content">
+            <h3 class="alert-box__title">Você tem alterações não salvas.</h3>
+            <p class="alert-box__description">Se sair agora, suas modificações serão perdidas. Deseja sair sem salvar?</p>
+          </div>
+          <div class="alert-box__buttons">
+            <button class="btn btn--filled btn--md">Text Button</button>
+            <button class="btn btn--subtle btn--md">Text Button</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- WARNING MOBILE -->
+      <div>
+        <div class="variant-label">Warning</div>
+        <div class="alert-box alert-box--warning alert-box--mobile">
+          <div class="alert-box__icon-container">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 16V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="currentColor" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="alert-box__content">
+            <h3 class="alert-box__title">Você tem alterações não salvas.</h3>
+            <p class="alert-box__description">Se sair agora, suas modificações serão perdidas. Deseja sair sem salvar?</p>
+          </div>
+          <div class="alert-box__buttons">
+            <button class="btn btn--filled btn--md">Text Button</button>
+            <button class="btn btn--subtle btn--md">Text Button</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      // Aplica data-theme no documentElement (html) para que as variáveis CSS funcionem
+      const html = document.documentElement;
+      if (html.getAttribute('data-theme') === 'dark') {
+        html.removeAttribute('data-theme');
+      } else {
+        html.setAttribute('data-theme', 'dark');
+      }
+    }
+  </script>
+</body>
+</html>

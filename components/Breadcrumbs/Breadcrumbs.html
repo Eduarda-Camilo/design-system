@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breadcrumbs - Design System SENAI BR</title>
+  
+  <!-- Tokens do Design System -->
+  <link rel="stylesheet" href="../../dist/css/primitives.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-light.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-dark.css">
+  <link rel="stylesheet" href="../../dist/css/size.css">
+  <link rel="stylesheet" href="../../dist/css/typography.css">
+  
+  <!-- Componente -->
+  <link rel="stylesheet" href="Breadcrumbs.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: var(--Family-Brand), 'Open Sans', sans-serif;
+      background-color: var(--Background-Neutral-Neutral-50);
+      color: var(--Text-Neutral-Neutral-950);
+      padding: 32px;
+      min-height: 100vh;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--Stroke-Neutral-Neutral-200);
+    }
+    
+    .header h1 { font-size: 34px; font-weight: 700; }
+    
+    .toggle-btn {
+      padding: 8px 16px;
+      background: var(--Background-Primary-Primary-600);
+      color: var(--Text-Neutral-Light);
+      border: none;
+      border-radius: var(--Corner-XXS);
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+    }
+    
+    .current-mode {
+      font-size: 14px;
+      padding: 4px 12px;
+      background: var(--Background-Primary-Overlay-Primary-Overlay-100);
+      color: var(--Text-Primary-Primary-700);
+      border-radius: 20px;
+      margin-right: 12px;
+    }
+    
+    .section { margin-bottom: 48px; }
+    
+    .section-title {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--Background-Primary-Primary-600);
+      display: inline-block;
+    }
+    
+    .demo-box {
+      background: var(--Background-Neutral-Neutral-100);
+      padding: 24px;
+      border-radius: var(--Corner-XS);
+      margin-bottom: 16px;
+    }
+    
+    .example-label {
+      font-size: 12px;
+      color: var(--Text-Neutral-Neutral-500);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🔗 Breadcrumbs Component</h1>
+    <div>
+      <span class="current-mode" id="currentMode">Light Mode</span>
+      <button class="toggle-btn" onclick="toggleTheme()">Toggle Dark Mode</button>
+    </div>
+  </div>
+
+  <!-- EXEMPLOS -->
+  <div class="section">
+    <h2 class="section-title">Exemplos</h2>
+    
+    <div class="demo-box">
+      <p class="example-label">Navegação com 4 níveis</p>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <div class="breadcrumbs__item">
+          <a href="#" class="breadcrumbs__link">Home</a>
+          <span class="breadcrumbs__separator">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+          </span>
+        </div>
+        <div class="breadcrumbs__item">
+          <a href="#" class="breadcrumbs__link">Cursos</a>
+          <span class="breadcrumbs__separator">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+          </span>
+        </div>
+        <div class="breadcrumbs__item">
+          <a href="#" class="breadcrumbs__link">Tecnologia</a>
+          <span class="breadcrumbs__separator">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+          </span>
+        </div>
+        <div class="breadcrumbs__item">
+          <span class="breadcrumbs__link breadcrumbs__link--current">Programação Web</span>
+        </div>
+      </nav>
+    </div>
+    
+    <div class="demo-box">
+      <p class="example-label">Navegação com 3 níveis</p>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <div class="breadcrumbs__item">
+          <a href="#" class="breadcrumbs__link">Dashboard</a>
+          <span class="breadcrumbs__separator">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+          </span>
+        </div>
+        <div class="breadcrumbs__item">
+          <a href="#" class="breadcrumbs__link">Configurações</a>
+          <span class="breadcrumbs__separator">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+          </span>
+        </div>
+        <div class="breadcrumbs__item">
+          <span class="breadcrumbs__link breadcrumbs__link--current">Perfil</span>
+        </div>
+      </nav>
+    </div>
+    
+    <div class="demo-box">
+      <p class="example-label">Navegação com 2 níveis</p>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <div class="breadcrumbs__item">
+          <a href="#" class="breadcrumbs__link">Biblioteca</a>
+          <span class="breadcrumbs__separator">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+          </span>
+        </div>
+        <div class="breadcrumbs__item">
+          <span class="breadcrumbs__link breadcrumbs__link--current">Meus Downloads</span>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ESTADOS -->
+  <div class="section">
+    <h2 class="section-title">Estados do Link</h2>
+    
+    <div class="demo-box">
+      <p class="example-label">Passe o mouse para ver hover, clique para ver active</p>
+      <div style="display: flex; gap: 32px; align-items: center;">
+        <div>
+          <p style="font-size: 10px; color: var(--Text-Neutral-Neutral-500); margin-bottom: 4px;">DEFAULT</p>
+          <a href="#" class="breadcrumbs__link">Link padrão</a>
+        </div>
+        <div>
+          <p style="font-size: 10px; color: var(--Text-Neutral-Neutral-500); margin-bottom: 4px;">CURRENT (ativo)</p>
+          <span class="breadcrumbs__link breadcrumbs__link--current">Página atual</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const body = document.body;
+      const currentMode = document.getElementById('currentMode');
+      
+      if (body.getAttribute('data-theme') === 'dark') {
+        body.removeAttribute('data-theme');
+        currentMode.textContent = 'Light Mode';
+      } else {
+        body.setAttribute('data-theme', 'dark');
+        currentMode.textContent = 'Dark Mode';
+      }
+    }
+  </script>
+</body>
+</html>

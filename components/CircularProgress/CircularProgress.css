@@ -1,0 +1,47 @@
+/**
+ * Progresso circular — Figma 8806:208 "Data Viz - Circular Progress Bar" (Design System DN).
+ * Tamanhos: 48 (texto Body XXS/12), 56 e 66 (texto Body XS/14). Anel de 4.26px (stroke INSIDE) com pontas
+ * arredondadas, comecando no topo e girando no sentido horario; trilha Stroke/Neutral Overlay/Neutral Overlay 50,
+ * progresso Stroke/Primary/Primary 600 (strokeCap ROUND, pontas dentro do arco); texto "NN%" Open Sans Bold, Text/Neutral/Neutral 900, centralizado.
+ */
+.circular-progress {
+  --cp-size: 56px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--cp-size);
+  height: var(--cp-size);
+}
+.circular-progress__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.circular-progress__track {
+  fill: none;
+  stroke: var(--Stroke-Neutral-Overlay-Neutral-Overlay-50);
+}
+.circular-progress__fill {
+  fill: none;
+  stroke: var(--Stroke-Primary-Primary-600);
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+.circular-progress__label {
+  position: relative;
+  font-family: var(--Body-XS-Font-Family, var(--Family-Brand));
+  font-weight: var(--Body-XS-Weight-Bold, 700);
+  font-size: var(--Body-XS-Size);
+  line-height: var(--Body-XS-Line);
+  letter-spacing: 0;
+  color: var(--Text-Neutral-Neutral-900);
+}
+.circular-progress--xs .circular-progress__label {
+  font-size: var(--Body-XXS-Size);
+  line-height: var(--Body-XXS-Line);
+}

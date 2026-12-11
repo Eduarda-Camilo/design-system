@@ -1,0 +1,93 @@
+/**
+ * Toggle / Switch - Design System SENAI BR
+ * Figma (Design System DN, KDg6yfY533rksuzdYeYnmm): conjunto 6034:960 — Size XS (38x20, bolinha 16) / LG (54x28, bolinha 24)
+ * x State Default/Hover/Disabled x Switched false/true.
+ * Trilha: raio 16 (Corner-S), padding 2, stroke 1px FORA (Stroke/Neutral/Neutral 200) quando desligado.
+ *   Off: fundo Background/Neutral Overlay/Neutral Overlay 50; bolinha Primary 700 -> Primary 600 (hover) -> Primary Overlay 300 (disabled).
+ *   On:  fundo Primary 700, sem stroke; bolinha Neutral 50 -> Neutral Overlay 700 (hover).
+ *   Disabled + On (atualizado no Figma): trilha IGUAL à do Off (Neutral Overlay 50 + stroke Neutral 200), bolinha Primary Overlay 300 à direita.
+ * Implementação sobre <input type="checkbox" role="switch"> nativo (teclado, foco, form, disabled).
+ */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.toggle__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.toggle__track {
+  display: inline-flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  flex: none;
+  padding: var(--Spacing-4XS);
+  border-radius: var(--Corner-S);
+  background-color: var(--Background-Neutral-Overlay-Neutral-Overlay-50);
+  /* stroke de 1px FORA da caixa (Figma: strokeAlign OUTSIDE): não altera o layout */
+  box-shadow: 0 0 0 1px var(--Stroke-Neutral-Neutral-200);
+  transition: background-color 0.2s ease;
+}
+
+.toggle__thumb {
+  display: block;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--Background-Primary-Primary-700);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.toggle--lg .toggle__track { width: 54px; height: 28px; }
+.toggle--lg .toggle__thumb { width: 24px; height: 24px; }
+.toggle--xs .toggle__track { width: 38px; height: 20px; }
+.toggle--xs .toggle__thumb { width: 16px; height: 16px; }
+
+/* Hover (off): bolinha Primary 600 */
+.toggle:hover .toggle__input:not(:disabled):not(:checked) + .toggle__track .toggle__thumb {
+  background-color: var(--Background-Primary-Primary-600);
+}
+
+/* Disabled (off): bolinha Primary Overlay 300 */
+.toggle__input:disabled:not(:checked) + .toggle__track .toggle__thumb {
+  background-color: var(--Background-Primary-Overlay-Primary-Overlay-300);
+}
+
+/* On: trilha Primary 700 sem stroke, bolinha à direita */
+.toggle__input:checked + .toggle__track {
+  background-color: var(--Background-Primary-Primary-700);
+  box-shadow: none;
+}
+.toggle__input:checked + .toggle__track .toggle__thumb {
+  background-color: var(--Background-Neutral-Neutral-50);
+}
+.toggle--lg .toggle__input:checked + .toggle__track .toggle__thumb { transform: translateX(26px); }
+.toggle--xs .toggle__input:checked + .toggle__track .toggle__thumb { transform: translateX(18px); }
+
+/* Hover (on): bolinha Neutral Overlay 700 */
+.toggle:hover .toggle__input:not(:disabled):checked + .toggle__track .toggle__thumb {
+  background-color: var(--Background-Neutral-Overlay-Neutral-Overlay-700);
+}
+/* Disabled (on): trilha como a do Off (sem preenchimento Primary), bolinha Primary Overlay 300 à direita */
+.toggle__input:disabled:checked + .toggle__track {
+  background-color: var(--Background-Neutral-Overlay-Neutral-Overlay-50);
+  box-shadow: 0 0 0 1px var(--Stroke-Neutral-Neutral-200);
+}
+.toggle__input:disabled:checked + .toggle__track .toggle__thumb {
+  background-color: var(--Background-Primary-Overlay-Primary-Overlay-300);
+}
+
+.toggle--disabled { cursor: not-allowed; }
+
+/* Foco por teclado (extra de acessibilidade; sem referencia no Figma) */
+.toggle__input:focus-visible + .toggle__track {
+  outline: 2px solid var(--Stroke-Primary-Primary-700);
+  outline-offset: 3px;
+}

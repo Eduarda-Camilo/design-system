@@ -1,0 +1,39 @@
+name: Publish tagged packages
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: vars.NPM_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      NPM_PUBLISH_ENABLED: ${{ vars.NPM_PUBLISH_ENABLED }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+      - run: npm --prefix tools/quality ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm run typecheck:tooling
+      - run: npm run docs:generate
+      - run: npm run docs:check
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run test:package
+      - run: npm run test:package:types
+      - run: npm run size:check
+      - run: npm run test:a11y
+      - run: npm run package:pack
+      - run: npm run consumer:install
+      - run: npm --prefix examples/consumer run build
+      - run: npm run test:package:browser
+      - run: npm run release:publish

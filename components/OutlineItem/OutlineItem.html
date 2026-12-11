@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outline Item - Design System SENAI BR</title>
+  <link rel="stylesheet" href="../../dist/css/primitives.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-light.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-dark.css">
+  <link rel="stylesheet" href="../../dist/css/size.css">
+  <link rel="stylesheet" href="../../dist/css/typography.css">
+  <link rel="stylesheet" href="OutlineItem.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: var(--Background-Neutral-Neutral-50);
+      color: var(--Text-Neutral-Neutral-950);
+      min-height: 100vh;
+    }
+    
+    .demo-container {
+      padding: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .demo-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--Text-Neutral-Neutral-950);
+      margin-bottom: 8px;
+    }
+    
+    .demo-description {
+      font-size: 14px;
+      color: var(--Text-Neutral-Neutral-600);
+      margin-bottom: 32px;
+    }
+    
+    .demo-section {
+      margin-bottom: 48px;
+    }
+    
+    .demo-section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--Text-Neutral-Neutral-900);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--Stroke-Neutral-Neutral-150);
+    }
+    
+    .demo-frame {
+      background-color: var(--Background-Neutral-Neutral-50);
+      border: 1px solid var(--Stroke-Neutral-Neutral-200);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    
+    .demo-label {
+      font-size: 12px;
+      color: var(--Text-Neutral-Neutral-600);
+      margin-top: 12px;
+    }
+    
+    /* Theme toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--Background-Neutral-Neutral-50);
+      border: 1px solid var(--Stroke-Neutral-Neutral-200);
+      border-radius: 24px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--Text-Neutral-Neutral-700);
+    }
+    
+    .theme-toggle:hover {
+      background: var(--Background-Neutral-Overlay-Neutral-Overlay-100);
+    }
+    
+    /* State showcase */
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    
+    .state-item {
+      border: 1px solid var(--Stroke-Neutral-Neutral-200);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .state-item__header {
+      padding: 8px 12px;
+      background-color: var(--Background-Neutral-Overlay-Neutral-Overlay-100);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--Text-Neutral-Neutral-700);
+      border-bottom: 1px solid var(--Stroke-Neutral-Neutral-200);
+    }
+    
+    .state-item__content {
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" onclick="toggleTheme()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 3a1 1 0 011 1v1a1 1 0 11-2 0V4a1 1 0 011-1zm0 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm9-6a1 1 0 110 2h-1a1 1 0 110-2h1zM5 12a1 1 0 110 2H4a1 1 0 110-2h1zM12 8a4 4 0 100 8 4 4 0 000-8z"/>
+    </svg>
+    <span id="themeLabel">Light</span>
+  </button>
+  
+  <div class="demo-container">
+    <h1 class="demo-title">Outline Item Component</h1>
+    <p class="demo-description">
+      Componente hierárquico para listas estruturadas do Design System SENAI BR. Usado para organizar conteúdo em níveis (índices de cursos, módulos, etc).
+    </p>
+    
+    <!-- Estados -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Estados</h2>
+      
+      <div class="state-grid">
+        <!-- Default -->
+        <div class="state-item">
+          <div class="state-item__header">Default</div>
+          <div class="state-item__content">
+            <div class="outline">
+              <div class="outline-item outline-item--level-1">
+                <div class="outline-item__drag">
+                  <svg viewBox="0 0 24 24"><path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                </div>
+                <div class="outline-item__content">
+                  <span class="outline-item__number">1.</span>
+                  <span class="outline-item__text">Metodologia Ágil</span>
+                </div>
+                <div class="outline-item__actions">
+                  <!-- Actions hidden by default -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Hover -->
+        <div class="state-item">
+          <div class="state-item__header">Hover</div>
+          <div class="state-item__content">
+            <div class="outline">
+              <div class="outline-item outline-item--level-1" style="background-color: var(--Background-Primary-Overlay-Primary-Overlay-50);">
+                <div class="outline-item__drag" style="opacity: 1;">
+                  <svg viewBox="0 0 24 24"><path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                </div>
+                <div class="outline-item__content">
+                  <span class="outline-item__number">1.</span>
+                  <span class="outline-item__text">Metodologia Ágil</span>
+                </div>
+                <div class="outline-item__actions" style="opacity: 1;">
+                  <button class="outline-item__action" title="Mover">
+                    <svg viewBox="0 0 24 24"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3L5 6.99h3V14h2V6.99h3L9 3z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Selected/Click -->
+        <div class="state-item">
+          <div class="state-item__header">Selected/Click</div>
+          <div class="state-item__content">
+            <div class="outline">
+              <div class="outline-item outline-item--level-1 outline-item--selected">
+                <div class="outline-item__drag" style="opacity: 1;">
+                  <svg viewBox="0 0 24 24"><path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                </div>
+                <div class="outline-item__content">
+                  <span class="outline-item__number">1.</span>
+                  <span class="outline-item__text">Metodologia Ágil</span>
+                </div>
+                <div class="outline-item__actions" style="opacity: 1;">
+                  <button class="outline-item__action" title="Mover">
+                    <svg viewBox="0 0 24 24"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3L5 6.99h3V14h2V6.99h3L9 3z"/></svg>
+                  </button>
+                  <button class="outline-item__action" title="Adicionar sub-item">
+                    <svg viewBox="0 0 24 24"><path d="M19 15l-6 6-1.42-1.42L15.17 16H4V4h2v10h9.17l-3.59-3.58L13 9l6 6z"/></svg>
+                  </button>
+                  <button class="outline-item__action outline-item__action--danger" title="Excluir">
+                    <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Níveis de hierarquia -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Níveis de Hierarquia</h2>
+      
+      <div class="demo-frame">
+        <div class="outline outline--numbered">
+          <!-- Level 1 -->
+          <div class="outline-item outline-item--level-1">
+            <div class="outline-item__drag">
+              <svg viewBox="0 0 24 24"><path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            </div>
+            <div class="outline-item__content">
+              <span class="outline-item__number">1.</span>
+              <span class="outline-item__text">Metodologia Ágil</span>
+            </div>
+            <div class="outline-item__actions">
+              <button class="outline-item__action">
+                <svg viewBox="0 0 24 24"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3L5 6.99h3V14h2V6.99h3L9 3z"/></svg>
+              </button>
+              <button class="outline-item__action">
+                <svg viewBox="0 0 24 24"><path d="M19 15l-6 6-1.42-1.42L15.17 16H4V4h2v10h9.17l-3.59-3.58L13 9l6 6z"/></svg>
+              </button>
+              <button class="outline-item__action outline-item__action--danger">
+                <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Level 2 -->
+          <div class="outline-item outline-item--level-2">
+            <div class="outline-item__drag">
+              <svg viewBox="0 0 24 24"><path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            </div>
+            <div class="outline-item__content">
+              <span class="outline-item__number">1.1</span>
+              <span class="outline-item__text">Scrum</span>
+            </div>
+            <div class="outline-item__actions">
+              <button class="outline-item__action">
+                <svg viewBox="0 0 24 24"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3L5 6.99h3V14h2V6.99h3L9 3z"/></svg>
+              </button>
+              <button class="outline-item__action">
+                <svg viewBox="0 0 24 24"><path d="M19 15l-6 6-1.42-1.42L15.17 16H4V4h2v10h9.17l-3.59-3.58L13 9l6 6z"/></svg>
+              </button>
+              <button class="outline-item__action outline-item__action--danger">
+                <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Level 3 -->
+          <div class="outline-item outline-item--level-3">
+            <div class="outline-item__drag">
+              <svg viewBox="0 0 24 24"><path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            </div>
+            <div class="outline-item__content">
+              <span class="outline-item__number">1.1.1</span>
+              <span class="outline-item__text">Papéis do Scrum</span>
+            </div>
+            <div class="outline-item__actions">
+              <button class="outline-item__action">
+                <svg viewBox="0 0 24 24"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3L5 6.99h3V14h2V6.99h3L9 3z"/></svg>
+              </button>
+              <button class="outline-item__action outline-item__action--danger">
+                <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Level 3 -->
+          <div class="outline-item outline-item--level-3">
+            <div class="outline-item__drag">
+              <svg viewBox="0 0 24 24"><path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            </div>
+            <div class="outline-item__content">
+              <span class="outline-item__number">1.1.2</span>
+              <span class="outline-item__text">Eventos Scrum</span>
+            </div>
+            <div class="outline-item__actions">
+              <button class="outline-item__action">
+                <svg viewBox="0 0 24 24"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3L5 6.99h3V14h2V6.99h3L9 3z"/></svg>
+              </button>
+              <button class="outline-item__action outline-item__action--danger">
+                <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Level 2 -->
+          <div class="outline-item outline-item--level-2">
+            <div class="outline-item__drag">
+              <svg viewBox="0 0 24 24"><path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            </div>
+            <div class="outline-item__content">
+              <span class="outline-item__number">1.2</span>
+              <span class="outline-item__text">Kanban</span>
+            </div>
+            <div class="outline-item__actions">
+              <button class="outline-item__action">
+                <svg viewBox="0 0 24 24"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3L5 6.99h3V14h2V6.99h3L9 3z"/></svg>
+              </button>
+              <button class="outline-item__action">
+                <svg viewBox="0 0 24 24"><path d="M19 15l-6 6-1.42-1.42L15.17 16H4V4h2v10h9.17l-3.59-3.58L13 9l6 6z"/></svg>
+              </button>
+              <button class="outline-item__action outline-item__action--danger">
+                <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Level 1 -->
+          <div class="outline-item outline-item--level-1">
+            <div class="outline-item__drag">
+              <svg viewBox="0 0 24 24"><path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            </div>
+            <div class="outline-item__content">
+              <span class="outline-item__number">2.</span>
+              <span class="outline-item__text">Conceitos de Usabilidade</span>
+            </div>
+            <div class="outline-item__actions">
+              <button class="outline-item__action">
+                <svg viewBox="0 0 24 24"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3L5 6.99h3V14h2V6.99h3L9 3z"/></svg>
+              </button>
+              <button class="outline-item__action">
+                <svg viewBox="0 0 24 24"><path d="M19 15l-6 6-1.42-1.42L15.17 16H4V4h2v10h9.17l-3.59-3.58L13 9l6 6z"/></svg>
+              </button>
+              <button class="outline-item__action outline-item__action--danger">
+                <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Add button -->
+          <button class="outline__add">
+            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            Adicionar item
+          </button>
+        </div>
+      </div>
+      <p class="demo-label">Lista hierárquica com 3 níveis de profundidade</p>
+    </section>
+    
+    <!-- Botões de ação com tooltip -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Ações com Tooltips</h2>
+      
+      <div class="demo-frame">
+        <div class="outline">
+          <div class="outline-item outline-item--level-1 outline-item--selected">
+            <div class="outline-item__drag" style="opacity: 1;">
+              <svg viewBox="0 0 24 24"><path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            </div>
+            <div class="outline-item__content">
+              <span class="outline-item__number">1.</span>
+              <span class="outline-item__text">Item selecionado (passe o mouse nos ícones)</span>
+            </div>
+            <div class="outline-item__actions" style="opacity: 1;">
+              <button class="outline-item__action" title="Mover para cima/baixo">
+                <span class="tooltip">Mover</span>
+                <svg viewBox="0 0 24 24"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3L5 6.99h3V14h2V6.99h3L9 3z"/></svg>
+              </button>
+              <button class="outline-item__action" title="Mover para cima">
+                <span class="tooltip">Subir</span>
+                <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+              </button>
+              <button class="outline-item__action" title="Mover para baixo">
+                <span class="tooltip">Descer</span>
+                <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+              </button>
+              <button class="outline-item__action" title="Adicionar sub-item">
+                <span class="tooltip">Sub-item</span>
+                <svg viewBox="0 0 24 24"><path d="M19 15l-6 6-1.42-1.42L15.17 16H4V4h2v10h9.17l-3.59-3.58L13 9l6 6z"/></svg>
+              </button>
+              <button class="outline-item__action outline-item__action--danger" title="Excluir item">
+                <span class="tooltip">Excluir</span>
+                <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Ações aparecem no hover/seleção com tooltips informativos</p>
+    </section>
+    
+    <!-- Variante Read-only -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Variante Somente Leitura</h2>
+      
+      <div class="demo-frame">
+        <div class="outline outline--readonly outline--numbered">
+          <div class="outline-item outline-item--level-1">
+            <div class="outline-item__content">
+              <span class="outline-item__number">1.</span>
+              <span class="outline-item__text">Introdução ao Design System</span>
+            </div>
+          </div>
+          <div class="outline-item outline-item--level-2">
+            <div class="outline-item__content">
+              <span class="outline-item__number">1.1</span>
+              <span class="outline-item__text">O que é um Design System</span>
+            </div>
+          </div>
+          <div class="outline-item outline-item--level-2">
+            <div class="outline-item__content">
+              <span class="outline-item__number">1.2</span>
+              <span class="outline-item__text">Benefícios de usar Design Systems</span>
+            </div>
+          </div>
+          <div class="outline-item outline-item--level-1">
+            <div class="outline-item__content">
+              <span class="outline-item__number">2.</span>
+              <span class="outline-item__text">Componentes</span>
+            </div>
+          </div>
+          <div class="outline-item outline-item--level-2">
+            <div class="outline-item__content">
+              <span class="outline-item__number">2.1</span>
+              <span class="outline-item__text">Átomos</span>
+            </div>
+          </div>
+          <div class="outline-item outline-item--level-2">
+            <div class="outline-item__content">
+              <span class="outline-item__number">2.2</span>
+              <span class="outline-item__text">Moléculas</span>
+            </div>
+          </div>
+          <div class="outline-item outline-item--level-2">
+            <div class="outline-item__content">
+              <span class="outline-item__number">2.3</span>
+              <span class="outline-item__text">Organismos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Sem ações de edição - ideal para visualização</p>
+    </section>
+    
+    <!-- Placeholder / Drop target -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Placeholder (Drag & Drop)</h2>
+      
+      <div class="demo-frame">
+        <div class="outline">
+          <div class="outline-item outline-item--level-1">
+            <div class="outline-item__drag" style="opacity: 1;">
+              <svg viewBox="0 0 24 24"><path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            </div>
+            <div class="outline-item__content">
+              <span class="outline-item__number">1.</span>
+              <span class="outline-item__text">Item anterior</span>
+            </div>
+            <div class="outline-item__actions" style="opacity: 1;"></div>
+          </div>
+          
+          <!-- Placeholder -->
+          <div class="outline-item outline-item--level-1 outline-item--placeholder">
+            <div class="outline-item__content">
+              <span class="outline-item__text">Solte aqui para mover</span>
+            </div>
+          </div>
+          
+          <div class="outline-item outline-item--level-1">
+            <div class="outline-item__drag" style="opacity: 1;">
+              <svg viewBox="0 0 24 24"><path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            </div>
+            <div class="outline-item__content">
+              <span class="outline-item__number">2.</span>
+              <span class="outline-item__text">Item posterior</span>
+            </div>
+            <div class="outline-item__actions" style="opacity: 1;"></div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Área de destino durante operação de arrastar</p>
+    </section>
+  </div>
+  
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const label = document.getElementById('themeLabel');
+      
+      if (html.getAttribute('data-theme') === 'dark') {
+        html.removeAttribute('data-theme');
+        label.textContent = 'Light';
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        label.textContent = 'Dark';
+      }
+    }
+    
+    // Add click handler to outline items
+    document.querySelectorAll('.outline-item:not(.outline--readonly .outline-item)').forEach(item => {
+      item.addEventListener('click', function(e) {
+        if (!e.target.closest('.outline-item__action')) {
+          // Toggle selected state
+          document.querySelectorAll('.outline-item--selected').forEach(el => {
+            if (el !== this) el.classList.remove('outline-item--selected');
+          });
+          this.classList.toggle('outline-item--selected');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

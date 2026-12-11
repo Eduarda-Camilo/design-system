@@ -1,0 +1,44 @@
+/* Card — Figma 7731:291 (398 de largura, pad 16, gap 24, r16, imagem 244, hover com sombra 0 0 8 4) e Card Sample 22461:13726 (204x166 / 204x126). */
+.card {
+  box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; padding: 16px; width: 398px; max-width: 100%;
+  background: var(--Background-Neutral-Overlay-Neutral-Overlay-900); border-radius: 16px; font-family: var(--Family-Brand), sans-serif;
+  box-shadow: inset 0 0 0 1px var(--Stroke-Neutral-Neutral-150); /* stroke INSIDE */
+  color: var(--Text-Neutral-Neutral-900);
+}
+.card:hover, .card--hover { box-shadow: inset 0 0 0 1px var(--Stroke-Neutral-Neutral-150), 0 0 8px 4px var(--Shadow-Neutral-Overlay-Neutral-Overlay-200); }
+.card__body { display: flex; flex-direction: column; gap: 16px; }
+.card__top { display: flex; flex-direction: column; gap: 8px; }
+.card__header { display: flex; align-items: flex-start; justify-content: space-between; min-height: 48px; }
+.card__header-main { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+.card__image { width: 100%; height: 244px; border-radius: 12px; object-fit: cover; display: block; background: var(--Background-Neutral-Overlay-Neutral-Overlay-50); }
+.card__meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card__heading { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1; }
+.card__title { margin: 0; font-size: var(--Body-M-Size); line-height: var(--Body-M-Line); font-weight: var(--Weight-Bold); color: var(--Text-Neutral-Neutral-900); }
+.card__subtitle { margin: 0; font-size: var(--Body-S-Size); line-height: var(--Body-S-Line); font-weight: var(--Weight-Regular); color: var(--Text-Neutral-Neutral-900); }
+.card__description { margin: 0; font-size: var(--Body-XS-Size); line-height: var(--Body-XS-Line); font-weight: var(--Weight-Regular); color: var(--Text-Neutral-Neutral-900); }
+.card__infos { display: flex; flex-direction: column; gap: 8px; }
+.card__info { display: flex; align-items: center; gap: 8px; font-size: var(--Body-XS-Size); line-height: var(--Body-XS-Line); color: var(--Text-Neutral-Neutral-500); }
+.card__info-icon { width: 20px; height: 20px; flex-shrink: 0; background-color: currentColor; -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.card__tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.card__actions { display: flex; gap: 8px; }
+.card__actions > * { flex: 1 1 0; }
+.card__actions .btn { height: 34px; min-height: 0; padding-top: 8px; padding-bottom: 8px; }
+
+.card-sample {
+  box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; width: 204px;
+  background: var(--Background-Neutral-Overlay-Neutral-Overlay-700); border-radius: 16px; font-family: var(--Family-Brand), sans-serif; color: var(--Text-Neutral-Neutral-950);
+}
+/* Hover (Figma): sombra 0 0 8 4 Shadow/Neutral Overlay/Neutral Overlay 200 */
+.card-sample:hover, .card-sample--hover { box-shadow: 0 0 8px 4px var(--Shadow-Neutral-Overlay-Neutral-Overlay-200); }
+.card-sample--desktop { height: 166px; padding: 24px; }
+.card-sample--mobile { height: 126px; padding: 12px; }
+.card-sample__text { margin: 0; font-weight: var(--Weight-Regular); }
+.card-sample--desktop .card-sample__text { font-size: var(--Body-XXS-Size); line-height: var(--Body-XXS-Line); }
+.card-sample--mobile .card-sample__text { font-size: var(--Caption-XXXS-Size); line-height: var(--Caption-XXXS-Line); }
+/* A variante Hover/Mobile do Figma usa texto 12/18 (as demais Mobile usam 10/14) */
+.card-sample--mobile:hover .card-sample__text, .card-sample--mobile.card-sample--hover .card-sample__text { font-size: var(--Body-XXS-Size); line-height: var(--Body-XXS-Line); }
+/* Icone Card Sample: 32x32, glifo 17,3px pintado por gradiente (Gradient 1/2) ou Primary 700 */
+.card-icon { width: 32px; height: 32px; display: block; background-color: var(--Icon-Primary-Primary-700);
+  -webkit-mask: var(--btn-icon) center / 54.1667% no-repeat; mask: var(--btn-icon) center / 54.1667% no-repeat; }
+.card-icon--gradient-1 { background: linear-gradient(135deg, var(--Color-Primitives-Secondary-700) 0%, var(--Color-Primitives-Secondary-600) 5%, var(--Color-Primitives-Primary-600) 54%, var(--Color-Primitives-Primary-500) 72%, var(--Color-Primitives-Primary-400) 89%, var(--Color-Primitives-Primary-300) 100%); }
+.card-icon--gradient-2 { background: linear-gradient(135deg, var(--Color-Primitives-Secondary-100) 0%, var(--Color-Primitives-Secondary-400) 34%, var(--Color-Primitives-Neutral-300) 58%, var(--Color-Primitives-Primary-300) 82%); }

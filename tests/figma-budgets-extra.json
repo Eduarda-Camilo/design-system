@@ -1,0 +1,156 @@
+{
+  "win32": {
+    "toggle:light": {
+      "maxPct": 0,
+      "maxDim": 0
+    },
+    "progress-bar:light": {
+      "maxPct": 7,
+      "maxDim": 0
+    },
+    "badge:light": {
+      "maxPct": 4,
+      "maxDim": 0
+    },
+    "badge:dark": {
+      "maxPct": 4,
+      "maxDim": 0
+    },
+    "tooltip:light": {
+      "maxPct": 10,
+      "maxDim": 0
+    },
+    "tooltip:dark": {
+      "maxPct": 11,
+      "maxDim": 0
+    },
+    "logo:light": {
+      "maxPct": 33,
+      "maxDim": 0
+    },
+    "number-button:light": {
+      "maxPct": 13,
+      "maxDim": 0
+    },
+    "search:light": {
+      "maxPct": 13,
+      "maxDim": 0
+    },
+    "search:dark": {
+      "maxPct": 13,
+      "maxDim": 0
+    },
+    "textarea:light": {
+      "maxPct": 9,
+      "maxDim": 0
+    },
+    "textarea:dark": {
+      "maxPct": 9,
+      "maxDim": 0
+    },
+    "pagination:light": {
+      "maxPct": 8,
+      "maxDim": 0
+    },
+    "pagination:dark": {
+      "maxPct": 8,
+      "maxDim": 0
+    },
+    "calendar:light": {
+      "maxPct": 4,
+      "maxDim": 0
+    },
+    "calendar:dark": {
+      "maxPct": 5,
+      "maxDim": 0
+    },
+    "area-icon:light": {
+      "maxPct": 21,
+      "maxDim": 0
+    },
+    "area-icon:dark": {
+      "maxPct": 21,
+      "maxDim": 0
+    },
+    "alert-box:light": {
+      "maxPct": 6,
+      "maxDim": 0
+    },
+    "alert-box:dark": {
+      "maxPct": 6,
+      "maxDim": 0
+    },
+    "table-row:light": {
+      "maxPct": 0,
+      "maxDim": 0
+    },
+    "card:light": {
+      "maxPct": 5,
+      "maxDim": 0
+    },
+    "card:dark": {
+      "maxPct": 6,
+      "maxDim": 0
+    },
+    "card-sample:light": {
+      "maxPct": 3,
+      "maxDim": 0
+    },
+    "card-sample:dark": {
+      "maxPct": 3,
+      "maxDim": 0
+    },
+    "calendar-day:light": {
+      "maxPct": 11,
+      "maxDim": 0
+    },
+    "calendar-day:dark": {
+      "maxPct": 8,
+      "maxDim": 0
+    },
+    "footer:light": {
+      "maxPct": 5,
+      "maxDim": 0
+    },
+    "bottom-bar:light": {
+      "maxPct": 4,
+      "maxDim": 0
+    },
+    "highlight-term-tooltip:light": {
+      "maxPct": 12,
+      "maxDim": 0
+    },
+    "list-section-item:light": {
+      "maxPct": 3,
+      "maxDim": 0
+    },
+    "list-section-item:dark": {
+      "maxPct": 3,
+      "maxDim": 0
+    },
+    "modal:light": {
+      "maxPct": 10,
+      "maxDim": 0
+    },
+    "modal:dark": {
+      "maxPct": 10,
+      "maxDim": 0
+    },
+    "breadcrumbs:light": {
+      "maxPct": 24,
+      "maxDim": 1
+    },
+    "breadcrumbs:dark": {
+      "maxPct": 24,
+      "maxDim": 1
+    },
+    "circular-progress:light": {
+      "maxPct": 15,
+      "maxDim": 0
+    },
+    "card-variations:light": {
+      "maxPct": 9,
+      "maxDim": 0
+    }
+  }
+}

@@ -1,0 +1,25 @@
+/* Base compartilhada dos campos (Search 6110:532, Text Area 6110:467, e os próximos Text Input/Select).
+   Estrutura Figma: coluna gap 4 → Label(14/20 SemiBold, * Danger 700, ícone help 12) → caixa → mensagem. */
+.field { display: flex; flex-direction: column; align-items: stretch; gap: 4px; font-family: var(--Family-Brand), sans-serif; min-width: 0; }
+.field__label { display: flex; align-items: center; gap: 4px; font-size: var(--Body-XS-Size); line-height: var(--Body-XS-Line); font-weight: var(--Weight-Semibold); color: var(--Text-Neutral-Neutral-950); }
+.field__required { color: var(--Text-Semantic-Danger-Danger-700); }
+.field__help { width: 12px; height: 12px; flex-shrink: 0; color: var(--Icon-Neutral-Neutral-700); background-color: currentColor;
+  -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.field__box {
+  box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+  background: var(--Background-Neutral-Neutral-50); border: 1px solid var(--Stroke-Neutral-Neutral-150); border-radius: 12px;
+  color: var(--Text-Neutral-Neutral-900);
+}
+.field__box:focus-within { border-color: var(--Stroke-Primary-Primary-600); }
+.field__box:has(.field__control:focus:not(:placeholder-shown)) { border-color: var(--Stroke-Primary-Primary-400); }
+.field--error .field__box, .field--error .field__box:focus-within { border-color: var(--Stroke-Semantic-Danger-Danger-700); }
+.field__control {
+  flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; color: inherit;
+  font: inherit; font-size: var(--Body-S-Size); line-height: var(--Body-S-Line); font-weight: var(--Weight-Regular);
+}
+.field__control::placeholder { color: var(--Text-Neutral-Neutral-900); opacity: 1; }
+.field__message { font-size: var(--Body-XXS-Size); line-height: var(--Body-XXS-Line); font-weight: var(--Weight-Regular); color: var(--Text-Neutral-Neutral-700); }
+.field--error .field__message { color: var(--Text-Semantic-Danger-Danger-700); }
+/* Disable (Figma): fundo Neutral 100, texto e ícone Color Primitives Neutral 400 */
+.field--disabled .field__box { background: var(--Background-Neutral-Neutral-100); color: var(--Color-Primitives-Neutral-400); }
+.field--disabled .field__control, .field--disabled .field__control::placeholder { color: var(--Color-Primitives-Neutral-400); cursor: not-allowed; }

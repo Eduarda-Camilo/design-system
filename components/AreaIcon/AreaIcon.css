@@ -1,0 +1,28 @@
+/* Area Icons+Avatar — Figma 15508:957: círculo 48 (pad 10, ícone 28) ou 40 (pad 8, ícone 24); fundo Neutral Overlay 50, ícone Icon/Áreas/Eixo N/900. */
+.area-icon {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  border-radius: 1000px; background: var(--Background-Neutral-Overlay-Neutral-Overlay-50); color: var(--Icon-Neutral-Neutral-900);
+}
+.area-icon--md { width: 48px; height: 48px; padding: 10px; }
+.area-icon--sm { width: 40px; height: 40px; padding: 8px; }
+.area-icon--xs { width: 36px; height: 36px; padding: 0; }
+.area-icon__glyph {
+  display: block; background-color: currentColor;
+  -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat;
+}
+.area-icon--md .area-icon__glyph { width: 28px; height: 28px; }
+.area-icon--sm .area-icon__glyph { width: 24px; height: 24px; }
+/* Type=Icon / Icon-subtle (genéricos, cor primária) */
+.area-icon--icon, .area-icon--icon-subtle { color: var(--Icon-Primary-Primary-800); border-radius: 100px; }
+.area-icon--icon { background: var(--Background-Primary-Overlay-Primary-Overlay-100); }
+.area-icon--icon-subtle { background: transparent; }
+.area-icon--eixo-01 { color: var(--Icon-Áreas-Eixo-01-900); }
+.area-icon--eixo-2 { color: var(--Icon-Áreas-Eixo-2-900); }
+.area-icon--eixo-3 { color: var(--Icon-Áreas-Eixo-3-900); }
+.area-icon--eixo-4 { color: var(--Icon-Áreas-Eixo-4-900); }
+.area-icon--eixo-5 { color: var(--Icon-Áreas-Eixo-5-900); }
+.area-icon--eixo-6 { color: var(--Icon-Áreas-Eixo-6-900); }
+.area-icon--eixo-7 { color: var(--Icon-Áreas-Eixo-7-900); }
+.area-icon--eixo-8 { color: var(--Icon-Áreas-Eixo-8-900); }
+.area-icon--eixo-9 { color: var(--Icon-Áreas-Eixo-9-900); }
+.area-icon--eixo-10 { color: var(--Icon-Áreas-Eixo-10-900); }

@@ -1,0 +1,5 @@
+/* Botton Bar — Figma 991:7131 (564x36, space-between, gap 12) com Action Botton Bar 21641:1072: 34x34 (Light XS) → hover: Light MD 48 + tooltip Top Center. */
+.bottom-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; width: 100%; }
+.bottom-bar__item { box-sizing: border-box; position: relative; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.bottom-bar__item > .tooltip-anchor { display: flex; align-items: center; justify-content: center; }
+.bottom-bar__item--active { z-index: 1; }

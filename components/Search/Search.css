@@ -1,0 +1,13 @@
+/* Search — Figma 6110:532: LG 56/r16 (18/28), MD 48/r12 (16/24), SM 40/r8 (14/20, pad 6), XS 32/r8 (12/18, pad 6). Ícone 20x20. */
+.search .field__box { padding: 10px 12px; }
+.search--lg .field__box { height: 56px; border-radius: 16px; }
+.search--md .field__box { height: 48px; border-radius: 12px; }
+.search--sm .field__box { height: 40px; border-radius: 8px; padding-top: 6px; padding-bottom: 6px; }
+.search--xs .field__box { height: 32px; border-radius: 8px; padding-top: 6px; padding-bottom: 6px; }
+.search--lg .field__control { font-size: var(--Body-M-Size); line-height: var(--Body-M-Line); }
+.search--md .field__control { font-size: var(--Body-S-Size); line-height: var(--Body-S-Line); }
+.search--sm .field__control { font-size: var(--Body-XS-Size); line-height: var(--Body-XS-Line); }
+.search--xs .field__control { font-size: var(--Body-XXS-Size); line-height: var(--Body-XXS-Line); }
+.search__icon { width: 20px; height: 20px; flex-shrink: 0; color: var(--Icon-Neutral-Neutral-900); background-color: currentColor;
+  -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.field--disabled .search__icon { color: var(--Color-Primitives-Neutral-400); }

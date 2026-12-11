@@ -1,0 +1,67 @@
+/**
+ * Tags - Design System SENAI BR
+ * Referencia Figma: node 6029:1994 (Light) e 27553:20227 (Dark), file KDg6yfY533rksuzdYeYnmm.
+ * 12 nos por tema: 6 variantes (Success, Info, Warning, Danger, Neutral, Outline) x 2 preenchimentos:
+ *   - padrao (1a linha do Figma): Background/Semantic Overlay/<X> Overlay 100 (muda por tema)
+ *   - .tag--overlay-200 (2a linha): Overlay/<X>/200 (primitivo, mesmo valor nos temas)
+ * Icone: filho compartilhado "add" 16px do Button (MUI AddRounded; --btn-icon inline), opcional a esquerda/direita.
+ * Medidas: padding 4/8, gap 4, raio 8, texto Open Sans Regular 14/20.
+ */
+
+.tag {
+  --tag-fill: transparent;
+  --tag-text: var(--Text-Neutral-Neutral-900);
+  --tag-icon: var(--Icon-Neutral-Neutral-900);
+  --tag-stroke: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: var(--Spacing-XXXS);
+  padding: var(--Spacing-XXXS) var(--Spacing-XXS);
+  border-radius: var(--Corner-XXS);
+  background-color: var(--tag-fill);
+  box-shadow: inset 0 0 0 1px var(--tag-stroke); /* stroke interno de 1px (Outline) sem alterar o layout */
+  color: var(--tag-text);
+  font-family: var(--Family-Brand), sans-serif;
+  font-size: var(--Body-XS-Size);
+  line-height: var(--Body-XS-Line);
+  font-weight: var(--Body-XS-Weight-Regular);
+  letter-spacing: var(--Body-Small-Tracking);
+  white-space: nowrap;
+}
+
+.tag__label {
+  display: inline-block;
+}
+
+.tag__icon {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background-color: var(--tag-icon);
+  -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat;
+  mask: var(--btn-icon) center / 100% 100% no-repeat;
+}
+
+/* Variantes (preenchimento padrao: Overlay 100 semantico) */
+.tag--success { --tag-fill: var(--Background-Semantic-Overlay-Sucess-Sucess-Overlay-100); }
+.tag--info    { --tag-fill: var(--Background-Semantic-Overlay-Info-Info-Overlay-100); }
+.tag--warning { --tag-fill: var(--Background-Semantic-Overlay-Warning-Warning-Overlay-100); }
+.tag--danger  { --tag-fill: var(--Background-Semantic-Overlay-Danger-Danger-Overlay-100); }
+.tag--neutral { --tag-fill: var(--Background-Neutral-Overlay-Neutral-Overlay-50); }
+.tag--outline {
+  --tag-text: var(--Text-Neutral-Neutral-700);
+  --tag-icon: var(--Icon-Neutral-Neutral-700);
+  --tag-stroke: var(--Stroke-Neutral-Neutral-700);
+}
+
+/* Segundo preenchimento do Figma (2a linha): Overlay/<X>/200; Neutral usa Neutral Overlay 100; Outline ganha Neutral Overlay 50 */
+.tag--overlay-200.tag--success { --tag-fill: var(--Overlay-Sucess-200); }
+.tag--overlay-200.tag--info    { --tag-fill: var(--Overlay-Info-200); }
+.tag--overlay-200.tag--warning { --tag-fill: var(--Overlay-Warning-200); }
+.tag--overlay-200.tag--danger  { --tag-fill: var(--Overlay-Danger-200); }
+.tag--overlay-200.tag--neutral { --tag-fill: var(--Background-Neutral-Overlay-Neutral-Overlay-100); }
+.tag--overlay-200.tag--outline { --tag-fill: var(--Background-Neutral-Overlay-Neutral-Overlay-50); }

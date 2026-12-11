@@ -1,0 +1,9 @@
+/* Tabs (Tab) — Figma 12694:10195: altura 48, pad 0/24, gap 12, borda inferior Neutral 150 (selecionada: Primary 700); ícone 24, texto 14/20 (Selected SemiBold 900); hover Primary Overlay 50; selo opcional. */
+.tabs { display: flex; font-family: var(--Family-Brand), sans-serif; }
+.tab { box-sizing: border-box; display: inline-flex; align-items: center; gap: 12px; height: 48px; padding: 0 24px; margin: 0; border: 0; background: transparent; cursor: pointer; font: var(--Body-XS-Weight-Regular) var(--Body-XS-Size)/var(--Body-XS-Line) var(--Family-Brand), sans-serif; color: var(--Text-Neutral-Neutral-500);
+  box-shadow: inset 0 -1px 0 var(--Stroke-Neutral-Neutral-150); }
+.tab__icon { width: 24px; height: 24px; flex-shrink: 0; color: var(--Icon-Neutral-Neutral-700); background-color: currentColor; -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.tab:hover { background: var(--Background-Primary-Overlay-Primary-Overlay-50); border-radius: 8px 8px 0 0; }
+.tab:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: -2px; }
+.tab[aria-selected="true"] { font-weight: var(--Weight-Semibold); color: var(--Text-Neutral-Neutral-900); box-shadow: inset 0 -2px 0 var(--Stroke-Primary-Primary-700); }
+.tab:disabled { cursor: not-allowed; opacity: .5; }

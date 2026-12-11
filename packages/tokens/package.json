@@ -1,0 +1,15 @@
+{
+  "name": "@eduarda.camilo/design-tokens",
+  "version": "0.2.0",
+  "description": "Tokens do Design System DN em CSS, JSON e SCSS",
+  "type": "module",
+  "license": "UNLICENSED",
+  "files": ["dist", "README.md"],
+  "sideEffects": ["**/*.css"],
+  "exports": {
+    "./css/*": "./dist/css/*",
+    "./json/*": "./dist/json/*",
+    "./scss/*": "./dist/scss/*",
+    "./package.json": "./package.json"
+  }
+}

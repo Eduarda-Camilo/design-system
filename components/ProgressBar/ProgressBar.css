@@ -1,0 +1,73 @@
+/**
+ * Progress Bar - Design System SENAI BR
+ * Figma (Design System DN, KDg6yfY533rksuzdYeYnmm): conjunto 18641:699 — Variante 1 (percentual na linha do título) e
+ * Variante 2 (barra + percentual ao lado). Só existem essas duas no Figma.
+ * Barra 8px, raio 100 (Corner-Full), trilha Background/Neutral Overlay/Neutral Overlay 100, preenchimento Primary 600.
+ * Título Body-XS Regular, cor Text/Neutral/Neutral 900; percentual Bold, cor Text/Neutral/Neutral 700
+ * (V1: Body-XS 14/20; V2: Body-XXS 12/18, largura 32, alinhado à direita). Gap vertical 4px (Spacing-XXXS); V2: gap 8px entre barra e %.
+ * (A versão anterior, com circular/segmentada/indeterminada, está em ProgressBar.legacy.css.)
+ */
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--Spacing-XXXS);
+  box-sizing: border-box;
+  width: 100%;
+  font-family: var(--Family-Brand), sans-serif;
+}
+
+.progress__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--Spacing-XXXS);
+}
+
+.progress__title {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  color: var(--Text-Neutral-Neutral-900);
+  font-size: var(--Body-XS-Size);
+  line-height: var(--Body-XS-Line);
+  font-weight: var(--Body-XS-Weight-Regular);
+}
+
+.progress__percentage {
+  color: var(--Text-Neutral-Neutral-700);
+  text-align: right;
+  font-weight: var(--Body-XS-Weight-Bold);
+  font-size: var(--Body-XS-Size);
+  line-height: var(--Body-XS-Line);
+}
+.progress__header .progress__percentage { flex: 1 1 0; }
+
+.progress__row {
+  display: flex;
+  align-items: center;
+  gap: var(--Spacing-XXS);
+}
+.progress__row .progress__percentage {
+  flex: none;
+  width: 32px;
+  font-size: var(--Body-XXS-Size);
+  line-height: var(--Body-XXS-Line);
+  font-weight: var(--Body-XXS-Weight-Bold);
+}
+
+.progress__bar {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--Corner-Full);
+  background-color: var(--Background-Neutral-Overlay-Neutral-Overlay-100);
+}
+.progress > .progress__bar { width: 100%; flex: none; }
+
+.progress__fill {
+  height: 100%;
+  border-radius: var(--Corner-Full);
+  background-color: var(--Background-Primary-Primary-600);
+  transition: width 0.3s ease;
+}

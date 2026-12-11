@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glassmorphism - SENAI BR Design System</title>
+  <link rel="stylesheet" href="glassmorphism.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="glassmorphism-container">
+    
+    <!-- Header -->
+    <header class="glassmorphism-header">
+      <p class="subtitle">Components</p>
+      <h1>Background Blur</h1>
+      <p class="description">
+        O que são: Glassmorphism é um estilo visual que combina transparência, desfoque de fundo (backdrop blur) 
+        e bordas sutis para criar elementos que parecem "vidro fosco".<br><br>
+        Exemplo visual: Cards, modais e overlays utilizam diferentes níveis de blur e opacidade para 
+        criar hierarquia visual enquanto mantêm o conteúdo do fundo parcialmente visível.
+      </p>
+    </header>
+
+    <!-- Glass Levels -->
+    <div class="glass-grid">
+      
+      <!-- Glass 300 -->
+      <div class="glass-card">
+        <div class="glass-preview">
+          <div class="glass-sample glass glass-300"></div>
+        </div>
+        <div class="glass-info">
+          <span class="glass-level">300</span>
+          <div class="glass-specs">
+            <span class="glass-spec">blur 8px</span>
+            <span class="glass-spec">opacity 30%</span>
+            <span class="glass-token">.glass-300</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Glass 400 -->
+      <div class="glass-card">
+        <div class="glass-preview">
+          <div class="glass-sample glass glass-400"></div>
+        </div>
+        <div class="glass-info">
+          <span class="glass-level">400</span>
+          <div class="glass-specs">
+            <span class="glass-spec">blur 16px</span>
+            <span class="glass-spec">opacity 40%</span>
+            <span class="glass-token">.glass-400</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Glass 500 -->
+      <div class="glass-card">
+        <div class="glass-preview">
+          <div class="glass-sample glass glass-500"></div>
+        </div>
+        <div class="glass-info">
+          <span class="glass-level">500</span>
+          <div class="glass-specs">
+            <span class="glass-spec">blur 32px</span>
+            <span class="glass-spec">opacity 50%</span>
+            <span class="glass-token">.glass-500</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Glass 700 -->
+      <div class="glass-card">
+        <div class="glass-preview">
+          <div class="glass-sample glass glass-700"></div>
+        </div>
+        <div class="glass-info">
+          <span class="glass-level">700</span>
+          <div class="glass-specs">
+            <span class="glass-spec">blur 48px</span>
+            <span class="glass-spec">opacity 70%</span>
+            <span class="glass-token">.glass-700</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Glass 900 -->
+      <div class="glass-card">
+        <div class="glass-preview">
+          <div class="glass-sample glass glass-900"></div>
+        </div>
+        <div class="glass-info">
+          <span class="glass-level">900</span>
+          <div class="glass-specs">
+            <span class="glass-spec">blur 64px</span>
+            <span class="glass-spec">opacity 90%</span>
+            <span class="glass-token">.glass-900</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Token Reference -->
+    <section class="token-reference">
+      <h3>Referência de Tokens</h3>
+      <table class="token-table">
+        <thead>
+          <tr>
+            <th>Level</th>
+            <th>Blur</th>
+            <th>Opacity</th>
+            <th>CSS Token</th>
+            <th>Class</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>300</td>
+            <td>8px</td>
+            <td>30%</td>
+            <td><code>--glass-300-blur</code>, <code>--glass-300-bg</code></td>
+            <td><code>.glass-300</code></td>
+          </tr>
+          <tr>
+            <td>400</td>
+            <td>16px</td>
+            <td>40%</td>
+            <td><code>--glass-400-blur</code>, <code>--glass-400-bg</code></td>
+            <td><code>.glass-400</code></td>
+          </tr>
+          <tr>
+            <td>500</td>
+            <td>32px</td>
+            <td>50%</td>
+            <td><code>--glass-500-blur</code>, <code>--glass-500-bg</code></td>
+            <td><code>.glass-500</code></td>
+          </tr>
+          <tr>
+            <td>700</td>
+            <td>48px</td>
+            <td>70%</td>
+            <td><code>--glass-700-blur</code>, <code>--glass-700-bg</code></td>
+            <td><code>.glass-700</code></td>
+          </tr>
+          <tr>
+            <td>900</td>
+            <td>64px</td>
+            <td>90%</td>
+            <td><code>--glass-900-blur</code>, <code>--glass-900-bg</code></td>
+            <td><code>.glass-900</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Usage Notes -->
+    <section class="token-reference">
+      <h3>Como Usar</h3>
+      <p style="color: #CBD4D6; font-family: 'SENAI Sans', sans-serif; font-size: 14px; line-height: 24px; margin: 0;">
+        1. Adicione a classe <code style="color: #F37021; background: rgba(243,112,33,0.1); padding: 2px 6px; border-radius: 4px;">.glass</code> para o border-radius padrão<br>
+        2. Adicione o nível desejado (ex: <code style="color: #F37021; background: rgba(243,112,33,0.1); padding: 2px 6px; border-radius: 4px;">.glass-500</code>)<br>
+        3. Níveis mais baixos (300) são mais transparentes, ideais para overlays sutis<br>
+        4. Níveis mais altos (900) são mais opacos, ideais para cards e modais<br>
+        5. Use sobre fundos com cor ou gradiente para melhor efeito visual
+      </p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glassmorphism-footer">
+      <span class="logo">SENAI</span>
+      <span class="label">Design System</span>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,710 @@
+{
+  "date": "2026-12-10",
+  "accessibility": {
+    "passed": 59,
+    "failed": 0,
+    "skipped": 0,
+    "failures": []
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 52,
+    "files": [
+      {
+        "file": "playground/harness.tsx",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 12
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 16
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 17
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 17
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 18
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 19
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 21
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 21
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 21
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 23
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 25
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 25
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 25
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 28
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 44
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 47
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 50
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 53
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 54
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 58
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 71
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 74
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 75
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 111
+          }
+        ]
+      },
+      {
+        "file": "src/components/DatePicker/DatePicker.tsx",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-unused-vars",
+            "severity": 1,
+            "message": "'Icon' is defined but never used. Allowed unused vars must match /^_/u.",
+            "line": 1
+          }
+        ]
+      },
+      {
+        "file": "src/components/Filter/Filter.tsx",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-unused-vars",
+            "severity": 1,
+            "message": "'Icon' is defined but never used. Allowed unused vars must match /^_/u.",
+            "line": 1
+          }
+        ]
+      },
+      {
+        "file": "src/components/Header/Header.tsx",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-empty-object-type",
+            "severity": 1,
+            "message": "An interface declaring no members is equivalent to its supertype.",
+            "line": 103
+          }
+        ]
+      },
+      {
+        "file": "src/components/Modal/Modal.tsx",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-unused-vars",
+            "severity": 1,
+            "message": "'Icon' is defined but never used. Allowed unused vars must match /^_/u.",
+            "line": 1
+          }
+        ]
+      },
+      {
+        "file": "src/components/OutlineItem/OutlineItem.tsx",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-unused-vars",
+            "severity": 1,
+            "message": "'Icon' is defined but never used. Allowed unused vars must match /^_/u.",
+            "line": 1
+          }
+        ]
+      },
+      {
+        "file": "src/components/Pagination/Pagination.tsx",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-unused-vars",
+            "severity": 1,
+            "message": "'Icon' is defined but never used. Allowed unused vars must match /^_/u.",
+            "line": 1
+          }
+        ]
+      },
+      {
+        "file": "src/components/SectionHeader/SectionHeader.tsx",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-unused-vars",
+            "severity": 1,
+            "message": "'Icon' is defined but never used. Allowed unused vars must match /^_/u.",
+            "line": 1
+          }
+        ]
+      },
+      {
+        "file": "src/components/Support/Support.tsx",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-unused-vars",
+            "severity": 1,
+            "message": "'Icon' is defined but never used. Allowed unused vars must match /^_/u.",
+            "line": 1
+          }
+        ]
+      },
+      {
+        "file": "src/components/TimePicker/TimePicker.tsx",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-unused-vars",
+            "severity": 1,
+            "message": "'Icon' is defined but never used. Allowed unused vars must match /^_/u.",
+            "line": 1
+          }
+        ]
+      },
+      {
+        "file": "tests/figma-visual.spec.ts",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 57
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 77
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 96
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 121
+          }
+        ]
+      },
+      {
+        "file": "tests/icons.spec.ts",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 7
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 17
+          }
+        ]
+      },
+      {
+        "file": "tests/scrollbars-figma.spec.ts",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 14
+          }
+        ]
+      },
+      {
+        "file": "tests/specs-figma-2.spec.ts",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 9
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 311
+          },
+          {
+            "ruleId": "@typescript-eslint/no-unused-vars",
+            "severity": 1,
+            "message": "'titleT' is assigned a value but never used. Allowed unused vars must match /^_/u.",
+            "line": 678
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 1260
+          }
+        ]
+      },
+      {
+        "file": "tests/specs-figma.spec.ts",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 12
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 188
+          }
+        ]
+      },
+      {
+        "file": "tests/states-real.spec.ts",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 9
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 115
+          }
+        ]
+      },
+      {
+        "file": "tests/support/figma-extra.ts",
+        "messages": [
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 42
+          }
+        ]
+      },
+      {
+        "file": "tests/support/figma.ts",
+        "messages": [
+          {
+            "ruleId": "no-irregular-whitespace",
+            "severity": 1,
+            "message": "Irregular whitespace not allowed.",
+            "line": 10
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 92
+          },
+          {
+            "ruleId": "@typescript-eslint/no-explicit-any",
+            "severity": 1,
+            "message": "Unexpected any. Specify a different type.",
+            "line": 100
+          }
+        ]
+      }
+    ]
+  },
+  "strict": {
+    "exitCode": 1,
+    "errors": 116,
+    "diagnostics": [
+      "playground/harness.tsx(69,104): error TS2345: Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+      "playground/harness.tsx(69,107): error TS18048: 'm' is possibly 'undefined'.",
+      "src/components/Breadcrumbs/Breadcrumbs.tsx(19,9): error TS2322: Type '(\"ellipsis\" | BreadcrumbItem | undefined)[]' is not assignable to type '(\"ellipsis\" | BreadcrumbItem)[]'.",
+      "src/components/Calendar/Calendar.tsx(80,83): error TS2532: Object is possibly 'undefined'.",
+      "src/components/Calendar/Calendar.tsx(81,72): error TS2532: Object is possibly 'undefined'.",
+      "src/components/Calendar/Calendar.tsx(123,47): error TS2345: Argument of type 'Date | undefined' is not assignable to parameter of type 'Date'.",
+      "src/components/Calendar/Calendar.tsx(123,92): error TS2345: Argument of type 'Date | undefined' is not assignable to parameter of type 'Date'.",
+      "src/components/DataViz/DataViz.tsx(27,180): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "src/components/DataViz/DataViz.tsx(76,50): error TS2345: Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+      "src/components/DataViz/DataViz.tsx(108,25): error TS2532: Object is possibly 'undefined'.",
+      "src/components/DataViz/DataViz.tsx(108,88): error TS2532: Object is possibly 'undefined'.",
+      "src/components/DataViz/DataViz.tsx(133,174): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "src/components/DataViz/DataViz.tsx(166,164): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "src/components/DataViz/DataViz.tsx(189,106): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "src/components/DataViz/DataViz.tsx(191,168): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "src/components/DatePicker/DatePicker.tsx(33,23): error TS2532: Object is possibly 'undefined'.",
+      "src/components/DatePicker/DatePicker.tsx(33,30): error TS2532: Object is possibly 'undefined'.",
+      "src/components/DatePicker/DatePicker.tsx(33,41): error TS2532: Object is possibly 'undefined'.",
+      "src/components/DatePicker/DatePicker.tsx(34,31): error TS2532: Object is possibly 'undefined'.",
+      "src/components/DatePicker/DatePicker.tsx(34,57): error TS2532: Object is possibly 'undefined'.",
+      "src/components/DatePicker/DatePicker.tsx(34,86): error TS2532: Object is possibly 'undefined'.",
+      "src/components/Header/Header.tsx(72,56): error TS18048: 'active' is possibly 'undefined'.",
+      "src/components/Header/Header.tsx(73,61): error TS18048: 'active' is possibly 'undefined'.",
+      "src/components/Pagination/Pagination.tsx(30,101): error TS2532: Object is possibly 'undefined'.",
+      "src/components/RichTextEditor/RichTextEditor.tsx(110,82): error TS18048: 'block' is possibly 'undefined'.",
+      "src/components/RichTextEditor/RichTextEditor.tsx(111,72): error TS18048: 'block' is possibly 'undefined'.",
+      "src/components/RichTextEditor/RichTextEditor.tsx(113,73): error TS18048: 'font' is possibly 'undefined'.",
+      "src/components/RichTextEditor/RichTextEditor.tsx(114,72): error TS18048: 'font' is possibly 'undefined'.",
+      "src/components/RichTextEditor/RichTextEditor.tsx(126,100): error TS2345: Argument of type '((t: string) => string) | undefined' is not assignable to parameter of type '(t: string) => string'.",
+      "src/components/RichTextEditor/RichTextEditor.tsx(133,80): error TS18048: 'align' is possibly 'undefined'.",
+      "src/components/RichTextEditor/RichTextEditor.tsx(134,56): error TS18048: 'align' is possibly 'undefined'.",
+      "src/components/RichTextEditor/RichTextEditor.tsx(134,78): error TS18048: 'align' is possibly 'undefined'.",
+      "src/components/Segmented/Segmented.tsx(27,38): error TS2532: Object is possibly 'undefined'.",
+      "src/components/Slider/Slider.tsx(43,52): error TS2345: Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+      "src/components/TimePicker/TimePicker.tsx(75,42): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "tests/figma-visual-extra.spec.ts(61,70): error TS18048: 'c' is possibly 'undefined'.",
+      "tests/figma-visual-extra.spec.ts(61,82): error TS18048: 'c' is possibly 'undefined'.",
+      "tests/figma-visual-extra.spec.ts(61,101): error TS18048: 'c' is possibly 'undefined'.",
+      "tests/figma-visual-extra.spec.ts(66,68): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "tests/figma-visual-extra.spec.ts(76,24): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "tests/figma-visual-extra.spec.ts(81,139): error TS2538: Type 'undefined' cannot be used as an index type.",
+      "tests/figma-visual-extra.spec.ts(83,118): error TS2538: Type 'undefined' cannot be used as an index type.",
+      "tests/figma-visual-extra.spec.ts(86,74): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "tests/figma-visual-extra.spec.ts(93,73): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "tests/figma-visual-extra.spec.ts(119,85): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "tests/figma-visual-extra.spec.ts(139,28): error TS2538: Type 'undefined' cannot be used as an index type.",
+      "tests/figma-visual-extra.spec.ts(144,71): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "tests/figma-visual-extra.spec.ts(144,92): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "tests/figma-visual-extra.spec.ts(148,18): error TS18048: 'st' is possibly 'undefined'.",
+      "tests/figma-visual-extra.spec.ts(149,180): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "tests/figma-visual-extra.spec.ts(154,173): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "tests/figma-visual-extra.spec.ts(189,70): error TS2322: Type 'number | undefined' is not assignable to type 'number'.",
+      "tests/figma-visual-extra.spec.ts(189,76): error TS2322: Type 'number | undefined' is not assignable to type 'number'.",
+      "tests/figma-visual-extra.spec.ts(189,82): error TS2322: Type 'number | undefined' is not assignable to type 'number'.",
+      "tests/figma-visual-extra.spec.ts(189,88): error TS2322: Type 'number | undefined' is not assignable to type 'number'.",
+      "tests/figma-visual-extra.spec.ts(208,48): error TS18048: 'b' is possibly 'undefined'.",
+      "tests/figma-visual-extra.spec.ts(208,83): error TS18048: 'b' is possibly 'undefined'.",
+      "tests/figma-visual-extra.spec.ts(209,102): error TS18048: 'b' is possibly 'undefined'.",
+      "tests/figma-visual-extra.spec.ts(209,117): error TS18048: 'b' is possibly 'undefined'.",
+      "tests/figma-visual.spec.ts(33,40): error TS2769: No overload matches this call.",
+      "tests/figma-visual.spec.ts(61,10): error TS2532: Object is possibly 'undefined'.",
+      "tests/figma-visual.spec.ts(63,35): error TS2532: Object is possibly 'undefined'.",
+      "tests/figma-visual.spec.ts(81,10): error TS2532: Object is possibly 'undefined'.",
+      "tests/figma-visual.spec.ts(83,35): error TS2532: Object is possibly 'undefined'.",
+      "tests/figma-visual.spec.ts(98,3): error TS2322: Type '{ key: string; png: string | undefined; cases: () => Case[]; }[]' is not assignable to type 'Group[]'.",
+      "tests/figma-visual.spec.ts(123,3): error TS2322: Type '{ key: string; png: string | undefined; flat: [number, number][]; cases: () => { name: string; box: [number, number, number, number]; spec: { component: string; theme: \"dark\" | \"light\"; children: string; props: { ...; }; }; }[]; }[]' is not assignable to type 'Group[]'.",
+      "tests/figma-visual.spec.ts(141,3): error TS2322: Type '{ key: string; png: string | undefined; cases: () => { name: string; box: [number, number, number, number]; spec: { component: string; theme: \"dark\" | \"light\"; padding: number; props: Record<string, unknown>; }; }[]; }[]' is not assignable to type 'Group[]'.",
+      "tests/figma-visual.spec.ts(147,64): error TS2538: Type 'undefined' cannot be used as an index type.",
+      "tests/figma-visual.spec.ts(149,13): error TS18048: 'state' is possibly 'undefined'.",
+      "tests/figma-visual.spec.ts(151,13): error TS18048: 'state' is possibly 'undefined'.",
+      "tests/figma-visual.spec.ts(154,20): error TS18048: 'x' is possibly 'undefined'.",
+      "tests/figma-visual.spec.ts(154,36): error TS18048: 'y' is possibly 'undefined'.",
+      "tests/figma-visual.spec.ts(154,50): error TS18048: 'px' is possibly 'undefined'.",
+      "tests/figma-visual.spec.ts(154,68): error TS18048: 'px' is possibly 'undefined'.",
+      "tests/figma-visual.spec.ts(180,60): error TS2532: Object is possibly 'undefined'.",
+      "tests/figma-visual.spec.ts(196,48): error TS18048: 'b' is possibly 'undefined'.",
+      "tests/figma-visual.spec.ts(196,83): error TS18048: 'b' is possibly 'undefined'.",
+      "tests/figma-visual.spec.ts(197,102): error TS18048: 'b' is possibly 'undefined'.",
+      "tests/figma-visual.spec.ts(197,117): error TS18048: 'b' is possibly 'undefined'.",
+      "tests/scrollbars-figma.spec.ts(10,82): error TS2532: Object is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(45,27): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "tests/specs-figma-2.spec.ts(360,49): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      "tests/specs-figma-2.spec.ts(695,42): error TS2345: Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+      "tests/specs-figma-2.spec.ts(962,19): error TS2532: Object is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(962,76): error TS2532: Object is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(962,133): error TS2532: Object is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(1278,16): error TS2532: Object is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(1278,26): error TS2532: Object is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(1279,10): error TS2532: Object is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(1313,32): error TS2345: Argument of type 'number | undefined' is not assignable to parameter of type 'number | bigint'.",
+      "tests/specs-figma-2.spec.ts(1313,68): error TS2345: Argument of type 'number | undefined' is not assignable to parameter of type 'number | bigint'.",
+      "tests/specs-figma-2.spec.ts(1624,7): error TS2532: Object is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(1626,16): error TS18048: 'g' is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(1627,16): error TS18048: 'g' is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(1628,16): error TS18048: 'g' is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(1629,16): error TS18048: 'g' is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(1630,19): error TS18048: 'g' is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(1630,19): error TS2532: Object is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(1630,68): error TS2532: Object is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(1631,39): error TS2345: Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+      "tests/specs-figma-2.spec.ts(1631,88): error TS2532: Object is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(1631,88): error TS2345: Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+      "tests/specs-figma-2.spec.ts(1631,116): error TS2532: Object is possibly 'undefined'.",
+      "tests/specs-figma-2.spec.ts(1658,10): error TS2532: Object is possibly 'undefined'.",
+      "tests/specs-figma.spec.ts(168,35): error TS2532: Object is possibly 'undefined'.",
+      "tests/specs-figma.spec.ts(177,35): error TS2532: Object is possibly 'undefined'.",
+      "tests/support/figma.ts(20,11): error TS2322: Type 'number | undefined' is not assignable to type 'number'.",
+      "tests/support/figma.ts(20,24): error TS2322: Type 'number | undefined' is not assignable to type 'number'.",
+      "tests/support/figma.ts(20,41): error TS2322: Type 'number | undefined' is not assignable to type 'number'.",
+      "tests/support/figma.ts(42,13): error TS2322: Type 'number | undefined' is not assignable to type 'number'.",
+      "tests/support/figma.ts(42,24): error TS2322: Type 'number | undefined' is not assignable to type 'number'.",
+      "tests/support/figma.ts(42,39): error TS2322: Type 'number | undefined' is not assignable to type 'number'.",
+      "tests/support/figma.ts(42,54): error TS2322: Type 'number | undefined' is not assignable to type 'number'.",
+      "tests/support/figma.ts(57,9): error TS2322: Type 'number | undefined' is not assignable to type 'number'.",
+      "tests/support/figma.ts(57,31): error TS2322: Type 'number | undefined' is not assignable to type 'number'.",
+      "tests/support/figma.ts(57,57): error TS2322: Type 'number | undefined' is not assignable to type 'number'."
+    ]
+  },
+  "storybook": {
+    "total": 926,
+    "passed": 926,
+    "failures": []
+  },
+  "externalConsumer": {
+    "root": "<home>\\.codex\\visualizations\\2026\\12\\09\\01a25ccd-94f3-76a3-ac56-8117db4dc7b2\\dn-package-consumer",
+    "installed": "<home>\\.codex\\visualizations\\2026\\12\\09\\01a25ccd-94f3-76a3-ac56-8117db4dc7b2\\dn-package-consumer\\node_modules\\@dn\\ds",
+    "resolutions": {
+      "@dn/ds": "<home>\\.codex\\visualizations\\2026\\12\\09\\01a25ccd-94f3-76a3-ac56-8117db4dc7b2\\dn-package-consumer\\node_modules\\@dn\\ds\\lib\\index.cjs",
+      "react": "<home>\\.codex\\visualizations\\2026\\12\\09\\01a25ccd-94f3-76a3-ac56-8117db4dc7b2\\dn-package-consumer\\node_modules\\react\\index.js",
+      "react-dom/client": "<home>\\.codex\\visualizations\\2026\\12\\09\\01a25ccd-94f3-76a3-ac56-8117db4dc7b2\\dn-package-consumer\\node_modules\\react-dom\\client.js",
+      "vite": "<home>\\.codex\\visualizations\\2026\\12\\09\\01a25ccd-94f3-76a3-ac56-8117db4dc7b2\\dn-package-consumer\\node_modules\\vite\\dist\\node\\index.js"
+    },
+    "fonts": [
+      {
+        "family": "Material Symbols Rounded",
+        "weight": "300"
+      },
+      {
+        "family": "Open Sans",
+        "weight": "400"
+      },
+      {
+        "family": "Open Sans",
+        "weight": "600"
+      },
+      {
+        "family": "Open Sans",
+        "weight": "700"
+      }
+    ],
+    "textFonts": {
+      ".btn": "\"Open Sans\", \"Open Sans\", sans-serif",
+      ".card__title": "\"Open Sans\", sans-serif",
+      ".card__description": "\"Open Sans\", sans-serif",
+      ".modal__title": "\"Open Sans\", sans-serif",
+      ".modal__description": "\"Open Sans\", sans-serif"
+    },
+    "libraryMatchesBuild": true,
+    "glyphWidth": 24,
+    "inlineProbeWidth": 1036,
+    "standaloneIconNeedsReview": true,
+    "components": [
+      "Button",
+      "Modal",
+      "Card",
+      "Icon"
+    ],
+    "stylesheetImports": 1,
+    "externalRequests": [],
+    "errors": []
+  },
+  "consumer": {
+    "installedFromTarball": true,
+    "fonts": [
+      {
+        "family": "Material Symbols Rounded",
+        "weight": "300"
+      },
+      {
+        "family": "Open Sans",
+        "weight": "400"
+      },
+      {
+        "family": "Open Sans",
+        "weight": "600"
+      },
+      {
+        "family": "Open Sans",
+        "weight": "700"
+      }
+    ],
+    "themes": {
+      "light": "rgb(56, 62, 65)",
+      "dark": "rgb(245, 245, 245)"
+    },
+    "button": "passed",
+    "modalEscapeAndFocus": "passed",
+    "editor": "passed",
+    "errors": []
+  },
+  "consumerPartial": {
+    "installedFromTarball": true,
+    "fonts": [
+      {
+        "family": "Open Sans",
+        "weight": "400"
+      },
+      {
+        "family": "Open Sans",
+        "weight": "600"
+      },
+      {
+        "family": "Open Sans",
+        "weight": "700"
+      },
+      {
+        "family": "Material Symbols Rounded",
+        "weight": "300"
+      }
+    ],
+    "themes": {
+      "light": "rgb(56, 62, 65)",
+      "dark": "rgb(245, 245, 245)"
+    },
+    "button": "passed",
+    "modalEscapeAndFocus": "passed",
+    "editor": "passed",
+    "errors": []
+  },
+  "size": {
+    "checked": 119,
+    "exceeded": 0
+  },
+  "cleanup": {
+    "comparison": {
+      "files": 807,
+      "differences": []
+    },
+    "removed": {
+      "files": [
+        "components/AlertBox/AlertBox.legacy.css",
+        "components/Breadcrumbs/Breadcrumbs.legacy.css",
+        "components/Calendar/Calendar.legacy.css",
+        "components/Card/Card.legacy.css",
+        "components/Collapse/Collapse.legacy.css",
+        "components/Cropper/Cropper.legacy.css",
+        "components/DataViz/DataViz.legacy.css",
+        "components/EmptyState/EmptyState.legacy.css",
+        "components/FeedbackAlert/FeedbackAlert.legacy.css",
+        "components/Filter/Filter.legacy.css",
+        "components/Footer/Footer.legacy.css",
+        "components/GuidedTour/GuidedTour.legacy.css",
+        "components/Header/Header.legacy.css",
+        "components/Modal/Modal.legacy.css",
+        "components/OutlineItem/OutlineItem.legacy.css",
+        "components/Pagination/Pagination.legacy.css",
+        "components/ProgressBar/ProgressBar.legacy.css",
+        "components/SectionHeader/SectionHeader.legacy.css",
+        "components/TimePicker/TimePicker.legacy.css",
+        "tests/symbols.spec.ts"
+      ],
+      "emptyDirectories": [],
+      "executableReferences": []
+    },
+    "before": {
+      "startTime": "2026-12-10T05:50:25.002Z",
+      "duration": 164316.028,
+      "expected": 59,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "after": {
+      "startTime": "2026-12-10T05:54:11.735Z",
+      "duration": 197100.434,
+      "expected": 59,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "pixels": {
+      "cases": 18,
+      "differences": []
+    }
+  },
+  "accessibilityPixels": {
+    "cases": 18,
+    "differences": []
+  }
+}

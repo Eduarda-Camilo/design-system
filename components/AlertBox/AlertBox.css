@@ -1,0 +1,33 @@
+/* Alert Box — Figma 1349:4736. Desktop 436 (pad 24, gap 16, botões SM lado a lado) / Mobile 355 (pad 16, gap 12, botões MD empilhados). 4 estados. */
+.alert-box {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch; font-family: var(--Family-Brand), sans-serif;
+  background: var(--Background-Neutral-Neutral-50); border-radius: 12px;
+  /* Figma: efeito BACKGROUND_BLUR de raio 90 = blur(45px) no CSS */
+  -webkit-backdrop-filter: blur(45px); backdrop-filter: blur(45px);
+}
+.alert-box--desktop { width: 436px; padding: 24px; gap: 16px; }
+.alert-box--mobile { width: 355px; padding: 16px; gap: 12px; }
+.alert-box__content { display: flex; flex-direction: column; align-items: center; gap: 12px; } /* Figma: Text + Icon com align-items CENTER */
+.alert-box__icon {
+  box-sizing: border-box; width: 48px; height: 48px; padding: 6px; border-radius: 1000px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.alert-box__glyph { width: 36px; height: 36px; background-color: currentColor;
+  -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.alert-box--info .alert-box__icon { background: var(--Background-Semantic-Overlay-Info-Info-Overlay-100); color: var(--Background-Semantic-Info-Info-600); }
+.alert-box--success .alert-box__icon { background: var(--Background-Semantic-Overlay-Sucess-Sucess-Overlay-100); color: var(--Icon-Semantic-Sucess-Sucess-700); }
+.alert-box--danger .alert-box__icon { background: var(--Background-Semantic-Overlay-Danger-Danger-Overlay-100); color: var(--Color-Primitives-Danger-600); }
+.alert-box--warning .alert-box__icon { background: var(--Background-Semantic-Overlay-Warning-Warning-Overlay-100); color: var(--Icon-Semantic-Warning-Warning-700); }
+.alert-box__text { display: flex; flex-direction: column; gap: 4px; align-self: stretch; }
+.alert-box__title { margin: 0; text-align: center; font-weight: var(--Weight-Bold); color: var(--Text-Neutral-Neutral-950); }
+.alert-box__description { margin: 0; text-align: center; font-weight: var(--Weight-Regular); color: var(--Text-Neutral-Neutral-900); }
+.alert-box--desktop .alert-box__title { font-size: var(--Title-L-Size); line-height: var(--Title-L-Line); }
+.alert-box--desktop .alert-box__description { font-size: var(--Body-S-Size); line-height: var(--Body-S-Line); }
+.alert-box--mobile .alert-box__title { font-size: var(--Body-S-Size); line-height: var(--Body-S-Line); }
+.alert-box--mobile .alert-box__description { font-size: 14px; line-height: 18px; }
+.alert-box__actions { display: flex; gap: 8px; }
+.alert-box--desktop .alert-box__actions { flex-direction: row; }
+.alert-box--desktop .alert-box__actions > * { flex: 1 1 0; }
+.alert-box--mobile .alert-box__actions { flex-direction: column; }
+/* Figma: no desktop os botões SM da instância têm 36px (pad 8/16 + linha de 20) */
+.alert-box--desktop .alert-box__actions .btn { height: 36px; min-height: 0; padding-top: 8px; padding-bottom: 8px; }

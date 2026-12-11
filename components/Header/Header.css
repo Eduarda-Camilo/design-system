@@ -1,0 +1,62 @@
+/* Header — Figma 1165:1239 (Desktop 1400×48, Notebook 1344, Tablet 753×44, Mobile 359), Button Header 21600:1239 / Dark-Light 21600:1924 (34 menu, 40 header),
+   Perfil 24286:18563 (pad 4, r12, botão Light XS 32; aberto → Primary 800 + painel "Minha conta" 316), Menu Desk 21765:12693, Menu Mobile 23456:7402. */
+.header { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 54px; width: 1400px; height: 48px; font-family: var(--Family-Brand), sans-serif; }
+.header--notebook { width: 1344px; }
+.header--tablet { width: 753px; height: 44px; }
+.header--mobile { width: 359px; }
+.header__end { display: flex; align-items: center; gap: 8px; }
+.header__tools { display: flex; align-items: center; gap: 12px; height: 40px; }
+.header__group { display: flex; align-items: center; gap: 8px; height: 40px; }
+.header-glass { box-sizing: border-box; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 12px; background: var(--Background-Neutral-Overlay-Neutral-Overlay-50); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.header-glass--column { flex-direction: column; align-items: stretch; }
+.header-button { position: relative; display: inline-flex; flex-direction: column; align-items: center; }
+.header-button__action { appearance: none; border: 0; margin: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 8px; border-radius: 8px; cursor: pointer;
+  background: var(--Background-Neutral-Overlay-Neutral-Overlay-700); color: var(--Icon-Neutral-Light); font: var(--Body-XXS-Weight-Semibold) var(--Body-XXS-Size)/var(--Body-XXS-Line) var(--Family-Brand), sans-serif; }
+.header-button--header .header-button__action { width: 40px; height: 40px; }
+.header-button--mobile-menu .header-button__action { width: 48px; height: 48px; padding: 12px; border-radius: 12px; background: var(--Background-Neutral-Overlay-Neutral-Overlay-900); }
+.header-button__action:hover { background: var(--Background-Primary-Primary-600); }
+.header-button__action:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: 2px; }
+.header-button--selected .header-button__action, .header-button__action:active { background: var(--Background-Primary-Primary-800); }
+.header-button__icon { width: 18px; height: 18px; background-color: currentColor; -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.header-button--mobile-menu .header-button__icon { width: 24px; height: 24px; }
+.header-button__text { color: var(--Text-Primary-Primary-700); }
+.header-button__action:hover .header-button__text, .header-button--selected .header-button__text { color: var(--Text-Neutral-Light); }
+.header-profile { position: relative; display: inline-flex; flex-direction: column; align-items: flex-end; border-radius: 12px; }
+.header-profile .header-glass { gap: 10px; }
+.header-profile__trigger { appearance: none; border: 0; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 32px; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+  background: var(--Background-Neutral-Overlay-Neutral-Overlay-900); color: var(--Text-Primary-Primary-700); font: var(--Body-XXS-Weight-Semibold) var(--Body-XXS-Size)/var(--Body-XXS-Line) var(--Family-Brand), sans-serif; max-width: 272px; }
+.header-profile__trigger:hover { background: var(--Background-Primary-Primary-600); color: var(--Text-Neutral-Light); }
+.header-profile__trigger:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: 2px; }
+.header-profile--open .header-profile__trigger { background: var(--Background-Primary-Primary-800); color: var(--Text-Neutral-Light); }
+.header-profile__icon { width: 16px; height: 16px; flex-shrink: 0; background-color: currentColor; -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.header-profile__icon { color: var(--Icon-Primary-Primary-700); }
+.header-profile__trigger:hover .header-profile__icon, .header-profile--open .header-profile__icon { color: var(--Icon-Neutral-Light); }
+.header-profile__label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-profile__panel { position: absolute; top: 44px; right: 0; z-index: 20; }
+.account-panel { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; width: 316px; padding: 12px; border-radius: 16px; background: var(--Background-Neutral-Neutral-50); box-shadow: inset 0 0 0 1px var(--Stroke-Neutral-Neutral-150); font-family: var(--Family-Brand), sans-serif; }
+.account-panel__user { display: flex; align-items: center; gap: 8px; height: 48px; }
+.account-panel__names { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.account-panel__name { margin: 0; font-size: var(--Body-XS-Size); line-height: var(--Body-XS-Line); color: var(--Text-Neutral-Neutral-950); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-panel__email { margin: 0; font-size: var(--Body-XXS-Size); line-height: var(--Body-XXS-Line); color: var(--Text-Neutral-Neutral-700); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-panel__profiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.account-chip { appearance: none; border: 0; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 28px; padding: 4px 8px; border-radius: 8px; cursor: pointer;
+  background: var(--Background-Neutral-Overlay-Neutral-Overlay-50); color: var(--Text-Neutral-Neutral-900); font: var(--Body-XS-Weight-Regular) var(--Body-XS-Size)/var(--Body-XS-Line) var(--Family-Brand), sans-serif; }
+.account-chip:hover { background: var(--Background-Neutral-Overlay-Neutral-Overlay-100); }
+.account-chip:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: 2px; }
+.account-chip[aria-pressed="true"] { background: var(--Background-Primary-Primary-700); color: var(--Text-Neutral-Light); }
+.account-chip__icon { width: 16px; height: 16px; background-color: currentColor; -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.account-panel__actions { display: flex; flex-direction: column; gap: 8px; }
+.account-panel__actions .btn { width: 100%; min-height: 0; padding-top: 8px; padding-bottom: 8px; }
+.account-panel__actions .btn--filled { height: 34px; }
+.account-panel__actions .btn:not(.btn--filled) { height: 32px; }
+.header-mobile-menu { display: flex; align-items: flex-start; justify-content: flex-end; gap: 4px; }
+.header-mobile-menu__list { box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; width: 296px; padding: 4px; border-radius: 16px; background: var(--Background-Neutral-Overlay-Neutral-Overlay-50); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.header-mobile-menu__item { appearance: none; border: 0; box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 288px; height: 48px; padding: 12px 24px; border-radius: 12px; cursor: pointer; background: var(--Background-Neutral-Overlay-Neutral-Overlay-900); color: var(--Text-Primary-Primary-700); font: var(--Body-XS-Weight-Semibold) var(--Body-XS-Size)/var(--Body-XS-Line) var(--Family-Brand), sans-serif; }
+.header-mobile-menu__item:hover { background: var(--Background-Primary-Primary-600); color: var(--Text-Neutral-Light); }
+.header-mobile-menu__item:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: 2px; }
+.header-mobile-menu__item[aria-current="true"] { background: var(--Background-Primary-Primary-800); color: var(--Text-Neutral-Light); }
+.header-mobile-menu__tools { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 56px; padding: 4px; border-radius: 16px; background: var(--Background-Neutral-Overlay-Neutral-Overlay-50); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+/* Botão abrir/fechar do Menu Mobile (decisão provisória: o Figma não mostra) */
+.header-mobile-menu--collapsible { align-items: flex-start; }
+.header-mobile-menu__toggle { order: -1; width: 24px; height: 24px; color: var(--Icon-Neutral-Neutral-700); }
+.header-mobile-menu__toggle .ms-icon { font-size: 24px; }

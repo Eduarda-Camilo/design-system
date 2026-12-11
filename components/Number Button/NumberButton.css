@@ -1,0 +1,136 @@
+/**
+ * Number Button Component
+ * Design System SENAI BR
+ * 
+ * Tokens extraídos do Figma via MCP:
+ * - Cor texto: Text/Neutral/Neutral 900 (default), Text/Neutral/Neutral 500 (disable)
+ * - Cor ícone: Icon/Neutral/Neutral 700
+ * - Tipografia: Title L (LG), Body M (MD), Body S (SM), Body XS (XS)
+ * - Gap: 8px (todos os tamanhos)
+ * 
+ * Variantes:
+ * - Tamanhos: LG, MD, SM, XS
+ * - Estados: Default, Hover, Disable
+ */
+
+/* ========================================
+   NUMBER BUTTON BASE
+   ======================================== */
+
+.number-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--Title-L-Font-Family), sans-serif;
+  user-select: none;
+}
+
+/* Number display */
+.number-button__value {
+  color: var(--Text-Neutral-Neutral-900);
+  font-weight: var(--Title-L-Weight-Bold);
+  text-align: center;
+  min-width: 2ch;
+  transition: color 0.2s ease;
+}
+
+/* Icon buttons (remove/add) */
+.number-button__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--Icon-Neutral-Neutral-700);
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.number-button__btn:hover {
+  transform: scale(1.1);
+}
+
+.number-button__btn:active {
+  transform: scale(0.95);
+}
+
+.number-button__btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* ========================================
+   SIZES
+   ======================================== */
+
+/* LG - Large (height: 30px, font-size: 20px) */
+.number-button--lg {
+  height: 30px;
+}
+
+.number-button--lg .number-button__value {
+  font-size: var(--Title-L-Size);
+  line-height: var(--Title-L-Line);
+}
+
+/* MD - Medium (height: 28px, font-size: 18px) */
+.number-button--md {
+  height: 28px;
+}
+
+.number-button--md .number-button__value {
+  font-size: var(--Body-M-Size);
+  line-height: var(--Body-M-Line);
+}
+
+/* SM - Small (height: 24px, font-size: 16px) */
+.number-button--sm {
+  height: 24px;
+}
+
+.number-button--sm .number-button__value {
+  font-size: var(--Body-S-Size);
+  line-height: var(--Body-S-Line);
+}
+
+/* XS - Extra Small (height: 20px, font-size: 14px) */
+.number-button--xs {
+  height: 20px;
+}
+
+.number-button--xs .number-button__value {
+  font-size: var(--Body-XS-Size);
+  line-height: var(--Body-XS-Line);
+}
+
+/* ========================================
+   STATES
+   ======================================== */
+
+/* Disabled state */
+.number-button--disabled {
+  pointer-events: none;
+}
+
+.number-button--disabled .number-button__value {
+  color: var(--Text-Neutral-Neutral-500);
+}
+
+.number-button--disabled .number-button__btn {
+  color: var(--Icon-Neutral-Neutral-700);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Individual button disabled states */
+.number-button__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.number-button__btn:disabled:hover {
+  transform: none;
+}

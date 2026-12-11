@@ -1,0 +1,321 @@
+/**
+ * Checkbox + Radio Button Component
+ * Design System SENAI BR
+ *
+ * Referencia Figma (file KDg6yfY533rksuzdYeYnmm): Light 1477:377, Dark 25405:5995 (24 nos cada:
+ * State Default/Hover/Selected/Disable x Box Side Left/Right/No text x Checkboxes/Radio buttons).
+ *
+ * Medidas do Figma (Plugin API): linha 28px (padding 4, gap 8, raio 8; sem texto: raio 10 no
+ * checkbox e circular no radio), caixa 20x20 com stroke 1 inside (checkbox raio 8, radio circular),
+ * texto Open Sans Regular 14/20. Hover: linha ganha Primary Overlay 50 e a caixa stroke Primary 700.
+ * Selected: checkbox preenchido Primary 700 com icone oficial "check" 16px (Icon/Neutral/Light);
+ * radio com miolo Primary 700 de 14px. Disable: caixa Neutral 150 (fill e stroke), texto Neutral 700.
+ * Os inputs nativos continuam funcionais (clique, teclado, foco, grupos de radio, disabled).
+ * Sem texto visivel (--no-text) o input PRECISA de nome acessivel explicito: use aria-label (ou aria-labelledby) no <input>;
+ * o rotulo oculto com display:none nao conta como nome acessivel confiavel para todos os leitores.
+ * Selected+Disabled e foco-visivel nao existem nos 24 nos do Figma: sao extras do input nativo/acessibilidade,
+ * sem referencia visual (nao validados contra o Figma).
+ */
+
+/* ========================================
+   CHECKBOX BASE
+   ======================================== */
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--Spacing-XXS);
+  padding: var(--Spacing-XXXS);
+  border-radius: var(--Corner-XXS);
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--Body-XS-Font-Family), sans-serif;
+  transition: background-color 0.2s ease;
+}
+
+.checkbox__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--Corner-XXS);
+  border: 1px solid var(--Stroke-Neutral-Neutral-200);
+  background: var(--Background-Neutral-Neutral-50);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+/* Icone oficial "check" (SVG do Figma, 16px) por mascara; herda a cor Icon/Neutral/Light */
+.checkbox__box::after {
+  content: attr(data-icon);
+  width: 16px;
+  height: 16px;
+  color: var(--Icon-Neutral-Light);
+  font-family: 'Material Symbols Rounded', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 16px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  font-feature-settings: 'liga';
+  font-variation-settings: 'FILL' 0, 'GRAD' 0;
+  /* checkIcon como componente <svg> (legado): máscara em vez da fonte */
+  --checkbox-mask: var(--checkbox-icon);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* sem data-icon (componente <svg> próprio): usa a máscara */
+.checkbox__box:not([data-icon])::after { content: ''; background-color: var(--Icon-Neutral-Light); -webkit-mask: var(--checkbox-icon) center / 100% 100% no-repeat; mask: var(--checkbox-icon) center / 100% 100% no-repeat; }
+
+/* SVG inline legado (callsites antigos): o icone passou a vir do ::after oficial */
+.checkbox__box svg {
+  display: none;
+}
+
+.checkbox__label {
+  flex: 1 0 auto; /* Figma: texto preenche a largura da linha (fixa no Figma, hug por padrao aqui) */
+  font-size: var(--Body-XS-Size);
+  line-height: var(--Body-XS-Line);
+  font-weight: var(--Body-XS-Weight-Regular);
+  letter-spacing: var(--Body-Small-Tracking);
+  color: var(--Text-Neutral-Neutral-900);
+  transition: color 0.2s ease;
+}
+
+/* ========================================
+   CHECKBOX STATES
+   ======================================== */
+
+/* Hover: linha com Primary Overlay 50 e stroke Primary 700 na caixa */
+.checkbox:hover {
+  background-color: var(--Background-Primary-Overlay-Primary-Overlay-50);
+}
+
+.checkbox:hover .checkbox__box {
+  border-color: var(--Stroke-Primary-Primary-700);
+}
+
+/* Selected/Checked */
+.checkbox__input:checked + .checkbox__box {
+  background: var(--Background-Primary-Primary-700);
+  border-color: var(--Background-Primary-Primary-700);
+}
+
+.checkbox__input:checked + .checkbox__box::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Focus (extra de acessibilidade; sem referencia no Figma) */
+.checkbox__input:focus-visible + .checkbox__box {
+  outline: 2px solid var(--Stroke-Primary-Primary-700);
+  outline-offset: 2px;
+}
+
+/* Disabled: caixa Neutral 150 (fill e stroke), texto Neutral 700 */
+.checkbox--disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.checkbox--disabled .checkbox__box {
+  background: var(--Background-Neutral-Neutral-150);
+  border-color: var(--Background-Neutral-Neutral-150);
+}
+
+.checkbox--disabled .checkbox__label {
+  color: var(--Text-Neutral-Neutral-700);
+}
+
+/* Disabled + Checked: combinacao valida do input nativo, ausente nos 24 nos do Figma (sem referencia visual) */
+.checkbox--disabled .checkbox__input:checked + .checkbox__box {
+  background: var(--Background-Neutral-Overlay-Neutral-Overlay-300);
+  border-color: var(--Background-Neutral-Overlay-Neutral-Overlay-300);
+}
+
+/* ========================================
+   CHECKBOX VARIANTS (Box Side)
+   ======================================== */
+
+/* Right side (label first) */
+.checkbox--right {
+  flex-direction: row-reverse;
+}
+
+/* No text: linha 28x28 com raio 10 (Figma) */
+.checkbox--no-text {
+  border-radius: 10px;
+}
+
+.checkbox--no-text .checkbox__label {
+  display: none;
+}
+
+/* ========================================
+   RADIO BUTTON BASE
+   ======================================== */
+
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--Spacing-XXS);
+  padding: var(--Spacing-XXXS);
+  border-radius: var(--Corner-XXS);
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--Body-XS-Font-Family), sans-serif;
+  transition: background-color 0.2s ease;
+}
+
+.radio__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.radio__circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--Stroke-Neutral-Neutral-200);
+  background: var(--Background-Neutral-Neutral-50);
+  transition: border-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+/* Miolo Primary 700 de 14px (Figma: Ellipse 14x14) */
+.radio__circle::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--Background-Primary-Primary-700);
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.radio__label {
+  flex: 1 0 auto; /* idem */
+  font-size: var(--Body-XS-Size);
+  line-height: var(--Body-XS-Line);
+  font-weight: var(--Body-XS-Weight-Regular);
+  letter-spacing: var(--Body-Small-Tracking);
+  color: var(--Text-Neutral-Neutral-900);
+  transition: color 0.2s ease;
+}
+
+/* ========================================
+   RADIO BUTTON STATES
+   ======================================== */
+
+/* Hover */
+.radio:hover {
+  background-color: var(--Background-Primary-Overlay-Primary-Overlay-50);
+}
+
+.radio:hover .radio__circle {
+  border-color: var(--Stroke-Primary-Primary-700);
+}
+
+/* Selected */
+.radio__input:checked + .radio__circle::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Radio Selected/Left: o Figma liga o stroke a Background/Neutral Overlay/Neutral Overlay 200 (variavel 10682:21134,
+   no 8192:4239 do no 8189:4069 Light e no 25405:6030 Dark); Right e No text usam Stroke/Neutral/Neutral 200. */
+.radio:not(.radio--right):not(.radio--no-text):not(.radio--disabled) .radio__input:checked + .radio__circle {
+  border-color: var(--Background-Neutral-Overlay-Neutral-Overlay-200);
+}
+
+/* Focus (extra de acessibilidade; sem referencia no Figma) */
+.radio__input:focus-visible + .radio__circle {
+  outline: 2px solid var(--Stroke-Primary-Primary-700);
+  outline-offset: 2px;
+}
+
+/* Disabled */
+.radio--disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.radio--disabled .radio__circle {
+  background: var(--Background-Neutral-Neutral-150);
+  border-color: var(--Background-Neutral-Neutral-150);
+}
+
+.radio--disabled .radio__label {
+  color: var(--Text-Neutral-Neutral-700);
+}
+
+/* Disabled + Selected: valido no input nativo, sem referencia nos 24 nos do Figma */
+.radio--disabled .radio__input:checked + .radio__circle::after {
+  background: var(--Background-Neutral-Overlay-Neutral-Overlay-400);
+}
+
+/* ========================================
+   RADIO BUTTON VARIANTS (Box Side)
+   ======================================== */
+
+/* Right side */
+.radio--right {
+  flex-direction: row-reverse;
+}
+
+/* No text: linha 28x28 circular (Figma raio 1000) */
+.radio--no-text {
+  border-radius: 50%;
+}
+
+.radio--no-text .radio__label {
+  display: none;
+}
+/* ========================================
+   GROUP CONTAINERS
+   ======================================== */
+
+.checkbox-group,
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkbox-group--horizontal,
+.radio-group--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* Group label */
+.checkbox-group__label,
+.radio-group__label {
+  font-size: var(--Body-S-Size);
+  font-weight: var(--Body-S-Weight-Semibold);
+  color: var(--Text-Neutral-Neutral-900);
+  margin-bottom: 8px;
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+lib/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.local
+.maestri/
+artifacts/
+.npm-cache/
+examples/consumer/package-lock.json

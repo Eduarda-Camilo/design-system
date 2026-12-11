@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badges - Design System SENAI BR</title>
+  
+  <!-- Tokens do Design System -->
+  <link rel="stylesheet" href="../../dist/css/primitives.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-light.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-dark.css">
+  <link rel="stylesheet" href="../../dist/css/size.css">
+  <link rel="stylesheet" href="../../dist/css/typography.css">
+  
+  <!-- Componentes -->
+  <link rel="stylesheet" href="../Button/Button.css">
+  <link rel="stylesheet" href="Badges.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: var(--Family-Brand), 'Open Sans', sans-serif;
+      background-color: var(--Background-Neutral-Neutral-50);
+      color: var(--Text-Neutral-Neutral-950);
+      padding: 32px;
+      min-height: 100vh;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--Stroke-Neutral-Neutral-200);
+    }
+    
+    .header h1 { font-size: 34px; font-weight: 700; }
+    
+    .toggle-btn {
+      padding: 8px 16px;
+      background: var(--Background-Primary-Primary-600);
+      color: var(--Text-Neutral-Light);
+      border: none;
+      border-radius: var(--Corner-XXS);
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+    }
+    
+    .current-mode {
+      font-size: 14px;
+      padding: 4px 12px;
+      background: var(--Background-Primary-Overlay-Primary-Overlay-100);
+      color: var(--Text-Primary-Primary-700);
+      border-radius: 20px;
+      margin-right: 12px;
+    }
+    
+    .section { margin-bottom: 48px; }
+    
+    .section-title {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--Background-Primary-Primary-600);
+      display: inline-block;
+    }
+    
+    .subsection-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--Text-Neutral-Neutral-700);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    
+    .badge-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .badge-label {
+      font-size: 12px;
+      color: var(--Text-Neutral-Neutral-500);
+    }
+    
+    .demo-box {
+      background: var(--Background-Neutral-Neutral-100);
+      padding: 24px;
+      border-radius: var(--Corner-XS);
+      margin-bottom: 16px;
+    }
+    
+    .icon-example {
+      width: 24px;
+      height: 24px;
+      fill: var(--Icon-Neutral-Neutral-700);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🔴 Badges Component</h1>
+    <div>
+      <span class="current-mode" id="currentMode">Light Mode</span>
+      <button class="toggle-btn" onclick="toggleTheme()">Toggle Dark Mode</button>
+    </div>
+  </div>
+
+  <!-- BADGES COM NÚMERO -->
+  <div class="section">
+    <h2 class="section-title">Com Número</h2>
+    
+    <div class="demo-box">
+      <div class="badge-row">
+        <div class="badge-card">
+          <span class="badge badge--number badge--error">3</span>
+          <span class="badge-label">Error</span>
+        </div>
+        <div class="badge-card">
+          <span class="badge badge--number badge--warning">5</span>
+          <span class="badge-label">Warning</span>
+        </div>
+        <div class="badge-card">
+          <span class="badge badge--number badge--info">12</span>
+          <span class="badge-label">Info</span>
+        </div>
+        <div class="badge-card">
+          <span class="badge badge--number badge--success">99</span>
+          <span class="badge-label">Success</span>
+        </div>
+        <div class="badge-card">
+          <span class="badge badge--number badge--disable">0</span>
+          <span class="badge-label">Disable</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BADGES DOT (sem número) -->
+  <div class="section">
+    <h2 class="section-title">Dot (Indicador)</h2>
+    
+    <div class="demo-box">
+      <div class="badge-row">
+        <div class="badge-card">
+          <span class="badge badge--dot badge--error"></span>
+          <span class="badge-label">Error</span>
+        </div>
+        <div class="badge-card">
+          <span class="badge badge--dot badge--warning"></span>
+          <span class="badge-label">Warning</span>
+        </div>
+        <div class="badge-card">
+          <span class="badge badge--dot badge--info"></span>
+          <span class="badge-label">Info</span>
+        </div>
+        <div class="badge-card">
+          <span class="badge badge--dot badge--success"></span>
+          <span class="badge-label">Success</span>
+        </div>
+        <div class="badge-card">
+          <span class="badge badge--dot badge--disable"></span>
+          <span class="badge-label">Disable</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BADGES SOBRE ÍCONES -->
+  <div class="section">
+    <h2 class="section-title">Sobre Ícones</h2>
+    
+    <div class="demo-box">
+      <h3 class="subsection-title">Badge com número</h3>
+      <div class="badge-row">
+        <div class="badge-wrapper">
+          <svg class="icon-example" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          <span class="badge badge--number badge--error">3</span>
+        </div>
+        <div class="badge-wrapper">
+          <svg class="icon-example" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span class="badge badge--number badge--info">12</span>
+        </div>
+        <div class="badge-wrapper">
+          <svg class="icon-example" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          <span class="badge badge--number badge--success">99</span>
+        </div>
+      </div>
+      
+      <h3 class="subsection-title" style="margin-top: 24px;">Badge dot</h3>
+      <div class="badge-row">
+        <div class="badge-wrapper">
+          <svg class="icon-example" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          <span class="badge badge--dot badge--error"></span>
+        </div>
+        <div class="badge-wrapper">
+          <svg class="icon-example" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span class="badge badge--dot badge--info"></span>
+        </div>
+        <div class="badge-wrapper">
+          <svg class="icon-example" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          <span class="badge badge--dot badge--success"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOBRE BOTÕES -->
+  <div class="section">
+    <h2 class="section-title">Sobre Botões</h2>
+    
+    <div class="demo-box">
+      <div class="badge-row">
+        <div class="badge-wrapper">
+          <button class="btn-icon btn-icon--outline btn-icon--md">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          </button>
+          <span class="badge badge--number badge--error">5</span>
+        </div>
+        <div class="badge-wrapper">
+          <button class="btn-icon btn-icon--filled btn-icon--md">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </button>
+          <span class="badge badge--number badge--error badge--bordered">3</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const body = document.body;
+      const currentMode = document.getElementById('currentMode');
+      
+      if (body.getAttribute('data-theme') === 'dark') {
+        body.removeAttribute('data-theme');
+        currentMode.textContent = 'Light Mode';
+      } else {
+        body.setAttribute('data-theme', 'dark');
+        currentMode.textContent = 'Dark Mode';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+ "key": "card:dark",
+ "themeUsed": "dark",
+ "items": 2,
+ "meanPct": 19.59,
+ "maxPct": 20.13,
+ "maxDim": 80,
+ "results": [
+  {
+   "name": "Variant=Default",
+   "pct": 20.13,
+   "meanAbsDiff": 24.37,
+   "figmaSize": "398x658",
+   "codeSize": "398x738",
+   "dw": 0,
+   "dh": 80
+  },
+  {
+   "name": "Variant=Hover",
+   "pct": 19.06,
+   "meanAbsDiff": 23.895,
+   "figmaSize": "422x682",
+   "codeSize": "422x762",
+   "dw": 0,
+   "dh": 80
+  }
+ ]
+}

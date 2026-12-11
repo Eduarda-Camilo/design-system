@@ -1,0 +1,81 @@
+/**
+ * Scroll Bars - Design System SENAI BR
+ * Referencia Figma (file KDg6yfY533rksuzdYeYnmm): conjunto 6104:5258, Variant=Vertical 6104:5257 (4 x 277)
+ * e Variant=Horizontal 6104:5259 (277 x 4). Modo Light; nao ha conjunto Dark no Figma (o Dark vem dos tokens).
+ *
+ * O Figma desenha uma barra de rolagem: TRILHA fina (2px, Background/Neutral Overlay/Neutral Overlay 50) e
+ * POLEGAR (thumb) de 4px (Background/Neutral Overlay/Neutral Overlay 350), ambos com raio 1000 (pill).
+ * O polegar mede 60,76 de 277 (~22%); na vertical esta no topo, na horizontal no fim do curso.
+ *
+ * Implementacao 100% CSS sobre a rolagem NATIVA (ponteiro, roda, teclado e foco continuam do navegador;
+ * sem JavaScript, sem arrastar customizado). Uso: adicionar .scrollbar a qualquer elemento rolavel.
+ *   <div class="scrollbar" tabindex="0">...</div>           (rolagem vertical e horizontal)
+ *   <div class="scrollbar scrollbar--vertical">...</div>    (so vertical)
+ *   <div class="scrollbar scrollbar--horizontal">...</div>  (so horizontal)
+ * Containers rolaveis sem foco interativo precisam de tabindex="0" para rolar pelo teclado.
+ * Navegadores sem ::-webkit-scrollbar (Firefox) recebem scrollbar-width: thin e scrollbar-color com os mesmos tokens
+ * (espessura e trilha de 2px nao sao configuraveis ali).
+ */
+
+.scrollbar {
+  overflow: auto;
+}
+
+.scrollbar--vertical {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.scrollbar--horizontal {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Chromium/WebKit: espessura de 4px como no Figma */
+.scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+/* Trilha: 2px visuais centralizados na faixa de 4px (borda transparente de 1px + fundo recortado no padding).
+   */
+.scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* A trilha visivel e o track-piece (so a parte NAO coberta pelo polegar): no Figma o polegar e chapado
+   (Overlay 350 sobre o fundo), sem a trilha translucida por baixo. */
+.scrollbar::-webkit-scrollbar-track-piece {
+  background-color: var(--Background-Neutral-Overlay-Neutral-Overlay-50);
+  background-clip: padding-box;
+  border: 0 solid transparent;
+  border-radius: 1000px;
+}
+
+.scrollbar::-webkit-scrollbar-track-piece:vertical {
+  border-left-width: 1px;
+  border-right-width: 1px;
+}
+
+.scrollbar::-webkit-scrollbar-track-piece:horizontal {
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+}
+
+/* Polegar: 4px, raio 1000 */
+.scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--Background-Neutral-Overlay-Neutral-Overlay-350);
+  border-radius: 1000px;
+}
+
+.scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox e demais: propriedades padrao (em Chrome >= 121 elas anulariam o ::-webkit-scrollbar, por isso so aqui) */
+@supports not selector(::-webkit-scrollbar) {
+  .scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--Background-Neutral-Overlay-Neutral-Overlay-350) var(--Background-Neutral-Overlay-Neutral-Overlay-50);
+  }
+}

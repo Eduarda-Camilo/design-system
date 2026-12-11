@@ -1,0 +1,225 @@
+================================================================================
+DESIGN SYSTEM SENAI BR - LISTA DE COMPONENTES FIGMA
+================================================================================
+
+COMPONENTES
+================================================================================
+
+Accordion
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=17025-277
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=26984-54
+
+Avatar
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=17423-1574
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=24962-3485
+
+Badge
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=17265-3692
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=24970-410
+
+Breadcrumb
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=16736-461
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=25019-312
+
+Button
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=14662-399
+- Modo Escuro: —
+
+Card
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=12694-2508
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27460-1470
+
+Checkbox
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=7740-1778
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=26989-3528
+
+DataViz
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=1477-4996
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=25405-5760
+
+Dropdown
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=12694-9193
+- Modo Escuro: —
+
+EmptyState
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=12694-9694
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=25415-225
+
+FeedbackAlert
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=18919-25934
+- Modo Escuro: —
+
+Filter
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=5847-2154
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27534-985
+
+Footer
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=7965-5382
+- Modo Escuro: —
+
+GuidedTour
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=24190-87
+- Modo Escuro: —
+
+Header
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=24451-1731
+- Modo Escuro: —
+
+Input
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=20702-6447
+- Modo Escuro: —
+
+Link
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=6659-392
+- Modo Escuro: —
+
+Modal
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=16717-1673
+- Modo Escuro: —
+
+OutlineItem
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27552-16154
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=6101-5691
+
+Pagination
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=8909-60
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=26928-681
+
+ProgressBar
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=24199-85
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27552-16457
+
+Radio
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=6025-635
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27536-5626
+
+SectionHeader
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=18644-1049
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27552-16787
+
+Select
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=18577-27000
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27552-17184
+
+Sidebar
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=6104-5351
+- Modo Escuro: —
+
+Skeleton
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27552-17783
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=6027-791
+
+Slider
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=6025-846
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=25314-276
+
+Stepper
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=24811-17951
+- Modo Escuro: —
+
+Switch
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27552-19087
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=6027-998
+
+Table
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=6029-1314
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27552-19232
+
+Table (Exemplo)
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=19689-3273
+- Modo Escuro: —
+
+Tabs
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=20738-6467
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27536-5815
+
+Tag
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=12694-10079
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27553-19522
+
+TextArea
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=12694-10183
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27553-19616
+
+TimePicker
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27553-20051
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=19493-47329
+
+Toast
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=6029-1817
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27553-20219
+
+Tooltip
+- Modo Claro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=6107-729
+- Modo Escuro: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27441-657
+
+
+================================================================================
+FOUNDATIONS
+================================================================================
+
+Typography
+- Link: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=16598-736
+
+Typography (2)
+- Link: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=22583-7261
+
+Typography (3)
+- Link: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=22584-9233
+
+Color Styles
+- Link: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=14665-112
+
+Color Styles (Frame 220)
+- Link: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=23517-3794
+
+Grids
+- Link: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=6217-692
+
+Grids Widgets
+- Link: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=17777-3282
+
+Holographic Gradients
+- Link: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=6191-509
+
+Holographic Gradients (2)
+- Link: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=27562-29596
+
+Glassmorphism
+- Link: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=6217-97
+
+Space
+- Link: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=6189-512
+
+Elevation (Alert box)
+- Link: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=6188-6091
+
+Icons
+- Link: https://www.figma.com/design/NbKnKZzkPIlu6hAUHZ029C/Design-System?node-id=6024-2923
+
+
+================================================================================
+RESUMO
+================================================================================
+
+Total de Componentes: 37
+- Com modo escuro: 23
+- Apenas modo claro: 14
+
+Total de Foundations: 13
+
+Componentes sem modo escuro:
+- Button
+- Dropdown
+- FeedbackAlert
+- Footer
+- GuidedTour
+- Header
+- Input
+- Link
+- Modal
+- Sidebar
+- Stepper
+- Table (Exemplo)
+
+================================================================================

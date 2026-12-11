@@ -1,0 +1,7 @@
+{
+  "rootJavaScriptGzip": 60000,
+  "componentJavaScriptGzip": 15000,
+  "fullCssGzip": 900000,
+  "baseCssGzip": 900000,
+  "componentCssGzip": 50000
+}

@@ -1,0 +1,16 @@
+// Gerado por scripts/generate-storybook.mjs.
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ComponentExample } from '../catalog';
+const meta = { title: 'Componentes/GuidedTourTooltip', tags: ['autodocs'], argTypes: {"placement":{"description":"Figma: Variant = Top|Bottom × Left|Center|Right. `placement` é onde o balão fica em relação ao alvo.","table":{"type":{"summary":"\"bottom\" | \"top\" | undefined"},"category":"Opcionais"}},"align":{"description":"","table":{"type":{"summary":"\"left\" | \"right\" | \"center\" | undefined"},"category":"Opcionais"}},"kind":{"description":"Figma: Property = Step-by-step | Tooltip progressivo (com ícone de info, sem ações).","table":{"type":{"summary":"\"step\" | \"progressive\" | undefined"},"category":"Opcionais"}},"title":{"description":"","table":{"type":{"summary":"ReactNode"},"category":"Obrigatórias"}},"children":{"description":"","table":{"type":{"summary":"ReactNode"},"category":"Opcionais"}},"step":{"description":"","table":{"type":{"summary":"number | undefined"},"category":"Opcionais"}},"total":{"description":"","table":{"type":{"summary":"number | undefined"},"category":"Opcionais"}},"onPrev":{"description":"","table":{"type":{"summary":"(() => void) | undefined"},"category":"Opcionais"}},"onNext":{"description":"","table":{"type":{"summary":"(() => void) | undefined"},"category":"Opcionais"}}}, render: (args) => <ComponentExample name="GuidedTourTooltip" overrides={args} /> } satisfies Meta;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Default_light: Story = { args: {}, globals: { theme: 'light' } };
+export const placement_bottom_light: Story = { args: {"placement":"bottom"}, globals: { theme: 'light' } };
+export const placement_top_light: Story = { args: {"placement":"top"}, globals: { theme: 'light' } };
+export const Hover_light: Story = { globals: { theme: 'light' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) { const { userEvent } = await import('storybook/test'); await userEvent.hover(target); }; } };
+export const Focus_light: Story = { globals: { theme: 'light' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) target.focus(); } };
+export const Default_dark: Story = { args: {}, globals: { theme: 'dark' } };
+export const placement_bottom_dark: Story = { args: {"placement":"bottom"}, globals: { theme: 'dark' } };
+export const placement_top_dark: Story = { args: {"placement":"top"}, globals: { theme: 'dark' } };
+export const Hover_dark: Story = { globals: { theme: 'dark' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) { const { userEvent } = await import('storybook/test'); await userEvent.hover(target); }; } };
+export const Focus_dark: Story = { globals: { theme: 'dark' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) target.focus(); } };

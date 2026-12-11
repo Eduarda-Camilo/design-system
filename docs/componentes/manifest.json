@@ -1,0 +1,4519 @@
+[
+  {
+    "name": "ActionIcon",
+    "entry": "button",
+    "source": "src/components/Button/ActionIcon.tsx",
+    "description": "Action Icon (Figma 5608:827): botão só com ícone. Estados reais via CSS.",
+    "props": [
+      {
+        "name": "aria-label",
+        "required": true,
+        "type": "string",
+        "description": "Nome acessível (obrigatório: o botão não tem texto)."
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "ButtonVariant | undefined",
+        "description": "Figma: Variant (Filled, Outline, Subtle, Light, IA)."
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "ButtonSize | undefined",
+        "description": "LG 56, MD 48, SM 40, XS 32."
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": "Ícone: nome do Material Symbols (snake_case do Figma, ex.: `'settings'`) ou um componente <svg> próprio. Padrão: `'add'`."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "AlertBox",
+    "entry": "alert-box",
+    "source": "src/components/AlertBox/AlertBox.tsx",
+    "description": "Alert Box (Figma 1349:4736). Desktop: Subtle + Filled lado a lado (SM). Mobile: Filled em cima, Subtle embaixo (MD).",
+    "props": [
+      {
+        "name": "state",
+        "required": false,
+        "type": "AlertBoxState | undefined",
+        "description": "Figma: State."
+      },
+      {
+        "name": "device",
+        "required": false,
+        "type": "\"desktop\" | \"mobile\" | undefined",
+        "description": "Figma: Device."
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "secondaryAction",
+        "required": false,
+        "type": "AlertBoxAction | undefined",
+        "description": "Ação secundária (Subtle) e principal (Filled)."
+      },
+      {
+        "name": "primaryAction",
+        "required": false,
+        "type": "AlertBoxAction | undefined",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": "Substitui o ícone do estado."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "AreaChart",
+    "entry": "data-viz",
+    "source": "src/components/DataViz/DataViz.tsx",
+    "description": "Gráfico de área (2–3 séries).",
+    "props": [
+      {
+        "name": "categories",
+        "required": true,
+        "type": "string[]",
+        "description": "Categorias do eixo X (ex.: meses)."
+      },
+      {
+        "name": "series",
+        "required": true,
+        "type": "(Series & { values: number[]; })[]",
+        "description": "Séries com um valor por categoria."
+      },
+      {
+        "name": "plotWidth",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Largura do desenho (padrão 1127, como no Figma)."
+      },
+      {
+        "name": "formatY",
+        "required": false,
+        "type": "((v: number) => string) | undefined",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "narrow",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "AreaIcon",
+    "entry": "area-icon",
+    "source": "src/components/AreaIcon/AreaIcon.tsx",
+    "description": "Area Icons+Avatar (Figma 15508:957).",
+    "props": [
+      {
+        "name": "area",
+        "required": false,
+        "type": "\"icon\" | \"comercial\" | \"gerencial\" | \"infraestrutura-informacao-comunicacao\" | \"quimica\" | \"eletronica-automacao\" | \"metalmecanica\" | \"operacao-transporte\" | \"protecao-reabilitacao-ecossistemas\" | \"comunicacao-midiatica\" | \"desenvolvimento-sistemas\" | \"saude-bem-estar\" | \"seguranca\" | \"manutencao-operacao\" | \"mineracao-extracao\" | \"operacoes-financeiras\" | \"textil-vestuario\" | \"construcao-obras\" | \"design\" | \"gestao-seguranca\" | \"manufatura\" | \"materiais\" | \"sistemas-energia\" | \"producao-alimenticia\" | \"icon-subtle\" | \"avatar\" | undefined",
+        "description": "Figma: Type = área. Também `icon`/`icon-subtle` (genérico, cor primária) e `avatar`."
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "AreaIconSize | undefined",
+        "description": "Figma: Size (Medium 48 / Small 40)."
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": "Substitui o ícone (slot)."
+      },
+      {
+        "name": "initials",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Para `area=\"avatar\"`."
+      },
+      {
+        "name": "src",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "alt",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Avatar",
+    "entry": "avatar",
+    "source": "src/components/Avatar/Avatar.tsx",
+    "description": "Avatar (Figma 17423:1580).",
+    "props": [
+      {
+        "name": "size",
+        "required": false,
+        "type": "AvatarSize | undefined",
+        "description": "Figma: Size (XS 32, SM 40, MD 48, LG 70, XL 100). Padrão `md`."
+      },
+      {
+        "name": "initials",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Iniciais (Type = Text). Ignorado se houver `src`."
+      },
+      {
+        "name": "src",
+        "required": false,
+        "type": "string | undefined",
+        "description": "URL da imagem (Type = Image)."
+      },
+      {
+        "name": "alt",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "selected",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: State = Selected (anel)."
+      },
+      {
+        "name": "notification",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: State = Notification (anel em gradiente IA)."
+      },
+      {
+        "name": "onRemove",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": "Mostra o botão remover (… + Remove) e chama o callback ao clicar."
+      },
+      {
+        "name": "removeLabel",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "nai",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Avatar da NAI: a inicial usa Neo Sans Pro (único uso da fonte no Figma, junto do contador do Chat)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "AvatarGroup",
+    "entry": "avatar",
+    "source": "src/components/Avatar/Avatar.tsx",
+    "description": "Lista de avatares empilhados. Passe os <Avatar> na ordem inversa de empilhamento (o CSS usa row-reverse).",
+    "props": [
+      {
+        "name": "extra",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Avatares excedentes (\"+N\")."
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"md\" | \"sm\" | \"xs\" | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Badge",
+    "entry": "badge",
+    "source": "src/components/Badge/Badge.tsx",
+    "description": "Badge (Figma 5920:3307 e variantes). Número 22 px ou bolinha 8 px.",
+    "props": [
+      {
+        "name": "variant",
+        "required": false,
+        "type": "BadgeVariant | undefined",
+        "description": "Figma: Variant (Error, Warning, Info, Sucess, Disable). Padrão `error`."
+      },
+      {
+        "name": "count",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Figma: Number = On → passe `count`. Sem `count` = Number Off (bolinha de 8 px)."
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Acima deste valor mostra \"{max}+\". Padrão 99."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "BarChart",
+    "entry": "data-viz",
+    "source": "src/components/DataViz/DataViz.tsx",
+    "description": "Gráfico de barras (Figma: 1–4 séries; `negative` para valores negativos).",
+    "props": [
+      {
+        "name": "categories",
+        "required": true,
+        "type": "string[]",
+        "description": "Categorias do eixo X (ex.: meses)."
+      },
+      {
+        "name": "series",
+        "required": true,
+        "type": "(Series & { values: number[]; })[]",
+        "description": "Séries com um valor por categoria."
+      },
+      {
+        "name": "plotWidth",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Largura do desenho (padrão 1127, como no Figma)."
+      },
+      {
+        "name": "formatY",
+        "required": false,
+        "type": "((v: number) => string) | undefined",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "narrow",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "negative",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "BottomBar",
+    "entry": "bottom-bar",
+    "source": "src/components/BottomBar/BottomBar.tsx",
+    "description": "Botton Bar (Figma 991:7131): ações como Action Icon Light XS; no hover/foco viram MD com tooltip.",
+    "props": [
+      {
+        "name": "items",
+        "required": true,
+        "type": "BottomBarItem[]",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Breadcrumbs",
+    "entry": "breadcrumbs",
+    "source": "src/components/Breadcrumbs/Breadcrumbs.tsx",
+    "description": "Breadcrumbs (Figma 94:7170). O último item é a página atual (aria-current=page).",
+    "props": [
+      {
+        "name": "items",
+        "required": true,
+        "type": "BreadcrumbItem[]",
+        "description": ""
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"md\" | \"sm\" | undefined",
+        "description": "md = 12/18 (Figma 94:7170); sm = 10/14 (Figma 25022:464)."
+      },
+      {
+        "name": "maxItems",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Acima deste número de itens, o miolo vira \"…\" (Figma mostra: início, início, …, atual)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Button",
+    "entry": "button",
+    "source": "src/components/Button/Button.tsx",
+    "description": "Button (Figma 5608:389). Os estados Hover/Click/Disable são reais:\n`:hover`, `:active` e `disabled` nativos — não há prop de estado.",
+    "props": [
+      {
+        "name": "variant",
+        "required": false,
+        "type": "ButtonVariant | undefined",
+        "description": "Figma: Variant. Padrão `filled`."
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "ButtonSize | undefined",
+        "description": "Figma: Size (LG 56, MD 48, SM 40, XS 32). Padrão `md`."
+      },
+      {
+        "name": "iconPosition",
+        "required": false,
+        "type": "\"left\" | \"right\" | undefined",
+        "description": "Figma: Position Icon. Sem valor = Off."
+      },
+      {
+        "name": "startIcon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": "Ícone à esquerda: nome do Material Symbols (snake_case do Figma, ex.: `'search'`) ou um componente <svg> próprio."
+      },
+      {
+        "name": "endIcon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": "Ícone à direita."
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": "Atalho: ícone usado com `iconPosition` (padrão 'add', o placeholder genérico do Figma)."
+      },
+      {
+        "name": "fullWidth",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Largura 100%."
+      }
+    ],
+    "accessibility": "Enter/Espaço ativam o botão nativo; disabled bloqueia a ativação."
+  },
+  {
+    "name": "Calendar",
+    "entry": "calendar",
+    "source": "src/components/Calendar/Calendar.tsx",
+    "description": "Calendar (Figma Calendar_responsive 12694:2578): visões Month, Months e Years.",
+    "props": [
+      {
+        "name": "mode",
+        "required": false,
+        "type": "\"single\" | \"range\" | undefined",
+        "description": "Seleção de período: 1º clique escolhe o início, o 2º o fim."
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "Date | DateRange | null | undefined",
+        "description": "Dia selecionado.\nControlado: `{ start, end }`. Sem `value` o componente guarda o período internamente."
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "((date: Date) => void) | ((range: DateRange) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultMonth",
+        "required": false,
+        "type": "Date | undefined",
+        "description": "Mês exibido na primeira renderização (padrão: mês de `value` ou hoje)."
+      },
+      {
+        "name": "defaultView",
+        "required": false,
+        "type": "CalendarView | undefined",
+        "description": "Visão inicial (Figma: Month, Months, Years)."
+      },
+      {
+        "name": "getMarkers",
+        "required": false,
+        "type": "((date: Date) => CalendarMarker[] | undefined) | undefined",
+        "description": "Marcadores (bolinhas 4px) por dia."
+      },
+      {
+        "name": "isDateDisabled",
+        "required": false,
+        "type": "((date: Date) => boolean) | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Setas movem o foco entre dias/semanas, Home/End vão às bordas da semana e o foco cruza meses; Enter/Espaço selecionam."
+  },
+  {
+    "name": "CalendarDay",
+    "entry": "calendar",
+    "source": "src/components/Calendar/Calendar.tsx",
+    "description": "Célula de agenda 144×144 (Figma calendar-day 12694:2522).",
+    "props": [
+      {
+        "name": "day",
+        "required": true,
+        "type": "string | number",
+        "description": ""
+      },
+      {
+        "name": "events",
+        "required": false,
+        "type": "CalendarEvent[] | undefined",
+        "description": ""
+      },
+      {
+        "name": "active",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: Variants=Active."
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: Variants=disable."
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "CalendarWeek",
+    "entry": "calendar",
+    "source": "src/components/Calendar/Calendar.tsx",
+    "description": "Semana de agenda: 7 CalendarDay com gap 8 (Figma calendar-week 18819:2907).",
+    "props": [],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Card",
+    "entry": "card",
+    "source": "src/components/Card/Card.tsx",
+    "description": "Card de curso (Figma 7731:291). Tudo opcional: monte só o que precisar.",
+    "props": [
+      {
+        "name": "header",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Esquerda do cabeçalho (ex.: `<AreaIcon />`)."
+      },
+      {
+        "name": "headerEnd",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Direita do cabeçalho (ex.: Tag)."
+      },
+      {
+        "name": "image",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "imageAlt",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "progress",
+        "required": false,
+        "type": "number | undefined",
+        "description": "0–100: mostra o progresso circular de 56px à direita do título."
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "infos",
+        "required": false,
+        "type": "CardInfo[] | undefined",
+        "description": ""
+      },
+      {
+        "name": "tags",
+        "required": false,
+        "type": "ReactNode[] | undefined",
+        "description": "Tags (nós já renderizados, ex.: `<Tag>`)."
+      },
+      {
+        "name": "primaryAction",
+        "required": false,
+        "type": "CardAction | undefined",
+        "description": ""
+      },
+      {
+        "name": "secondaryAction",
+        "required": false,
+        "type": "CardAction | undefined",
+        "description": ""
+      },
+      {
+        "name": "hovered",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Força a aparência de hover (sombra)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "CardIcon",
+    "entry": "card",
+    "source": "src/components/Card/Card.tsx",
+    "description": "Icone Card Sample (Figma 22461:13755).",
+    "props": [
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"primary\" | \"gradient-1\" | \"gradient-2\" | undefined",
+        "description": "Figma: Property 1 (Gradient 1, Gradient 2, Primary)."
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "CardSample",
+    "entry": "card",
+    "source": "src/components/Card/Card.tsx",
+    "description": "Card Sample (Figma 22461:13726).",
+    "props": [
+      {
+        "name": "device",
+        "required": false,
+        "type": "\"desktop\" | \"mobile\" | undefined",
+        "description": ""
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"primary\" | \"gradient-1\" | \"gradient-2\" | undefined",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": ""
+      },
+      {
+        "name": "hovered",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Força a aparência de hover (sombra)."
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChartCard",
+    "entry": "data-viz",
+    "source": "src/components/DataViz/DataViz.tsx",
+    "description": "Cartão base dos gráficos (Figma: Data Viz, 1228×400 ou 301×400).",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "legend",
+        "required": false,
+        "type": "Series[] | undefined",
+        "description": "Séries exibidas na legenda ao lado do subtítulo."
+      },
+      {
+        "name": "narrow",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatActionButton",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "",
+    "props": [
+      {
+        "name": "action",
+        "required": false,
+        "type": "ChatActionName | undefined",
+        "description": "Qual ação do menu da mensagem. Ignorado se `icon` for passado."
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "pressed",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: Variant = Click."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatAttachment",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "",
+    "props": [
+      {
+        "name": "name",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "type",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "onRemove",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatBubble",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "",
+    "props": [
+      {
+        "name": "variant",
+        "required": false,
+        "type": "ChatBubbleVariant | undefined",
+        "description": "Figma: Variant (Referência = `default` com `tags`; \"+ Menu\" = `menu`)."
+      },
+      {
+        "name": "device",
+        "required": false,
+        "type": "\"desktop\" | \"mobile\" | undefined",
+        "description": ""
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "sources",
+        "required": false,
+        "type": "ReactNode",
+        "description": "\"2 Fontes revisadas\" (linha com seta)."
+      },
+      {
+        "name": "sourcesOpen",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "onSourcesToggle",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "tags",
+        "required": false,
+        "type": "ReactNode[] | undefined",
+        "description": "Figma: Referência — chips de referência (ex.: futuro.digital)."
+      },
+      {
+        "name": "menu",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: \"+ Menu\" — mostra os botões de ação abaixo do balão."
+      },
+      {
+        "name": "onAction",
+        "required": false,
+        "type": "((a: ChatActionName) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "fileName",
+        "required": false,
+        "type": "string | undefined",
+        "description": "File / Audio."
+      },
+      {
+        "name": "fileType",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "duration",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "progress",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Audio: 0–1 (barras já reproduzidas)."
+      },
+      {
+        "name": "onPlay",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "static",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Sem animação (testes/visual)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatBubbleActions",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "Linha com os quatro botões do menu da mensagem (104×26).",
+    "props": [
+      {
+        "name": "onAction",
+        "required": false,
+        "type": "((a: ChatActionName) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatChip",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "Chip de link (Tags do bubble: ícone link + texto).",
+    "props": [
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "href",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatConversations",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "",
+    "props": [
+      {
+        "name": "items",
+        "required": true,
+        "type": "ChatConversation[]",
+        "description": ""
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "((id: string) => void) | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatEmojiBox",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "",
+    "props": [
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "((e: string) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "mode",
+        "required": false,
+        "type": "\"desktop\" | \"mobile\" | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatImageBubble",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "",
+    "props": [
+      {
+        "name": "src",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "alt",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "linkLabel",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "href",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "menu",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "onAction",
+        "required": false,
+        "type": "((a: ChatActionName) => void) | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatInitiatives",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "",
+    "props": [
+      {
+        "name": "items",
+        "required": true,
+        "type": "string[]",
+        "description": ""
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "((label: string) => void) | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatInput",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "",
+    "props": [
+      {
+        "name": "mode",
+        "required": false,
+        "type": "\"desktop\" | \"mobile\" | undefined",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "((v: string) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "onSend",
+        "required": false,
+        "type": "((v: string) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "onRecord",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "onAddClick",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "above",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Slot acima do campo (painéis de emoji/anexo/conversas)."
+      },
+      {
+        "name": "recordingTime",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Gravando áudio: mostra o tempo e \"Enviar áudio\"."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatLoad",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "Figma: .Load_Nai (13×6, três pontos; `frame` fixa o quadro 1–3, sem `frame` anima).",
+    "props": [
+      {
+        "name": "frame",
+        "required": false,
+        "type": "1 | 2 | 3 | undefined",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatMapBubble",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "",
+    "props": [
+      {
+        "name": "address",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Slot do mapa (300×131)."
+      },
+      {
+        "name": "linkLabel",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "href",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "menu",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "onAction",
+        "required": false,
+        "type": "((a: ChatActionName) => void) | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatMenuOption",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "",
+    "props": [
+      {
+        "name": "option",
+        "required": false,
+        "type": "ChatOption | undefined",
+        "description": "Figma: Option."
+      },
+      {
+        "name": "mode",
+        "required": false,
+        "type": "\"desktop\" | \"mobile\" | undefined",
+        "description": "Figma: Mode."
+      },
+      {
+        "name": "selected",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: State = click."
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": "Substitui o ícone (ex.: microfone/enviar)."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatNaiButton",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "Figma: .Action Icon Nai (36×36, Primary 700, r8).",
+    "props": [
+      {
+        "name": "loading",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: Variant 11 — carregando (selo com os três pontos)."
+      },
+      {
+        "name": "badge",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Figma: Variants 2–10 — selo com texto curto (ex.: \"Nova!\")."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatOptions",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "Figma: .Chat Options — emoji, anexo e conversas (112×40 / 160×56).",
+    "props": [
+      {
+        "name": "mode",
+        "required": false,
+        "type": "\"desktop\" | \"mobile\" | undefined",
+        "description": ""
+      },
+      {
+        "name": "active",
+        "required": false,
+        "type": "\"emoji\" | \"anexo\" | \"conversas\" | null | undefined",
+        "description": ""
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "((o: Exclude<ChatOption, \"default\">) => void) | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatSecondMenuButton",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "",
+    "props": [
+      {
+        "name": "kind",
+        "required": false,
+        "type": "ChatSecondMenuKind | undefined",
+        "description": ""
+      },
+      {
+        "name": "selected",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ChatWidgetsPanel",
+    "entry": "chat",
+    "source": "src/components/Chat/Chat.tsx",
+    "description": "Figma: .Widgets — contêiner (pad 4, r16, fundo Overlay 300) para os cards de widgets.",
+    "props": [],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Checkbox",
+    "entry": "checkbox",
+    "source": "src/components/Checkbox/Checkbox.tsx",
+    "description": "Checkbox (Figma 1477:377). `<input type=\"checkbox\">` nativo: teclado, foco, disabled e form funcionam.",
+    "props": [
+      {
+        "name": "label",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Texto do rótulo. Sem rótulo = \"No text\" do Figma: passe `aria-label`."
+      },
+      {
+        "name": "boxSide",
+        "required": false,
+        "type": "\"left\" | \"right\" | undefined",
+        "description": "Figma: Box Side. Padrão `left`."
+      },
+      {
+        "name": "checkIcon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": "Ícone de marcado (Material Symbols ou componente <svg>). Padrão: 'check' (\"check\" do Figma)."
+      },
+      {
+        "name": "rowClassName",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Classe da linha (<label>)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "CheckboxGroup",
+    "entry": "checkbox",
+    "source": "src/components/Checkbox/Radio.tsx",
+    "description": "Agrupa Checkboxes (role=group).",
+    "props": [
+      {
+        "name": "orientation",
+        "required": false,
+        "type": "\"vertical\" | \"horizontal\" | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "CircularProgress",
+    "entry": "circular-progress",
+    "source": "src/components/CircularProgress/CircularProgress.tsx",
+    "description": "Progresso circular (Figma 8806:208).",
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "number",
+        "description": "0–100."
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Diâmetro em px. Figma: 48, 56 (padrão) e 66."
+      },
+      {
+        "name": "showValue",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Mostra o \"NN%\" no centro (Figma: sim)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Collapse",
+    "entry": "collapse",
+    "source": "src/components/Collapse/Collapse.tsx",
+    "description": "Collapse / Accordion (Figma 12694:9202). Estados Default e Opened.",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "progress",
+        "required": false,
+        "type": "number | undefined",
+        "description": "0–100: barra de progresso verde com percentual."
+      },
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "onOpenChange",
+        "required": false,
+        "type": "((open: boolean) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Conteúdo exibido quando aberto (Figma: slot \"media content\")."
+      }
+    ],
+    "accessibility": "Botão com aria-expanded e aria-controls; região aberta recebe nome pelo cabeçalho. Enter/Espaço alternam sem perder foco."
+  },
+  {
+    "name": "Cropper",
+    "entry": "cropper",
+    "source": "src/components/Cropper/Cropper.tsx",
+    "description": "Cropper (Figma 12694:9703): arraste a imagem e use o zoom (−/+ ou controle) para enquadrar no círculo.",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "src",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Imagem a recortar; sem ela mostra o ícone de câmera (Figma: \"Alterar/Atualize sua foto\")."
+      },
+      {
+        "name": "zoomable",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Mostra a linha de zoom (Figma: \"Visualize sua nova foto\")."
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "CropperValue | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "CropperValue | undefined",
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "((v: CropperValue) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "onClose",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "actions",
+        "required": false,
+        "type": "CropperAction[] | undefined",
+        "description": "Botões (2 lado a lado, SM)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "DatePicker",
+    "entry": "date-picker",
+    "source": "src/components/DatePicker/DatePicker.tsx",
+    "description": "Date Picker (Figma 18852:1211): campo dd/mm/aaaa com máscara + Calendar em popover.",
+    "props": [
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"lg\" | \"md\" | \"sm\" | \"xs\" | undefined",
+        "description": "Figma: Size."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "help",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "Date | null | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "Date | null | undefined",
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "((date: Date | null) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "error",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "message",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Abre o calendário na primeira renderização (útil em demos/testes)."
+      },
+      {
+        "name": "id",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Combobox/dialog vinculados; Alt+seta para baixo abre e foca o calendário, Escape ou seleção devolvem foco. Digitação manual preservada."
+  },
+  {
+    "name": "EmptyState",
+    "entry": "empty-state",
+    "source": "src/components/EmptyState/EmptyState.tsx",
+    "description": "Empty State (Figma 7965:5381).",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": ""
+      },
+      {
+        "name": "primaryAction",
+        "required": false,
+        "type": "EmptyStateAction | undefined",
+        "description": ""
+      },
+      {
+        "name": "secondaryAction",
+        "required": false,
+        "type": "EmptyStateAction | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "FeedbackAlert",
+    "entry": "feedback-alert",
+    "source": "src/components/FeedbackAlert/FeedbackAlert.tsx",
+    "description": "Feedback Alert (Figma 24190:165). Erros e avisos usam role=alert; os demais, status.",
+    "props": [
+      {
+        "name": "type",
+        "required": false,
+        "type": "FeedbackAlertType | undefined",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "FieldLabel",
+    "entry": "field",
+    "source": "src/components/Field/Field.tsx",
+    "description": "Rótulo dos campos (Figma \"Label\": texto + * obrigatório + ícone help).",
+    "props": [
+      {
+        "name": "htmlFor",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "help",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Mostra o ícone de ajuda (12px)."
+      },
+      {
+        "name": "helpIcon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": ""
+      },
+      {
+        "name": "helpLabel",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Filter",
+    "entry": "filter",
+    "source": "src/components/Filter/Filter.tsx",
+    "description": "Filter (Figma 24451:2598): painel com opções, \"Filtrar\" (Filled XS) e \"Limpar Filtro\" (Subtle XS).",
+    "props": [
+      {
+        "name": "title",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Opções do filtro (slot, gap 8)."
+      },
+      {
+        "name": "onClose",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "onApply",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "onClear",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "applyLabel",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "clearLabel",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Footer",
+    "entry": "footer",
+    "source": "src/components/Footer/Footer.tsx",
+    "description": "Footer (Figma 22048:275).",
+    "props": [
+      {
+        "name": "device",
+        "required": false,
+        "type": "\"desktop\" | \"mobile\" | undefined",
+        "description": "Figma: Property 1 (Default / Mob)."
+      },
+      {
+        "name": "links",
+        "required": false,
+        "type": "FooterLink[] | undefined",
+        "description": ""
+      },
+      {
+        "name": "copyright",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "notice",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "GuidedTourActions",
+    "entry": "guided-tour",
+    "source": "src/components/GuidedTour/GuidedTour.tsx",
+    "description": "_Action_Button (Figma 6676:1115): Anterior (subtle) · pontos · Próximo/Concluir (filled), XS.",
+    "props": [
+      {
+        "name": "step",
+        "required": true,
+        "type": "number",
+        "description": "Passo atual (0-based) e total."
+      },
+      {
+        "name": "total",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "onPrev",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "onNext",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "prevLabel",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "nextLabel",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "finishLabel",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "GuidedTourModal",
+    "entry": "guided-tour",
+    "source": "src/components/GuidedTour/GuidedTour.tsx",
+    "description": "Tour – Modal Central (Figma 6669:8900).",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "image",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "imageAlt",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "step",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "total",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "onPrev",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "onNext",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "GuidedTourTooltip",
+    "entry": "guided-tour",
+    "source": "src/components/GuidedTour/GuidedTour.tsx",
+    "description": "Tooltip flutuante do Guided Tour (Figma 6676:983).",
+    "props": [
+      {
+        "name": "placement",
+        "required": false,
+        "type": "\"bottom\" | \"top\" | undefined",
+        "description": "Figma: Variant = Top|Bottom × Left|Center|Right. `placement` é onde o balão fica em relação ao alvo."
+      },
+      {
+        "name": "align",
+        "required": false,
+        "type": "\"left\" | \"right\" | \"center\" | undefined",
+        "description": ""
+      },
+      {
+        "name": "kind",
+        "required": false,
+        "type": "\"step\" | \"progressive\" | undefined",
+        "description": "Figma: Property = Step-by-step | Tooltip progressivo (com ícone de info, sem ações)."
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "step",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "total",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "onPrev",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "onNext",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Header",
+    "entry": "header",
+    "source": "src/components/Header/Header.tsx",
+    "description": "Header (Figma 1165:1239): logo à esquerda (Large no Desktop, Medium nos demais) e ações à direita.",
+    "props": [
+      {
+        "name": "device",
+        "required": false,
+        "type": "\"desktop\" | \"notebook\" | \"tablet\" | \"mobile\" | undefined",
+        "description": "Figma: Devices."
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Lado direito (Perfil, Dark-Light, Menu…)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "HeaderButton",
+    "entry": "header",
+    "source": "src/components/Header/Header.tsx",
+    "description": "",
+    "props": [
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": "Ícone MUI (18px)."
+      },
+      {
+        "name": "text",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Texto curto no lugar do ícone (ex.: \"PT\"). Figma: Default-text."
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Rótulo acessível e do tooltip (aparece no hover/foco)."
+      },
+      {
+        "name": "kind",
+        "required": false,
+        "type": "\"header\" | \"menu\" | \"mobile-menu\" | undefined",
+        "description": "Figma: Tipo = Header (40) | Menu (34) | header-mob (40). `mobile-menu` = 48 (Menu Mobile)."
+      },
+      {
+        "name": "selected",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: Click."
+      },
+      {
+        "name": "tooltip",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Mostra o tooltip. Padrão true."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "HeaderMenu",
+    "entry": "header",
+    "source": "src/components/Header/Header.tsx",
+    "description": "",
+    "props": [
+      {
+        "name": "actions",
+        "required": true,
+        "type": "HeaderMenuAction[]",
+        "description": ""
+      },
+      {
+        "name": "avatarSrc",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "onOpenChange",
+        "required": false,
+        "type": "((open: boolean) => void) | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "HeaderMobileMenu",
+    "entry": "header",
+    "source": "src/components/Header/Header.tsx",
+    "description": "",
+    "props": [
+      {
+        "name": "items",
+        "required": true,
+        "type": "HeaderMobileMenuItem[]",
+        "description": ""
+      },
+      {
+        "name": "tools",
+        "required": false,
+        "type": "HeaderMenuAction[] | undefined",
+        "description": ""
+      },
+      {
+        "name": "collapsible",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "DECISÃO PROVISÓRIA (o Figma não mostra o botão de abrir/fechar): com `collapsible` aparece um botão de ícone (menu/close) que mostra e esconde o painel."
+      },
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "onOpenChange",
+        "required": false,
+        "type": "((open: boolean) => void) | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "HeaderProfile",
+    "entry": "header",
+    "source": "src/components/Header/Header.tsx",
+    "description": "",
+    "props": [
+      {
+        "name": "profiles",
+        "required": true,
+        "type": "HeaderProfileOption[]",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "((id: string) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "onOpenChange",
+        "required": false,
+        "type": "((open: boolean) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "userName",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "userEmail",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "avatarSrc",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Texto do botão (padrão: rótulo do perfil ativo). Ex.: \"Nome da Empresa - 00.000.000/0001-00\"."
+      },
+      {
+        "name": "onAccount",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "onAdmin",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "extra",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Conteúdo extra entre os perfis e as ações (ex.: pesquisa de empresa)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "HighlightTermTooltip",
+    "entry": "highlight-term-tooltip",
+    "source": "src/components/HighlightTermTooltip/HighlightTermTooltip.tsx",
+    "description": "Highlight Term Tooltip (Figma 24802:7828): balão de definição com rolagem e seta inferior.",
+    "props": [],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "HolographicGradients",
+    "entry": "holographic-gradients",
+    "source": "src/components/HolographicGradients/HolographicGradients.tsx",
+    "description": "Holographic Gradients (Figma 843:11521, protótipo 6191:509): fundo Neutral 50 com 6 manchas desfocadas (3 Secondary Overlay e 3 Primary Overlay)\nem 4 cenas (Home Gradient 1–4) que se alternam em dissolve de 1,5s no laço do protótipo. O conteúdo (`children`), como o Footer, fica por cima.",
+    "props": [
+      {
+        "name": "static",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Sem animação: fica na primeira cena (também é o que acontece com prefers-reduced-motion)."
+      },
+      {
+        "name": "duration",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Duração em segundos de um ciclo completo das 4 cenas. Padrão 9,2 (protótipo do Figma: 0,8s parada + 1,5s de dissolve por cena)."
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"desktop\" | \"notebook\" | \"tablet\" | \"mobile\" | \"mobile-360\" | undefined",
+        "description": "Tamanho do quadro do Figma em que as manchas foram desenhadas (a composição muda): `desktop` 1920×1080, `notebook` 1440×1024, `tablet` 1280×800, `mobile` 375×812, `mobile-360` 360×640. Tudo escala com a largura."
+      },
+      {
+        "name": "blur",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Desfoque das manchas em px no desenho do quadro (Figma: layer blur 500 = CSS 250 no Desktop; 359,6 no Notebook/Tablet; 210,3 no Mobile). Padrão: o do Figma para o tamanho. Escala com a largura."
+      },
+      {
+        "name": "intensity",
+        "required": false,
+        "type": "\"default\" | \"soft\" | undefined",
+        "description": "`default`: Overlay 300 (componente do Figma); `soft`: Overlay 100 (instância da Capa 6220:377)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Icon",
+    "entry": "icon",
+    "source": "src/icons/Icon.tsx",
+    "description": "Material Symbols Rounded, weight 300, Fill 0, Grade 0, opsz automático. A fonte é carregada do pacote local.",
+    "props": [
+      {
+        "name": "name",
+        "required": true,
+        "type": "IconSlot",
+        "description": "Nome do ícone (ligadura da fonte Material Symbols Rounded) ou componente <svg>."
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Lado em px (largura e altura). Sem `size`, vale o tamanho da classe do slot. O opsz acompanha (20–48)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "IconButton",
+    "entry": "button",
+    "source": "src/components/Button/IconButton.tsx",
+    "description": "Botão só com o glifo, sem fundo nem preenchimento próprio: é como o Figma desenha o X de Modal/Filter/Support/Snackbar/Cropper, o voltar do Section Header,\no \"mais\" do List Section Item etc. (ícone solto, sem Action Icon). Base única de foco/reset; tamanho e cor vêm da classe de quem usa.\nPara botão de ícone com estados do Figma (Filled, Outline, Subtle, Light, IA), use `ActionIcon`.",
+    "props": [
+      {
+        "name": "aria-label",
+        "required": true,
+        "type": "string",
+        "description": "Nome acessível (obrigatório: o botão não tem texto)."
+      },
+      {
+        "name": "icon",
+        "required": true,
+        "type": "IconSlot",
+        "description": "Nome do Material Symbols (snake_case do Figma) ou componente <svg>."
+      },
+      {
+        "name": "iconClassName",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Classe do glifo (cada componente dimensiona o seu)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "LineChart",
+    "entry": "data-viz",
+    "source": "src/components/DataViz/DataViz.tsx",
+    "description": "Gráfico de linhas (1–3 séries).",
+    "props": [
+      {
+        "name": "categories",
+        "required": true,
+        "type": "string[]",
+        "description": "Categorias do eixo X (ex.: meses)."
+      },
+      {
+        "name": "series",
+        "required": true,
+        "type": "(Series & { values: number[]; })[]",
+        "description": "Séries com um valor por categoria."
+      },
+      {
+        "name": "plotWidth",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Largura do desenho (padrão 1127, como no Figma)."
+      },
+      {
+        "name": "formatY",
+        "required": false,
+        "type": "((v: number) => string) | undefined",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "narrow",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ListSectionItem",
+    "entry": "list-section-item",
+    "source": "src/components/ListSectionItem/ListSectionItem.tsx",
+    "description": "List Section Item (Figma 1537:4807).",
+    "props": [
+      {
+        "name": "visualIcon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": "Figma: Visual = Icon (ícone + rótulo) ou Avatar (passe o nó em `avatar`)."
+      },
+      {
+        "name": "visualLabel",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "avatar",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description2",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "tag",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Tag (nó já renderizado)."
+      },
+      {
+        "name": "selected",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "onSelectedChange",
+        "required": false,
+        "type": "((selected: boolean) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "selectLabel",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "enabled",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "onEnabledChange",
+        "required": false,
+        "type": "((enabled: boolean) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "toggleLabel",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "onMore",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "moreLabel",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Logo",
+    "entry": "logo",
+    "source": "src/components/Logo/Logo.tsx",
+    "description": "Logo SENAI. Letras em `--Brand-Text` e o acento em `--Brand-Accent` (tokens do tema).\nDesenho único (Large) escalado para os 3 tamanhos do Figma com preserveAspectRatio=\"none\".",
+    "props": [
+      {
+        "name": "size",
+        "required": false,
+        "type": "LogoSize | undefined",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Texto alternativo. Padrão \"SENAI\". Passe `\"\"` para marcar como decorativo."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "MetricCard",
+    "entry": "data-viz",
+    "source": "src/components/DataViz/DataViz.tsx",
+    "description": "Painel de Métricas (Figma: Variant = Up | Down).",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "delta",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "trend",
+        "required": false,
+        "type": "\"down\" | \"up\" | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Modal",
+    "entry": "modal",
+    "source": "src/components/Modal/Modal.tsx",
+    "description": "Modal (Figma 21573:151). Com `overlay`, fecha com Escape e clique no fundo, e devolve o foco ao fechar.",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "overlay",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Mostra o modal sobre um fundo escurecido (padrão false: só o painel, útil em docs/testes)."
+      },
+      {
+        "name": "onClose",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "primaryAction",
+        "required": false,
+        "type": "ModalAction | undefined",
+        "description": ""
+      },
+      {
+        "name": "secondaryAction",
+        "required": false,
+        "type": "ModalAction | undefined",
+        "description": ""
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Conteúdo (Figma: slot \"Itens\")."
+      }
+    ],
+    "accessibility": "Com overlay: Tab/Shift+Tab ficam no diálogo; Escape fecha e devolve foco ao acionador. O consumidor controla a montagem pelo onClose."
+  },
+  {
+    "name": "NumberButton",
+    "entry": "number-button",
+    "source": "src/components/NumberButton/NumberButton.tsx",
+    "description": "Number Button (Figma 14662:31020): − valor +. Controlado (`value`/`onChange`) ou não.",
+    "props": [
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"lg\" | \"md\" | \"sm\" | \"xs\" | undefined",
+        "description": "Figma: Tamanho."
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "min",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "step",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "((value: number) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "decrementLabel",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Rótulos acessíveis dos botões."
+      },
+      {
+        "name": "incrementLabel",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "OutlineItem",
+    "entry": "outline-item",
+    "source": "src/components/OutlineItem/OutlineItem.tsx",
+    "description": "Outline Item (Figma 24199:926): item de sumário com estados Default/Hover/Click e ações.",
+    "props": [
+      {
+        "name": "level",
+        "required": false,
+        "type": "1 | 2 | 3 | undefined",
+        "description": "Figma: Nível 01–03."
+      },
+      {
+        "name": "index",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Numeração (\"1.\", \"1.1.\"…)."
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "selected",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: Click (selecionado → mostra ações)."
+      },
+      {
+        "name": "onSelectItem",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "actions",
+        "required": false,
+        "type": "OutlineAction[] | undefined",
+        "description": "Ações visíveis quando selecionado (padrão: nível 1 = move/add-sub/down/delete; demais = move/add-sub/down/up/delete)."
+      },
+      {
+        "name": "onAction",
+        "required": false,
+        "type": "((action: OutlineAction) => void) | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Pagination",
+    "entry": "pagination",
+    "source": "src/components/Pagination/Pagination.tsx",
+    "description": "Paginação (Figma 5223:314).",
+    "props": [
+      {
+        "name": "page",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "pageCount",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "onPageChange",
+        "required": true,
+        "type": "(page: number) => void",
+        "description": ""
+      },
+      {
+        "name": "siblingCount",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Páginas vizinhas de cada lado da atual (padrão 1)."
+      },
+      {
+        "name": "boundaryCount",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Páginas sempre visíveis no início e no fim (padrão 1)."
+      },
+      {
+        "name": "goTo",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Mostra \"Ir para página [__] ›\"."
+      }
+    ],
+    "accessibility": "Nav nomeada, página atual por aria-current; botões nativos e formulário de destino."
+  },
+  {
+    "name": "PasswordInput",
+    "entry": "password-input",
+    "source": "src/components/PasswordInput/PasswordInput.tsx",
+    "description": "Password Input (Figma 6107:840): campo de senha com botão de visibilidade. Focus/Typing são estados reais.",
+    "props": [
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"lg\" | \"md\" | \"sm\" | \"xs\" | undefined",
+        "description": "Figma: Size."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "help",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "error",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "message",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "visible",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: Visibility = on/off (controlado)."
+      },
+      {
+        "name": "defaultVisible",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "onVisibleChange",
+        "required": false,
+        "type": "((visible: boolean) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "showLabel",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "hideLabel",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "rowClassName",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "PieChart",
+    "entry": "data-viz",
+    "source": "src/components/DataViz/DataViz.tsx",
+    "description": "Gráfico de pizza: `pie` (com preenchimento), `donut` (sem preenchimento, com anel) ou `half` (meia pizza).",
+    "props": [
+      {
+        "name": "data",
+        "required": true,
+        "type": "Slice[]",
+        "description": ""
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"pie\" | \"donut\" | \"half\" | undefined",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ProgressBar",
+    "entry": "progress-bar",
+    "source": "src/components/ProgressBar/ProgressBar.tsx",
+    "description": "Progress Bar (Figma 18641:699). `role=\"progressbar\"` com aria-valuenow.",
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "number",
+        "description": "Progresso de 0 a 100."
+      },
+      {
+        "name": "title",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Texto do título (Figma: \"Title Exemple\"). Também vira o nome acessível."
+      },
+      {
+        "name": "layout",
+        "required": false,
+        "type": "\"stacked\" | \"inline\" | undefined",
+        "description": "Figma: Variante 1 = percentual na linha do título (`stacked`, padrão). Variante 2 = barra e percentual lado a lado (`inline`)."
+      },
+      {
+        "name": "showPercentage",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Mostra o percentual (padrão: sim)."
+      },
+      {
+        "name": "aria-label",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Nome acessível quando não há `title`."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "RadarChart",
+    "entry": "data-viz",
+    "source": "src/components/DataViz/DataViz.tsx",
+    "description": "Gráfico radar (um polígono por série).",
+    "props": [
+      {
+        "name": "axes",
+        "required": true,
+        "type": "string[]",
+        "description": ""
+      },
+      {
+        "name": "series",
+        "required": true,
+        "type": "{ name: string; values: number[]; color?: string; }[]",
+        "description": ""
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "RadialBarChart",
+    "entry": "data-viz",
+    "source": "src/components/DataViz/DataViz.tsx",
+    "description": "Gráfico de barras radiais (anéis concêntricos).",
+    "props": [
+      {
+        "name": "data",
+        "required": true,
+        "type": "Slice[]",
+        "description": ""
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Radio",
+    "entry": "checkbox",
+    "source": "src/components/Checkbox/Radio.tsx",
+    "description": "Radio button (Figma 1477:377, \"Radio buttons\"). Use o mesmo `name` para agrupar.",
+    "props": [
+      {
+        "name": "label",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "boxSide",
+        "required": false,
+        "type": "\"left\" | \"right\" | undefined",
+        "description": ""
+      },
+      {
+        "name": "rowClassName",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "RadioGroup",
+    "entry": "checkbox",
+    "source": "src/components/Checkbox/Radio.tsx",
+    "description": "Agrupa Radios (role=radiogroup).",
+    "props": [
+      {
+        "name": "orientation",
+        "required": false,
+        "type": "\"vertical\" | \"horizontal\" | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "RemoveButton",
+    "entry": "avatar",
+    "source": "src/components/Avatar/Avatar.tsx",
+    "description": "Helper \"Button remove\" (Figma 7642:4096).",
+    "props": [
+      {
+        "name": "aria-label",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Defines a string value that labels the current element."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "RichTextEditor",
+    "entry": "rich-text-editor",
+    "source": "src/components/RichTextEditor/RichTextEditor.tsx",
+    "description": "Rich Text Editor (Figma 18536:24047): barra (desfazer/refazer | estilo | fonte | tamanho | S I U código link cor fundo caixa | imagem | alinhamento) + área editável (contentEditable).",
+    "props": [
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | undefined",
+        "description": "HTML inicial."
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "((html: string) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Rótulo acessível da área editável."
+      },
+      {
+        "name": "height",
+        "required": false,
+        "type": "string | number | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Área contentEditable e toolbar com botões nomeados; menus e foco precisam de revisão manual."
+  },
+  {
+    "name": "ScrollArea",
+    "entry": "scroll-area",
+    "source": "src/components/ScrollArea/ScrollArea.tsx",
+    "description": "Área rolável com a barra do Figma (6104:5258): 4px, track Overlay 50, thumb Overlay 350.",
+    "props": [
+      {
+        "name": "orientation",
+        "required": false,
+        "type": "\"vertical\" | \"horizontal\" | undefined",
+        "description": "Figma: Scroll Bars Vertical / Horizontal. Sem valor = ambos."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Search",
+    "entry": "search",
+    "source": "src/components/Search/Search.tsx",
+    "description": "Search (Figma 6110:532). `<input type=\"search\">`; Focus/Typing são estados reais do navegador.",
+    "props": [
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"lg\" | \"md\" | \"sm\" | \"xs\" | undefined",
+        "description": "Figma: Size."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "help",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": "Ícone do slot (padrão: 'search')."
+      },
+      {
+        "name": "error",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "message",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "rowClassName",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "SectionHeader",
+    "entry": "section-header",
+    "source": "src/components/SectionHeader/SectionHeader.tsx",
+    "description": "Section Header (Figma 24591:12975).",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "device",
+        "required": false,
+        "type": "\"desktop\" | \"mobile\" | undefined",
+        "description": "Figma: Property 1 = Default | mobile."
+      },
+      {
+        "name": "onBack",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": "Mostra a seta de voltar."
+      },
+      {
+        "name": "backLabel",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "search",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Campo de pesquisa (controlável)."
+      },
+      {
+        "name": "searchPlaceholder",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "searchValue",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "onSearchChange",
+        "required": false,
+        "type": "((value: string) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "onFilter",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": "Botão de filtro."
+      },
+      {
+        "name": "filterLabel",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Slot à direita (Figma: Slot box)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Segmented",
+    "entry": "segmented",
+    "source": "src/components/Segmented/Segmented.tsx",
+    "description": "Segmented (Figma 6027:843): grupo de botões exclusivos (radiogroup, setas navegam).",
+    "props": [
+      {
+        "name": "options",
+        "required": true,
+        "type": "SegmentedOption[]",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "((value: string) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "showIcon",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Mostra o ícone (Figma: add 18). Cada opção pode trazer o seu."
+      }
+    ],
+    "accessibility": "Radiogroup/radio; setas movem foco e seleção."
+  },
+  {
+    "name": "Select",
+    "entry": "select",
+    "source": "src/components/Select/Select.tsx",
+    "description": "Select (Figma 1124:1007): combobox com lista (setas, Home/End, Enter/Espaço, Escape, digitação).",
+    "props": [
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"lg\" | \"md\" | \"sm\" | \"xs\" | undefined",
+        "description": "Figma: Size."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "help",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "options",
+        "required": true,
+        "type": "SelectOption[]",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "((value: string) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "error",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "message",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Abre ao montar (útil em documentação e testes)."
+      },
+      {
+        "name": "id",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Combobox/listbox nomeados pelo rótulo; setas, Home/End e busca ignoram opções desabilitadas. Enter/Espaço escolhem; Escape fecha."
+  },
+  {
+    "name": "Sidebar",
+    "entry": "sidebar",
+    "source": "src/components/Sidebar/Sidebar.tsx",
+    "description": "Sidebar (Figma 21592:856): botão de menu + grupo de ações; com `apps`, o menu abre a lista de apps.",
+    "props": [
+      {
+        "name": "items",
+        "required": true,
+        "type": "SidebarItem[]",
+        "description": ""
+      },
+      {
+        "name": "selectedId",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "((id: string) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "apps",
+        "required": false,
+        "type": "SidebarApp[] | undefined",
+        "description": "Figma: Variant2 — lista de apps ao lado (aberta pelo botão de menu)."
+      },
+      {
+        "name": "appsOpen",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "onAppsOpenChange",
+        "required": false,
+        "type": "((open: boolean) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "menuLabel",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "SidebarButton",
+    "entry": "sidebar",
+    "source": "src/components/Sidebar/Sidebar.tsx",
+    "description": "Button Sidebar (Figma 21592:599).",
+    "props": [
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "selected",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: Property 1 = click."
+      },
+      {
+        "name": "badge",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Figma: Badge = true (número no selo)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Skeleton",
+    "entry": "skeleton",
+    "source": "src/components/Skeleton/Skeleton.tsx",
+    "description": "Skeleton (Figma 6027:1049): placeholder de carregamento com varredura; respeita prefers-reduced-motion.",
+    "props": [
+      {
+        "name": "width",
+        "required": false,
+        "type": "string | number | undefined",
+        "description": ""
+      },
+      {
+        "name": "height",
+        "required": false,
+        "type": "string | number | undefined",
+        "description": ""
+      },
+      {
+        "name": "radius",
+        "required": false,
+        "type": "string | number | undefined",
+        "description": "Raio (padrão 12)."
+      },
+      {
+        "name": "static",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Desliga a animação (Figma: State = Start)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Slider",
+    "entry": "slider",
+    "source": "src/components/Slider/Slider.tsx",
+    "description": "Slider (Figma \"Slider\" 12694:9703, usado no Cropper): trilha 8px r100, preenchimento Primary 600 e thumb no fim do preenchimento (8px; 14px em hover/foco/arraste).",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "min",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "step",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "((value: number) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "aria-valuetext",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Texto lido pelo leitor de tela no lugar do número (ex.: \"150%\")."
+      },
+      {
+        "name": "aria-label",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Defines a string value that labels the current element."
+      },
+      {
+        "name": "aria-labelledby",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Identifies the element (or elements) that labels the current element."
+      }
+    ],
+    "accessibility": "Slider com aria-valuemin/max/now; setas, PageUp/PageDown e Home/End. Informe aria-label ou aria-labelledby."
+  },
+  {
+    "name": "SliderDots",
+    "entry": "slider-dots",
+    "source": "src/components/SliderDots/SliderDots.tsx",
+    "description": "Slider Dots (Figma 24811:18473): indicador de página de carrossel.",
+    "props": [
+      {
+        "name": "count",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Figma: 3, 4 ou 5 dots (aceita qualquer número ≥ 1)."
+      },
+      {
+        "name": "index",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Índice ativo (0-based)."
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "((index: number) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "((i: number, count: number) => string) | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Snackbar",
+    "entry": "snackbar",
+    "source": "src/components/Snackbar/Snackbar.tsx",
+    "description": "Snackbar / Toast (Figma 6029:1429). Danger e Warning usam role=alert; os demais, status.",
+    "props": [
+      {
+        "name": "state",
+        "required": false,
+        "type": "SnackbarState | undefined",
+        "description": "Figma: State."
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"desktop\" | \"mobile\" | undefined",
+        "description": "Figma: Size = Desktop | Mobile."
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "actionLabel",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "onAction",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "onClose",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "closeLabel",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "autoHideMs",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Fecha sozinho (chama onClose) após N ms. Sem valor, fica até o usuário fechar."
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Status/alert com anúncio atômico; não captura foco. O consumidor controla montagem, duração e eventual retorno do foco após remover o aviso."
+  },
+  {
+    "name": "StackedProgress",
+    "entry": "data-viz",
+    "source": "src/components/DataViz/DataViz.tsx",
+    "description": "Stacked progress bar: segmentos proporcionais com legenda.",
+    "props": [
+      {
+        "name": "segments",
+        "required": true,
+        "type": "Slice[]",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Step",
+    "entry": "stepper",
+    "source": "src/components/Stepper/Stepper.tsx",
+    "description": "Step (Figma 12694:10091).",
+    "props": [
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": ""
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "selected",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: Variants = Selected."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Stepper",
+    "entry": "stepper",
+    "source": "src/components/Stepper/Stepper.tsx",
+    "description": "Stepper: lista de passos; o atual recebe aria-current=\"step\".",
+    "props": [
+      {
+        "name": "steps",
+        "required": true,
+        "type": "StepperItem[]",
+        "description": ""
+      },
+      {
+        "name": "current",
+        "required": true,
+        "type": "number",
+        "description": "Índice do passo atual (0-based)."
+      },
+      {
+        "name": "onStepChange",
+        "required": false,
+        "type": "((index: number) => void) | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Support",
+    "entry": "support",
+    "source": "src/components/Support/Support.tsx",
+    "description": "Suporte (Figma 20738:7304): formulário \"Conte com a gente\". Campos obrigatórios; envia os valores em onSubmit.",
+    "props": [
+      {
+        "name": "title",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "onClose",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "onSubmit",
+        "required": false,
+        "type": "((values: SupportValues) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "submitLabel",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "maxLength",
+        "required": false,
+        "type": "number | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Table",
+    "entry": "table",
+    "source": "src/components/Table/Table.tsx",
+    "description": "Raiz da tabela (div role=table para manter o layout flex do Figma).",
+    "props": [],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "TableCell",
+    "entry": "table",
+    "source": "src/components/Table/Table.tsx",
+    "description": "Célula (slot): padding 4; recebe texto, ícone, checkbox, tag, avatar, progresso…",
+    "props": [
+      {
+        "name": "width",
+        "required": false,
+        "type": "string | number | undefined",
+        "description": "Largura fixa (ex.: coluna de checkbox/ícone); sem ela a célula divide o espaço."
+      },
+      {
+        "name": "align",
+        "required": false,
+        "type": "\"center\" | \"end\" | \"start\" | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "TableCellImage",
+    "entry": "table",
+    "source": "src/components/Table/Table.tsx",
+    "description": "Variante Image (40×40, r8).",
+    "props": [
+      {
+        "name": "src",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "alt",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "TableCellText",
+    "entry": "table",
+    "source": "src/components/Table/Table.tsx",
+    "description": "Variante Text (14/20 + 12/18).",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "TableContainer",
+    "entry": "table",
+    "source": "src/components/Table/Table.tsx",
+    "description": "Table Container (Figma 19004:24037): casca da célula.",
+    "props": [
+      {
+        "name": "background",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: Cell = Off + Background."
+      },
+      {
+        "name": "caption",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Figma: Cell = On (título do switch acima do conteúdo)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "TableDropdown",
+    "entry": "table",
+    "source": "src/components/Table/Table.tsx",
+    "description": "Célula Dropdown (Figma Variante=Dropdown 19485:621): Action Icon more_vert que abre o menu Options.",
+    "props": [
+      {
+        "name": "options",
+        "required": true,
+        "type": "TableOption[]",
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "onOpenChange",
+        "required": false,
+        "type": "((open: boolean) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "TableOptions",
+    "entry": "table",
+    "source": "src/components/Table/Table.tsx",
+    "description": "Menu Options (Figma Options 19485:1460): pad 4, gap 4, r12; itens 34 de altura, pad 8, ícone 18 e texto 12/18.",
+    "props": [
+      {
+        "name": "options",
+        "required": true,
+        "type": "TableOption[]",
+        "description": ""
+      },
+      {
+        "name": "onPick",
+        "required": false,
+        "type": "((o: TableOption) => void) | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "TableRow",
+    "entry": "table",
+    "source": "src/components/Table/Table.tsx",
+    "description": "Linha (Figma Linha 23481:2117): hover e selected-hover vêm do CSS.",
+    "props": [
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"default\" | \"secondary\" | undefined",
+        "description": "Figma: State = Default | Secondary (zebra)."
+      },
+      {
+        "name": "selected",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: State = Selected."
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "(() => void) | undefined",
+        "description": "Linha clicável: ganha foco por teclado e `onClick`."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Tabs",
+    "entry": "tabs",
+    "source": "src/components/Tabs/Tabs.tsx",
+    "description": "Tabs (Figma 12694:10195): tablist com setas/Home/End; a aba ativa recebe aria-selected.",
+    "props": [
+      {
+        "name": "tabs",
+        "required": true,
+        "type": "TabItem[]",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "((id: string) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "showIcon",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Mostra o ícone (Figma: add 24)."
+      }
+    ],
+    "accessibility": "Tablist/tab; setas e Home/End movem foco/seleção e ignoram abas desabilitadas. O consumidor implementa os painéis associados."
+  },
+  {
+    "name": "Tag",
+    "entry": "tag",
+    "source": "src/components/Tag/Tag.tsx",
+    "description": "Tag (Figma 6029:1994).",
+    "props": [
+      {
+        "name": "variant",
+        "required": false,
+        "type": "TagVariant | undefined",
+        "description": "Figma: Variant. Padrão `neutral`."
+      },
+      {
+        "name": "fill",
+        "required": false,
+        "type": "\"overlay-100\" | \"overlay-200\" | undefined",
+        "description": "`overlay-100` (padrão, semântico por tema) ou `overlay-200` (2ª linha do Figma, primitivo)."
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": "Ícone (Material Symbols ou componente <svg>). Padrão: 'add'."
+      },
+      {
+        "name": "iconLeft",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "iconRight",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "TextArea",
+    "entry": "text-area",
+    "source": "src/components/TextArea/TextArea.tsx",
+    "description": "Text Area (Figma 6110:467). Estados Default/Active/Typing vêm do foco e do conteúdo; Error e Disable por props.",
+    "props": [
+      {
+        "name": "label",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "help",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "error",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "message",
+        "required": false,
+        "type": "ReactNode",
+        "description": "Mensagem de erro (estado Error) — substitui o contador."
+      },
+      {
+        "name": "showCounter",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Mostra \"Você pode usar até N caracteres.\" abaixo (usa `maxLength`)."
+      },
+      {
+        "name": "rowClassName",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "TextInput",
+    "entry": "text-input",
+    "source": "src/components/TextInput/TextInput.tsx",
+    "description": "Text Input (Figma 1124:707). Focus/Typing são estados reais do navegador.",
+    "props": [
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"lg\" | \"md\" | \"sm\" | \"xs\" | undefined",
+        "description": "Figma: Size."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "help",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "ElementType | undefined",
+        "description": "Ícone opcional no fim do campo."
+      },
+      {
+        "name": "error",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "success",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: State = Sucess."
+      },
+      {
+        "name": "message",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "rowClassName",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Theme",
+    "entry": "theme",
+    "source": "src/theme/ThemeProvider.tsx",
+    "description": "Escopa os tokens de cor em um subtree via data-theme (use no <html> para o app inteiro).",
+    "props": [
+      {
+        "name": "mode",
+        "required": false,
+        "type": "\"light\" | \"dark\" | undefined",
+        "description": "Tema dos tokens: Light (padrão) ou Dark."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "ThemeToggleButton",
+    "entry": "header",
+    "source": "src/components/Header/Header.tsx",
+    "description": "Dark-Light (21600:1924): alterna o tema claro/escuro.",
+    "props": [
+      {
+        "name": "dark",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "onToggle",
+        "required": false,
+        "type": "((() => void) & import(\"react\").ToggleEventHandler<HTMLButtonElement>) | undefined",
+        "description": ""
+      },
+      {
+        "name": "kind",
+        "required": false,
+        "type": "\"header\" | \"menu\" | \"mobile-menu\" | undefined",
+        "description": "Figma: Tipo = Header (40) | Menu (34) | header-mob (40). `mobile-menu` = 48 (Menu Mobile)."
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconSlot | undefined",
+        "description": "Ícone MUI (18px)."
+      },
+      {
+        "name": "text",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Texto curto no lugar do ícone (ex.: \"PT\"). Figma: Default-text."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Rótulo acessível e do tooltip (aparece no hover/foco)."
+      },
+      {
+        "name": "selected",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: Click."
+      },
+      {
+        "name": "tooltip",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Mostra o tooltip. Padrão true."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "TimePicker",
+    "entry": "time-picker",
+    "source": "src/components/TimePicker/TimePicker.tsx",
+    "description": "Time Picker (Figma 18753:2716): campo \"HH:MM\" com popover de horas e minutos.",
+    "props": [
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"lg\" | \"md\" | \"sm\" | \"xs\" | undefined",
+        "description": "Figma: Size."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "help",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string | undefined",
+        "description": "\"HH:MM\" (24h)."
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "((value: string) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "minuteStep",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Passo dos minutos (padrão 5)."
+      },
+      {
+        "name": "error",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "message",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Figma: Variant = Opened."
+      },
+      {
+        "name": "placeholder",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "id",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Combobox/dialog e listas nomeadas. Setas/Home/End movem foco; Enter/Espaço escolhem; Escape devolve foco ao acionador."
+  },
+  {
+    "name": "Toggle",
+    "entry": "toggle",
+    "source": "src/components/Toggle/Toggle.tsx",
+    "description": "Toggle / Switch (Figma 6034:960). `<input type=\"checkbox\" role=\"switch\">` nativo: use `checked`/`onChange`\n(controlado) ou `defaultChecked`; sem texto visível, passe `aria-label`.",
+    "props": [
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"lg\" | \"xs\" | undefined",
+        "description": "Figma: Size. LG 54×28 (padrão) ou XS 38×20."
+      },
+      {
+        "name": "rowClassName",
+        "required": false,
+        "type": "string | undefined",
+        "description": "Classe do <label> externo."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Tooltip",
+    "entry": "tooltip",
+    "source": "src/components/Tooltip/Tooltip.tsx",
+    "description": "Tooltip com comportamento: hover e foco abrem, Escape fecha.",
+    "props": [
+      {
+        "name": "content",
+        "required": true,
+        "type": "ReactNode",
+        "description": "Texto (ou nó) do balão."
+      },
+      {
+        "name": "placement",
+        "required": false,
+        "type": "TooltipPlacement | undefined",
+        "description": ""
+      },
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": "Controle externo. Sem ele, abre com hover/foco e fecha com mouse-out/blur/Escape."
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactElement<Record<string, unknown>, string | import(\"react\").JSXElementConstructor<any>>",
+        "description": "Elemento alvo (um único elemento focável recebe `aria-describedby`)."
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "TooltipBubble",
+    "entry": "tooltip",
+    "source": "src/components/Tooltip/Tooltip.tsx",
+    "description": "O balão em si (Figma 6034:1213), sem comportamento. Use `Tooltip` para ligar a um elemento.",
+    "props": [
+      {
+        "name": "placement",
+        "required": false,
+        "type": "TooltipPlacement | undefined",
+        "description": "Sem `placement` = variante Default do Figma (sem seta)."
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "TopCourses",
+    "entry": "data-viz",
+    "source": "src/components/DataViz/DataViz.tsx",
+    "description": "Top Courses Card: ranking (Figma: Ranking = Default | Label only | Describe only).",
+    "props": [
+      {
+        "name": "items",
+        "required": true,
+        "type": "{ label: string; description?: string; value: number; }[]",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "ranking",
+        "required": false,
+        "type": "\"label\" | \"default\" | \"describe\" | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "UploadFile",
+    "entry": "upload-file",
+    "source": "src/components/UploadFile/UploadFile.tsx",
+    "description": "Upload File (Figma 18647:26131): zona de soltar + lista de arquivos com progresso.",
+    "props": [
+      {
+        "name": "label",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "files",
+        "required": false,
+        "type": "UploadItem[] | undefined",
+        "description": "Arquivos já enviados/em envio (controlado pelo app)."
+      },
+      {
+        "name": "onFiles",
+        "required": false,
+        "type": "((files: File[]) => void) | undefined",
+        "description": "Chamado com os arquivos escolhidos (clique ou arrastar)."
+      },
+      {
+        "name": "onRemove",
+        "required": false,
+        "type": "((id: string) => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "accept",
+        "required": false,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "multiple",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "maxSize",
+        "required": false,
+        "type": "number | undefined",
+        "description": "Tamanho máximo em bytes; arquivos maiores são recusados com mensagem."
+      },
+      {
+        "name": "dropText",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "formatInfo",
+        "required": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean | undefined",
+        "description": ""
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  },
+  {
+    "name": "Widget",
+    "entry": "widget",
+    "source": "src/components/Widget/Widget.tsx",
+    "description": "Widget (Figma 6129:10715 / 6129:10773): cartão de painel com tamanhos fixos; o conteúdo vai em `children`.",
+    "props": [
+      {
+        "name": "size",
+        "required": false,
+        "type": "WidgetSize | undefined",
+        "description": "Figma: Size (Extra Small … Extra Large). No mobile, \"Small\" tem 336×75 (use `xs`)."
+      },
+      {
+        "name": "viewport",
+        "required": false,
+        "type": "WidgetViewport | undefined",
+        "description": "Figma: Property (1920×1080, 1440×1024) ou mobile."
+      },
+      {
+        "name": "padding",
+        "required": false,
+        "type": "\"tight\" | \"loose\" | undefined",
+        "description": "Figma: guias Tight (8) / Loose (16)."
+      }
+    ],
+    "accessibility": "Use os nomes acessíveis e atributos nativos expostos pela API. Estados de mouse/foco são CSS nativo. Consulte a auditoria de acessibilidade antes do uso em produção."
+  }
+]

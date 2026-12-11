@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grids - SENAI BR Design System</title>
+  <link rel="stylesheet" href="grids.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="grids-container">
+    
+    <!-- Header -->
+    <header class="grids-header">
+      <p class="subtitle">Components</p>
+      <h1>Grids</h1>
+      <p class="description">
+        O que são: Grids são sistemas de layout que organizam conteúdos em colunas e linhas, 
+        garantindo alinhamento, consistência e responsividade na interface.<br><br>
+        Exemplo visual: Um grid de 12 colunas adapta o design para diferentes telas, 
+        distribuindo elementos de forma equilibrada e mantendo a harmonia visual.
+      </p>
+    </header>
+
+    <!-- Mobile Grid -->
+    <section class="grid-spec-section">
+      <table class="grid-spec-table">
+        <tr>
+          <th>name</th>
+          <th>column</th>
+          <th>gap - gutter</th>
+          <th>margin-corners</th>
+        </tr>
+        <tr>
+          <td>Mobile</td>
+          <td>width: 75px - 4 columns</td>
+          <td>12px</td>
+          <td>16px</td>
+        </tr>
+      </table>
+      
+      <div class="grid-preview grid-preview--mobile" style="--preview-margin: 16px; --preview-gutter: 12px;">
+        <span class="grid-preview-label">Mobile · 375px</span>
+        <div class="grid-preview-columns">
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+        </div>
+        <span class="grid-preview-specs">4 cols · 12px gutter · 16px margin</span>
+      </div>
+    </section>
+
+    <!-- Tablet Grid -->
+    <section class="grid-spec-section">
+      <table class="grid-spec-table">
+        <tr>
+          <th>name</th>
+          <th>column</th>
+          <th>gap - gutter</th>
+          <th>margin-corners</th>
+        </tr>
+        <tr>
+          <td>Tablet</td>
+          <td>width: 133px - 8 columns</td>
+          <td>24px</td>
+          <td>24px</td>
+        </tr>
+      </table>
+      
+      <div class="grid-preview grid-preview--tablet" style="--preview-margin: 24px; --preview-gutter: 24px;">
+        <span class="grid-preview-label">Tablet · 1280px</span>
+        <div class="grid-preview-columns">
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+        </div>
+        <span class="grid-preview-specs">8 cols · 24px gutter · 24px margin</span>
+      </div>
+    </section>
+
+    <!-- Notebook Grid -->
+    <section class="grid-spec-section">
+      <table class="grid-spec-table">
+        <tr>
+          <th>name</th>
+          <th>column</th>
+          <th>gap - gutter</th>
+          <th>margin-corners</th>
+        </tr>
+        <tr>
+          <td>Notebook</td>
+          <td>width: 90px - 12 columns</td>
+          <td>24px</td>
+          <td>48px</td>
+        </tr>
+      </table>
+      
+      <div class="grid-preview grid-preview--notebook" style="--preview-margin: 48px; --preview-gutter: 24px;">
+        <span class="grid-preview-label">Notebook · 1440px</span>
+        <div class="grid-preview-columns">
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+        </div>
+        <span class="grid-preview-specs">12 cols · 24px gutter · 48px margin</span>
+      </div>
+    </section>
+
+    <!-- Desktop Grid -->
+    <section class="grid-spec-section">
+      <table class="grid-spec-table">
+        <tr>
+          <th>name</th>
+          <th>column</th>
+          <th>gap - gutter</th>
+          <th>margin-corners</th>
+        </tr>
+        <tr>
+          <td>Desktop</td>
+          <td>width: 130px - 12 columns</td>
+          <td>24px</td>
+          <td>48px</td>
+        </tr>
+      </table>
+      
+      <div class="grid-preview grid-preview--desktop" style="--preview-margin: 48px; --preview-gutter: 24px;">
+        <span class="grid-preview-label">Desktop · 1920px</span>
+        <div class="grid-preview-columns">
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+          <div class="grid-preview-column"></div>
+        </div>
+        <span class="grid-preview-specs">12 cols · 24px gutter · 48px margin</span>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="grids-footer">
+      <span class="logo">SENAI</span>
+      <span class="label">Design System</span>
+    </footer>
+
+  </div>
+</body>
+</html>

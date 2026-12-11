@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Bar - Design System SENAI BR</title>
+  <link rel="stylesheet" href="../../dist/css/primitives.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-light.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-dark.css">
+  <link rel="stylesheet" href="../../dist/css/size.css">
+  <link rel="stylesheet" href="../../dist/css/typography.css">
+  <link rel="stylesheet" href="ProgressBar.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: var(--Background-Neutral-Neutral-50);
+      color: var(--Text-Neutral-Neutral-950);
+      min-height: 100vh;
+    }
+    
+    .demo-container {
+      padding: 32px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .demo-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--Text-Neutral-Neutral-950);
+      margin-bottom: 8px;
+    }
+    
+    .demo-description {
+      font-size: 14px;
+      color: var(--Text-Neutral-Neutral-600);
+      margin-bottom: 32px;
+    }
+    
+    .demo-section {
+      margin-bottom: 48px;
+    }
+    
+    .demo-section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--Text-Neutral-Neutral-900);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--Stroke-Neutral-Neutral-150);
+    }
+    
+    .demo-frame {
+      background-color: var(--Background-Neutral-Neutral-50);
+      border: 1px solid var(--Stroke-Neutral-Neutral-200);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    
+    .demo-label {
+      font-size: 12px;
+      color: var(--Text-Neutral-Neutral-600);
+      margin-top: 12px;
+    }
+    
+    .demo-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    
+    .demo-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    
+    /* Theme toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--Background-Neutral-Neutral-50);
+      border: 1px solid var(--Stroke-Neutral-Neutral-200);
+      border-radius: 24px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--Text-Neutral-Neutral-700);
+    }
+    
+    .theme-toggle:hover {
+      background: var(--Background-Neutral-Overlay-Neutral-Overlay-100);
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" onclick="toggleTheme()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 3a1 1 0 011 1v1a1 1 0 11-2 0V4a1 1 0 011-1zm0 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm9-6a1 1 0 110 2h-1a1 1 0 110-2h1zM5 12a1 1 0 110 2H4a1 1 0 110-2h1zM12 8a4 4 0 100 8 4 4 0 000-8z"/>
+    </svg>
+    <span id="themeLabel">Light</span>
+  </button>
+  
+  <div class="demo-container">
+    <h1 class="demo-title">Progress Bar Component</h1>
+    <p class="demo-description">
+      Componente de barra de progresso do Design System SENAI BR. Exibe o progresso de uma tarefa ou processo.
+    </p>
+    
+    <!-- Variante Default -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Variante Default</h2>
+      
+      <div class="demo-frame">
+        <div class="demo-stack">
+          <div class="progress-bar">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Carregando arquivo</span>
+              <span class="progress-bar__percentage">75%</span>
+            </div>
+            <div class="progress-bar__track" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar__fill" style="width: 75%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Título e porcentagem acima da barra</p>
+    </section>
+    
+    <!-- Variante Inline -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Variante Inline</h2>
+      
+      <div class="demo-frame">
+        <div class="demo-stack">
+          <div class="progress-bar progress-bar--inline">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Progresso do curso</span>
+            </div>
+            <div class="progress-bar__content">
+              <div class="progress-bar__track" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar__fill" style="width: 60%;"></div>
+              </div>
+              <span class="progress-bar__percentage">60%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Título acima, barra e porcentagem lado a lado</p>
+    </section>
+    
+    <!-- Diferentes valores -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Diferentes Valores de Progresso</h2>
+      
+      <div class="demo-frame">
+        <div class="demo-stack">
+          <div class="progress-bar">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Iniciando</span>
+              <span class="progress-bar__percentage">0%</span>
+            </div>
+            <div class="progress-bar__track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar__fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          
+          <div class="progress-bar">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Em progresso</span>
+              <span class="progress-bar__percentage">25%</span>
+            </div>
+            <div class="progress-bar__track" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar__fill" style="width: 25%;"></div>
+            </div>
+          </div>
+          
+          <div class="progress-bar">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Metade concluída</span>
+              <span class="progress-bar__percentage">50%</span>
+            </div>
+            <div class="progress-bar__track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar__fill" style="width: 50%;"></div>
+            </div>
+          </div>
+          
+          <div class="progress-bar">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Quase lá</span>
+              <span class="progress-bar__percentage">90%</span>
+            </div>
+            <div class="progress-bar__track" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar__fill" style="width: 90%;"></div>
+            </div>
+          </div>
+          
+          <div class="progress-bar">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Concluído!</span>
+              <span class="progress-bar__percentage">100%</span>
+            </div>
+            <div class="progress-bar__track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar__fill" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Tamanhos -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Tamanhos</h2>
+      
+      <div class="demo-frame">
+        <div class="demo-stack">
+          <div class="progress-bar progress-bar--small">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Small (4px)</span>
+              <span class="progress-bar__percentage">65%</span>
+            </div>
+            <div class="progress-bar__track">
+              <div class="progress-bar__fill" style="width: 65%;"></div>
+            </div>
+          </div>
+          
+          <div class="progress-bar progress-bar--medium">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Medium (8px)</span>
+              <span class="progress-bar__percentage">65%</span>
+            </div>
+            <div class="progress-bar__track">
+              <div class="progress-bar__fill" style="width: 65%;"></div>
+            </div>
+          </div>
+          
+          <div class="progress-bar progress-bar--large">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Large (12px)</span>
+              <span class="progress-bar__percentage">65%</span>
+            </div>
+            <div class="progress-bar__track">
+              <div class="progress-bar__fill" style="width: 65%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Status -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Estados Semânticos</h2>
+      
+      <div class="demo-frame">
+        <div class="demo-stack">
+          <div class="progress-bar">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Default</span>
+              <span class="progress-bar__percentage">60%</span>
+            </div>
+            <div class="progress-bar__track">
+              <div class="progress-bar__fill" style="width: 60%;"></div>
+            </div>
+          </div>
+          
+          <div class="progress-bar progress-bar--success">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Success</span>
+              <span class="progress-bar__percentage">100%</span>
+            </div>
+            <div class="progress-bar__track">
+              <div class="progress-bar__fill" style="width: 100%;"></div>
+            </div>
+          </div>
+          
+          <div class="progress-bar progress-bar--warning">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Warning</span>
+              <span class="progress-bar__percentage">45%</span>
+            </div>
+            <div class="progress-bar__track">
+              <div class="progress-bar__fill" style="width: 45%;"></div>
+            </div>
+          </div>
+          
+          <div class="progress-bar progress-bar--error">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Error</span>
+              <span class="progress-bar__percentage">30%</span>
+            </div>
+            <div class="progress-bar__track">
+              <div class="progress-bar__fill" style="width: 30%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Indeterminado -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Indeterminado (Loading)</h2>
+      
+      <div class="demo-frame">
+        <div class="demo-stack">
+          <div class="progress-bar progress-bar--indeterminate">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Carregando...</span>
+            </div>
+            <div class="progress-bar__track">
+              <div class="progress-bar__fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Usado quando não é possível determinar o progresso</p>
+    </section>
+    
+    <!-- Striped -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Striped (Listrado)</h2>
+      
+      <div class="demo-frame">
+        <div class="demo-stack">
+          <div class="progress-bar progress-bar--striped">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Striped estático</span>
+              <span class="progress-bar__percentage">70%</span>
+            </div>
+            <div class="progress-bar__track">
+              <div class="progress-bar__fill" style="width: 70%;"></div>
+            </div>
+          </div>
+          
+          <div class="progress-bar progress-bar--striped progress-bar--animated">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Striped animado</span>
+              <span class="progress-bar__percentage">70%</span>
+            </div>
+            <div class="progress-bar__track">
+              <div class="progress-bar__fill" style="width: 70%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Circular -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Circular</h2>
+      
+      <div class="demo-frame">
+        <div class="demo-row">
+          <!-- Small -->
+          <div class="progress-circular progress-circular--small">
+            <svg class="progress-circular__svg" viewBox="0 0 32 32">
+              <circle class="progress-circular__track" cx="16" cy="16" r="12"/>
+              <circle class="progress-circular__fill" cx="16" cy="16" r="12" 
+                      stroke-dasharray="75.4" stroke-dashoffset="30.16"/>
+            </svg>
+            <span class="progress-circular__text">60%</span>
+          </div>
+          
+          <!-- Default -->
+          <div class="progress-circular">
+            <svg class="progress-circular__svg" viewBox="0 0 48 48">
+              <circle class="progress-circular__track" cx="24" cy="24" r="20"/>
+              <circle class="progress-circular__fill" cx="24" cy="24" r="20" 
+                      stroke-dasharray="125.6" stroke-dashoffset="31.4"/>
+            </svg>
+            <span class="progress-circular__text">75%</span>
+          </div>
+          
+          <!-- Large -->
+          <div class="progress-circular progress-circular--large">
+            <svg class="progress-circular__svg" viewBox="0 0 64 64">
+              <circle class="progress-circular__track" cx="32" cy="32" r="28"/>
+              <circle class="progress-circular__fill" cx="32" cy="32" r="28" 
+                      stroke-dasharray="175.9" stroke-dashoffset="17.59"/>
+            </svg>
+            <span class="progress-circular__text">90%</span>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Variante circular em diferentes tamanhos</p>
+    </section>
+    
+    <!-- Sem label -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Sem Label</h2>
+      
+      <div class="demo-frame">
+        <div class="demo-stack">
+          <div class="progress-bar progress-bar--no-label">
+            <div class="progress-bar__track">
+              <div class="progress-bar__fill" style="width: 55%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Apenas a barra, sem título ou porcentagem</p>
+    </section>
+    
+    <!-- Interativo -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Exemplo Interativo</h2>
+      
+      <div class="demo-frame">
+        <div class="demo-stack">
+          <div class="progress-bar" id="interactive-progress">
+            <div class="progress-bar__header">
+              <span class="progress-bar__title">Progresso do download</span>
+              <span class="progress-bar__percentage" id="progress-value">0%</span>
+            </div>
+            <div class="progress-bar__track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar__fill" id="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          
+          <div style="display: flex; gap: 12px; margin-top: 8px;">
+            <button onclick="startProgress()" style="padding: 8px 16px; background: var(--Background-Primary-Primary-700); color: white; border: none; border-radius: 4px; cursor: pointer;">
+              Iniciar
+            </button>
+            <button onclick="resetProgress()" style="padding: 8px 16px; background: var(--Background-Neutral-Overlay-Neutral-Overlay-200); color: var(--Text-Neutral-Neutral-900); border: none; border-radius: 4px; cursor: pointer;">
+              Resetar
+            </button>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Clique em "Iniciar" para simular um progresso</p>
+    </section>
+  </div>
+  
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const label = document.getElementById('themeLabel');
+      
+      if (html.getAttribute('data-theme') === 'dark') {
+        html.removeAttribute('data-theme');
+        label.textContent = 'Light';
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        label.textContent = 'Dark';
+      }
+    }
+    
+    // Interactive progress
+    let progressInterval;
+    let currentProgress = 0;
+    
+    function startProgress() {
+      if (progressInterval) return;
+      
+      progressInterval = setInterval(() => {
+        currentProgress += Math.random() * 10;
+        if (currentProgress >= 100) {
+          currentProgress = 100;
+          clearInterval(progressInterval);
+          progressInterval = null;
+          
+          // Add success state
+          document.getElementById('interactive-progress').classList.add('progress-bar--success');
+        }
+        updateProgressUI();
+      }, 300);
+    }
+    
+    function resetProgress() {
+      clearInterval(progressInterval);
+      progressInterval = null;
+      currentProgress = 0;
+      document.getElementById('interactive-progress').classList.remove('progress-bar--success');
+      updateProgressUI();
+    }
+    
+    function updateProgressUI() {
+      const fill = document.getElementById('progress-fill');
+      const value = document.getElementById('progress-value');
+      const rounded = Math.round(currentProgress);
+      
+      fill.style.width = rounded + '%';
+      value.textContent = rounded + '%';
+      
+      // Update ARIA
+      fill.parentElement.setAttribute('aria-valuenow', rounded);
+    }
+  </script>
+</body>
+</html>

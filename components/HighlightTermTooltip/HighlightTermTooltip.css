@@ -1,0 +1,5 @@
+/* Highlight Term Tooltip — Figma 24802:7828 (200 de largura, máx. 246 de conteúdo): balão Overlay 900, pad 8/8/8/12, r8, texto 14/20, barra de rolagem 4px à direita, seta inferior 8x4. */
+.term-tooltip { display: inline-flex; flex-direction: column; align-items: center; width: 200px; font-family: var(--Family-Brand), sans-serif; filter: drop-shadow(0 0 5px var(--Shadow-Neutral-Overlay-Neutral-Overlay-100)); }
+.term-tooltip__content { box-sizing: border-box; width: 100%; max-height: 246px; padding: 8px 8px 8px 12px; border-radius: 8px; background: var(--Background-Neutral-Overlay-Neutral-Overlay-900); display: flex; }
+.term-tooltip__scroll { flex: 1; min-width: 0; max-height: 230px; overflow-y: auto; font-size: var(--Body-XS-Size); line-height: var(--Body-XS-Line); font-weight: var(--Weight-Regular); color: var(--Text-Neutral-Neutral-950); padding-right: 4px; }
+.term-tooltip__arrow { width: 8px; height: 4px; background: var(--Background-Neutral-Overlay-Neutral-Overlay-900); clip-path: polygon(0 0, 100% 0, 50% 100%); }

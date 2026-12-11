@@ -1,0 +1,29 @@
+/* Guided Tour — Figma 6676:983 (Tooltip Flutuante 343, seta 8×4), 6669:8900 (Modal Central 431), 6676:1115 (_Action_Button: anterior · pontos · próximo/concluir, XS 34). */
+.tour-tooltip { display: inline-flex; flex-direction: column; width: 343px; font-family: var(--Family-Brand), sans-serif; filter: drop-shadow(0 0 5px var(--Shadow-Neutral-Overlay-Neutral-Overlay-100)); }
+.tour-tooltip--top { flex-direction: column-reverse; }
+.tour-tooltip--left { align-items: flex-start; }
+.tour-tooltip--center { align-items: center; }
+.tour-tooltip--right { align-items: flex-end; }
+.tour-tooltip__arrow { width: 8px; height: 4px; flex-shrink: 0; background: var(--Background-Neutral-Neutral-50); clip-path: polygon(0 100%, 50% 0, 100% 100%); margin: 0 16px; }
+.tour-tooltip--center .tour-tooltip__arrow { margin: 0; }
+.tour-tooltip--top .tour-tooltip__arrow { clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.tour-tooltip__content { box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 8px; background: var(--Background-Neutral-Neutral-50); }
+.tour-tooltip--left .tour-tooltip__content { border-top-left-radius: 0; }
+.tour-tooltip--right .tour-tooltip__content { border-top-right-radius: 0; }
+.tour-tooltip--top.tour-tooltip--left .tour-tooltip__content { border-top-left-radius: 8px; border-bottom-left-radius: 0; }
+.tour-tooltip--top.tour-tooltip--right .tour-tooltip__content { border-top-right-radius: 8px; border-bottom-right-radius: 0; }
+.tour-info { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--Background-Primary-Overlay-Primary-Overlay-100); color: var(--Icon-Primary-Primary-700); }
+.tour-info__icon { width: 36px; height: 36px; background-color: currentColor; -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.tour-title { margin: 0; font-size: var(--Body-S-Size); line-height: var(--Body-S-Line); font-weight: var(--Weight-Bold); color: var(--Text-Neutral-Neutral-950); }
+.tour-body { margin: 0; font-size: var(--Body-XS-Size); line-height: var(--Body-XS-Line); font-weight: var(--Weight-Regular); color: var(--Text-Neutral-Neutral-950); }
+.tour-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: 34px; }
+.tour-actions__side { display: flex; align-items: center; min-width: 110px; height: 34px; }
+.tour-actions__side--end { justify-content: flex-end; }
+.tour-actions .btn { height: 34px; min-height: 0; padding-top: 8px; padding-bottom: 8px; }
+.tour-dots { display: flex; align-items: center; gap: 4px; height: 8px; }
+.tour-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--Background-Neutral-Overlay-Neutral-Overlay-100); opacity: 1; }
+.tour-dot--active { background: var(--Background-Primary-Primary-700); }
+.tour-modal { box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; width: 431px; max-width: 100%; padding: 16px; border-radius: 12px; font-family: var(--Family-Brand), sans-serif; background: var(--Background-Neutral-Neutral-50); box-shadow: 0 0 5px 1px var(--Shadow-Neutral-Overlay-Neutral-Overlay-100); }
+.tour-modal__main { display: flex; flex-direction: column; gap: 12px; }
+.tour-modal__image { width: 100%; height: 249px; border-radius: 12px; object-fit: cover; display: block; background: var(--Background-Neutral-Overlay-Neutral-Overlay-100); }
+.tour-modal__text { display: flex; flex-direction: column; gap: 12px; }

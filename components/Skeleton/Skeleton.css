@@ -1,0 +1,7 @@
+/* Skeleton — Figma 6027:1049: 300×50, r12, bg Overlay 50; faixa "animation" (gradiente linear) varre da esquerda para a direita (Start → End). */
+.skeleton { position: relative; overflow: hidden; display: block; width: 300px; height: 50px; border-radius: 12px; background: var(--Background-Neutral-Overlay-Neutral-Overlay-50); }
+.skeleton::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 394px; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent 0%, var(--Background-Neutral-Overlay-Neutral-Overlay-100) 50%, transparent 100%); animation: skeleton-sweep 1.5s ease-in-out infinite; }
+.skeleton--static::after { animation: none; transform: translateX(-100%); }
+@keyframes skeleton-sweep { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .skeleton::after { animation: none; } }

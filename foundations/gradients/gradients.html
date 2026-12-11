@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Holographic Gradients - SENAI BR Design System</title>
+  <link rel="stylesheet" href="gradients.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="gradients-container">
+    
+    <!-- Header -->
+    <header class="gradients-header">
+      <p class="subtitle">Components</p>
+      <h1>Holographic Gradients</h1>
+      <p class="description">
+        O que são: Os gradientes holográficos são composições visuais que utilizam as cores da marca 
+        (laranja e azul) com alta opacidade e blur extremo, criando um efeito de luz difusa e atmosférico 
+        característico da identidade visual SENAI.<br><br>
+        Exemplo visual: Backgrounds de páginas principais, telas de login e seções destacadas utilizam 
+        esses gradientes para criar profundidade e reforçar a identidade da marca.
+      </p>
+    </header>
+
+    <!-- Token Reference -->
+    <section class="token-section">
+      <h3>Tokens de Cor</h3>
+      <div class="token-list">
+        <div class="token-item">
+          <div class="token-swatch token-swatch--primary"></div>
+          <div class="token-details">
+            <span class="token-var">--holographic-primary</span>
+            <span class="token-value">rgba(232, 73, 16, 0.3) — Brand Orange 30%</span>
+          </div>
+        </div>
+        <div class="token-item">
+          <div class="token-swatch token-swatch--secondary"></div>
+          <div class="token-details">
+            <span class="token-var">--holographic-secondary</span>
+            <span class="token-value">rgba(22, 65, 148, 0.3) — Brand Blue 30%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Home Gradients -->
+    <section class="gradient-section">
+      <h2 class="gradient-section-title">Home Gradients</h2>
+      <div class="gradient-grid">
+        
+        <div class="gradient-card">
+          <div class="gradient-preview holographic-gradient holographic-gradient--home-1"></div>
+          <div class="gradient-info">
+            <span class="gradient-name">Home Gradient 1</span>
+            <span class="gradient-class">.holographic-gradient--home-1</span>
+          </div>
+        </div>
+
+        <div class="gradient-card">
+          <div class="gradient-preview holographic-gradient holographic-gradient--home-2"></div>
+          <div class="gradient-info">
+            <span class="gradient-name">Home Gradient 2</span>
+            <span class="gradient-class">.holographic-gradient--home-2</span>
+          </div>
+        </div>
+
+        <div class="gradient-card">
+          <div class="gradient-preview holographic-gradient holographic-gradient--home-3"></div>
+          <div class="gradient-info">
+            <span class="gradient-name">Home Gradient 3</span>
+            <span class="gradient-class">.holographic-gradient--home-3</span>
+          </div>
+        </div>
+
+        <div class="gradient-card">
+          <div class="gradient-preview holographic-gradient holographic-gradient--home-4"></div>
+          <div class="gradient-info">
+            <span class="gradient-name">Home Gradient 4</span>
+            <span class="gradient-class">.holographic-gradient--home-4</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Secondary Gradients -->
+    <section class="gradient-section">
+      <h2 class="gradient-section-title">Secondary Gradients</h2>
+      <div class="gradient-grid">
+        
+        <div class="gradient-card">
+          <div class="gradient-preview holographic-gradient holographic-gradient--secondary-1"></div>
+          <div class="gradient-info">
+            <span class="gradient-name">Secondary Gradient 1</span>
+            <span class="gradient-class">.holographic-gradient--secondary-1</span>
+          </div>
+        </div>
+
+        <div class="gradient-card">
+          <div class="gradient-preview holographic-gradient holographic-gradient--secondary-2"></div>
+          <div class="gradient-info">
+            <span class="gradient-name">Secondary Gradient 2</span>
+            <span class="gradient-class">.holographic-gradient--secondary-2</span>
+          </div>
+        </div>
+
+        <div class="gradient-card">
+          <div class="gradient-preview holographic-gradient holographic-gradient--secondary-3"></div>
+          <div class="gradient-info">
+            <span class="gradient-name">Secondary Gradient 3</span>
+            <span class="gradient-class">.holographic-gradient--secondary-3</span>
+          </div>
+        </div>
+
+        <div class="gradient-card">
+          <div class="gradient-preview holographic-gradient holographic-gradient--secondary-4"></div>
+          <div class="gradient-info">
+            <span class="gradient-name">Secondary Gradient 4</span>
+            <span class="gradient-class">.holographic-gradient--secondary-4</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Login Gradient -->
+    <section class="gradient-section">
+      <h2 class="gradient-section-title">Login Gradient</h2>
+      <div class="gradient-grid">
+        
+        <div class="gradient-card">
+          <div class="gradient-preview holographic-gradient holographic-gradient--login" style="height: 300px;"></div>
+          <div class="gradient-info">
+            <span class="gradient-name">Login Background</span>
+            <span class="gradient-class">.holographic-gradient--login</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Usage Notes -->
+    <section class="token-section">
+      <h3>Como Usar</h3>
+      <p style="color: #CBD4D6; font-family: 'SENAI Sans', sans-serif; font-size: 14px; line-height: 22px; margin: 0;">
+        1. Adicione a classe <code style="color: #F37021; background: rgba(243,112,33,0.1); padding: 2px 6px; border-radius: 4px;">.holographic-gradient</code> ao container<br>
+        2. Adicione a variante desejada (ex: <code style="color: #F37021; background: rgba(243,112,33,0.1); padding: 2px 6px; border-radius: 4px;">.holographic-gradient--home-1</code>)<br>
+        3. O blur de 500px cria o efeito difuso característico<br>
+        4. As cores são baseadas nos tokens da marca com 30% de opacidade
+      </p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradients-footer">
+      <span class="logo">SENAI</span>
+      <span class="label">Design System</span>
+    </footer>
+
+  </div>
+</body>
+</html>

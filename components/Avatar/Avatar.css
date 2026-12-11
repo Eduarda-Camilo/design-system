@@ -1,0 +1,189 @@
+/**
+ * Avatar Component - Design System SENAI BR
+ * Referencia Figma (file KDg6yfY533rksuzdYeYnmm): Light 17423:1580 (pagina 17423:1574), Dark 24962:3494 (pagina 24962:3485);
+ * 50 nos cada: Size XS 32 / S 40 / M 48 / L 70 / XL 100 x State Default, Notification, Selected, Selected + Remove,
+ * Default + Remove x Type Text (iniciais) / Image (foto).
+ *
+ * - Fundo Background/Secondary/Secondary 500, iniciais Text/Neutral/Light, Open Sans Regular:
+ *   XS/S 16/24, M 24/34, L 34/48, XL 48/64.
+ * - Selected: anel Stroke/Neutral Overlay/Neutral Overlay 600; Notification: anel em gradiente (o mesmo gradiente do IA,
+ *   variavel compartilhada --btn-ia-gradient de Button.css, que precisa estar carregado). Anel afastado do avatar:
+ *   XS/S/M 2px (traco 1), L 2,92px (traco 1,5), XL 4,17px (traco 2) (medidas do Plugin API).
+ * - Remove: helper compartilhado .btn-remove de Button.css (Figma "Button remove" 7642:4096); aqui so a posicao.
+ *   Posicao (x, y) em relacao ao canto superior esquerdo: XS 17,-15; S 25,-15; M 33,-15; L 43,-3; XL 74,-4.
+ */
+
+/* ===========================================
+   BASE AVATAR
+   =========================================== */
+.avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background-color: var(--Background-Secondary-Secondary-500);
+  color: var(--Text-Neutral-Light);
+  font-family: var(--Family-Brand), sans-serif;
+  font-weight: var(--Weight-Regular);
+  --avatar-ring-offset: 2px;
+  --avatar-ring-w: 1px;
+}
+
+/* Texto das iniciais */
+.avatar__text {
+  text-transform: uppercase;
+  user-select: none;
+}
+
+/* Imagem do avatar (Type=Image) */
+.avatar__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* ===========================================
+   SIZES
+   =========================================== */
+.avatar--xs {
+  width: var(--Spacing-L);
+  height: var(--Spacing-L);
+  font-size: var(--Body-S-Size);
+  line-height: var(--Body-S-Line);
+  --avatar-remove-x: 17px;
+  --avatar-remove-y: -15px;
+}
+
+.avatar--sm {
+  width: 40px;
+  height: 40px;
+  font-size: var(--Body-S-Size);
+  line-height: var(--Body-S-Line);
+  --avatar-remove-x: 25px;
+  --avatar-remove-y: -15px;
+}
+
+.avatar--md {
+  width: var(--Spacing-XL);
+  height: var(--Spacing-XL);
+  font-size: var(--Title-XL-Size);
+  line-height: var(--Title-XL-Line);
+  --avatar-remove-x: 33px;
+  --avatar-remove-y: -15px;
+}
+
+.avatar--lg {
+  width: 70px;
+  height: 70px;
+  font-size: var(--Headline-XXL-Size);
+  line-height: var(--Headline-XXL-Line);
+  --avatar-ring-offset: 2.92px;
+  --avatar-ring-w: 1.5px;
+  --avatar-remove-x: 43px;
+  --avatar-remove-y: -3px;
+}
+
+.avatar--xl {
+  width: 100px;
+  height: 100px;
+  font-size: var(--Headline-XXXL-Size);
+  line-height: var(--Headline-XXXL-Line);
+  --avatar-ring-offset: 4.17px;
+  --avatar-ring-w: 2px;
+  --avatar-remove-x: 74px;
+  --avatar-remove-y: -4px;
+}
+
+/* ===========================================
+   STATES: SELECTED / NOTIFICATION (anel)
+   =========================================== */
+.avatar--selected::before,
+.avatar--notification::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--avatar-ring-offset));
+  box-sizing: border-box;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.avatar--selected::before {
+  border: var(--avatar-ring-w) solid var(--Stroke-Neutral-Overlay-Neutral-Overlay-600);
+}
+
+/* Notification: anel em gradiente (--btn-ia-gradient, definido em Button.css) */
+.avatar--notification::before {
+  padding: 0;
+  background: var(--btn-ia-gradient);
+  /* anel radial: a máscara content-box + xor recortava um quadrado e engrossava o gradiente no meio de cada lado */
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--avatar-ring-w)), #000 calc(100% - var(--avatar-ring-w)));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--avatar-ring-w)), #000 calc(100% - var(--avatar-ring-w)));
+}
+
+/* ===========================================
+   REMOVE (Default + Remove / Selected + Remove): so posicao do helper .btn-remove
+   =========================================== */
+.avatar__remove {
+  position: absolute;
+  left: var(--avatar-remove-x);
+  top: var(--avatar-remove-y);
+}
+/* ===========================================
+   AVATAR GROUP (lista de avatares empilhados)
+   =========================================== */
+.avatar-group {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.avatar-group .avatar {
+  margin-left: -8px;
+  border: 2px solid var(--Background-Neutral-Neutral-50);
+}
+
+.avatar-group .avatar:last-child {
+  margin-left: 0;
+}
+
+/* Count badge para +N */
+.avatar-group__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--Background-Neutral-Neutral-150);
+  color: var(--Text-Neutral-Neutral-700);
+  font-family: var(--Family-Brand);
+  font-weight: var(--Weight-Semibold);
+  margin-left: -8px;
+  border: 2px solid var(--Background-Neutral-Neutral-50);
+}
+
+.avatar-group__count--xs {
+  width: var(--Spacing-L);
+  height: var(--Spacing-L);
+  border-radius: var(--Spacing-L);
+  font-size: var(--Body-XXS-Size);
+}
+
+.avatar-group__count--sm {
+  width: 40px;
+  height: 40px;
+  border-radius: 40px;
+  font-size: var(--Body-XS-Size);
+}
+
+.avatar-group__count--md {
+  width: var(--Spacing-XL);
+  height: var(--Spacing-XL);
+  border-radius: var(--Spacing-XL);
+  font-size: var(--Body-S-Size);
+}
+
+/* NAI: no Figma a letra "N" do avatar usa Neo Sans Pro (exceção pontual; demais textos Open Sans). */
+.avatar--nai .avatar__text { font-family: 'Neo Sans Pro', var(--Family-Brand), sans-serif; }

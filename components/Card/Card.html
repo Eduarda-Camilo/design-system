@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card - Design System SENAI</title>
+  
+  <!-- Design Tokens -->
+  <link rel="stylesheet" href="../../dist/css/primitives.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-light.css" id="theme-tokens">
+  <link rel="stylesheet" href="../../dist/css/typography.css">
+  
+  <!-- Component CSS -->
+  <link rel="stylesheet" href="Card.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: var(--Family-Brand), 'Open Sans', sans-serif;
+      background-color: var(--Background-Neutral-Neutral-50);
+      padding: 32px;
+      min-height: 100vh;
+      transition: background-color 0.3s ease;
+    }
+    
+    .theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      padding: 8px 16px;
+      background: var(--Background-Primary-Primary-500);
+      color: var(--Text-Neutral-White);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 1000;
+    }
+    
+    .theme-toggle:hover {
+      background: var(--Background-Primary-Primary-600);
+    }
+    
+    h1 {
+      font-size: var(--Headline-XXL-Size);
+      line-height: var(--Headline-XXL-Line);
+      font-weight: var(--Headline-XXL-Weight-Bold);
+      color: var(--Text-Neutral-Neutral-900);
+      margin-bottom: 8px;
+    }
+    
+    .subtitle {
+      font-size: var(--Body-M-Size);
+      line-height: var(--Body-M-Line);
+      color: var(--Text-Neutral-Neutral-700);
+      margin-bottom: 48px;
+    }
+    
+    .section {
+      margin-bottom: 48px;
+    }
+    
+    .section-title {
+      font-size: var(--Title-L-Size);
+      line-height: var(--Title-L-Line);
+      font-weight: var(--Title-L-Weight-Bold);
+      color: var(--Text-Neutral-Neutral-900);
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--Border-Neutral-Neutral-200);
+    }
+    
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    
+    .cards-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    
+    .cards-row .card {
+      max-width: 400px;
+    }
+    
+    .component-label {
+      font-size: var(--Body-XS-Size);
+      line-height: var(--Body-XS-Line);
+      color: var(--Text-Neutral-Neutral-500);
+      font-weight: var(--Body-XS-Weight-Semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+  
+  <h1>Card</h1>
+  <p class="subtitle">Componente modular para agrupar informações de forma visual e acessível, usado em dashboards, listagens e feeds.</p>
+  
+  <!-- Full Card -->
+  <section class="section">
+    <h2 class="section-title">Card Completo</h2>
+    <p class="component-label">Com imagem, ícone, tags e dois botões</p>
+    
+    <div class="cards-row">
+      <article class="card">
+        <!-- Header -->
+        <header class="card__header">
+          <div class="card__header-left">
+            <div class="card__area-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.5 3.5L18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2v20l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2l-1.5 1.5zM19 19H5V5h14v14zM7 15h10v2H7v-2zm0-4h10v2H7v-2zm0-4h10v2H7V7z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="card__header-right">
+            <span class="card__tag">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+              </svg>
+              Gratuito
+            </span>
+            <button class="card__action-icon" aria-label="Mais opções">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+        
+        <!-- Image -->
+        <div class="card__image-container">
+          <div class="card__image--placeholder"></div>
+        </div>
+        
+        <!-- Content -->
+        <div class="card__content">
+          <div class="card__title-area">
+            <div class="card__title-text">
+              <h3 class="card__title">Técnico em Desenvolvimento de Sistemas</h3>
+              <p class="card__subtitle">Qualificação Profissional</p>
+            </div>
+          </div>
+          
+          <p class="card__description">
+            Aprenda a criar aplicações web e mobile com as tecnologias mais utilizadas pelo mercado. O curso inclui projetos práticos e mentoria especializada.
+          </p>
+          
+          <div class="card__meta">
+            <div class="card__meta-item">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+              </svg>
+              <span>Duração: 1200 horas</span>
+            </div>
+            <div class="card__meta-item">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              <span>São Paulo - SP</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="card__footer">
+          <button class="card__btn card__btn--subtle">Saiba mais</button>
+          <button class="card__btn card__btn--filled">Inscrever-se</button>
+        </footer>
+      </article>
+      
+      <!-- Card with progress -->
+      <article class="card">
+        <header class="card__header">
+          <div class="card__header-left">
+            <div class="card__area-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="card__header-right">
+            <span class="card__tag">Em andamento</span>
+          </div>
+        </header>
+        
+        <div class="card__image-container">
+          <div class="card__image--placeholder"></div>
+        </div>
+        
+        <div class="card__content">
+          <div class="card__title-area">
+            <div class="card__title-text">
+              <h3 class="card__title">Automação Industrial</h3>
+              <p class="card__subtitle">Curso Técnico</p>
+            </div>
+            <div class="card__progress" style="position: relative;">
+              <svg class="card__progress-circle" width="56" height="56" viewBox="0 0 56 56">
+                <circle class="card__progress-bg" cx="28" cy="28" r="24"></circle>
+                <circle class="card__progress-fill" cx="28" cy="28" r="24" 
+                        stroke-dasharray="150.8" 
+                        stroke-dashoffset="37.7"></circle>
+              </svg>
+              <span class="card__progress-text">75%</span>
+            </div>
+          </div>
+          
+          <p class="card__description">
+            Domine os fundamentos da automação industrial e prepare-se para o mercado de trabalho com práticas em laboratórios modernos.
+          </p>
+          
+          <div class="card__meta">
+            <div class="card__meta-item">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+              </svg>
+              <span>Próxima aula: 15/01/2025</span>
+            </div>
+          </div>
+        </div>
+        
+        <footer class="card__footer">
+          <button class="card__btn card__btn--subtle">Ver detalhes</button>
+          <button class="card__btn card__btn--filled">Continuar</button>
+        </footer>
+      </article>
+    </div>
+  </section>
+  
+  <!-- Card without image -->
+  <section class="section">
+    <h2 class="section-title">Card Compacto</h2>
+    <p class="component-label">Sem imagem, com um botão</p>
+    
+    <div class="cards-row">
+      <article class="card card--compact" style="max-width: 320px;">
+        <header class="card__header">
+          <div class="card__header-left">
+            <div class="card__area-icon card__area-icon--small">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="card__header-right">
+            <span class="card__tag">Novo</span>
+          </div>
+        </header>
+        
+        <div class="card__content">
+          <div class="card__title-text">
+            <h3 class="card__title">Excel Avançado</h3>
+            <p class="card__subtitle">Curso Livre</p>
+          </div>
+          
+          <p class="card__description">
+            Aprenda fórmulas avançadas, tabelas dinâmicas e automação com VBA.
+          </p>
+          
+          <div class="card__meta">
+            <div class="card__meta-item">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+              </svg>
+              <span>40 horas</span>
+            </div>
+          </div>
+        </div>
+        
+        <footer class="card__footer card__footer--single">
+          <button class="card__btn card__btn--subtle">Saiba mais</button>
+        </footer>
+      </article>
+      
+      <article class="card card--compact" style="max-width: 320px;">
+        <header class="card__header">
+          <div class="card__header-left">
+            <div class="card__area-icon card__area-icon--small">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="card__header-right">
+            <span class="card__tag">Popular</span>
+          </div>
+        </header>
+        
+        <div class="card__content">
+          <div class="card__title-text">
+            <h3 class="card__title">Gestão de Projetos</h3>
+            <p class="card__subtitle">Qualificação</p>
+          </div>
+          
+          <p class="card__description">
+            Metodologias ágeis, Scrum, Kanban e ferramentas de gerenciamento.
+          </p>
+          
+          <div class="card__meta">
+            <div class="card__meta-item">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+              </svg>
+              <span>80 horas</span>
+            </div>
+          </div>
+        </div>
+        
+        <footer class="card__footer card__footer--single">
+          <button class="card__btn card__btn--subtle">Saiba mais</button>
+        </footer>
+      </article>
+    </div>
+  </section>
+  
+  <!-- Cards Grid -->
+  <section class="section">
+    <h2 class="section-title">Grid de Cards</h2>
+    <p class="component-label">Layout recomendado: máximo 5 cards por linha, gap 16px</p>
+    
+    <div class="cards-grid">
+      <article class="card card--compact">
+        <header class="card__header">
+          <div class="card__header-left">
+            <div class="card__area-icon card__area-icon--small">
+              <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3z"/></svg>
+            </div>
+          </div>
+        </header>
+        <div class="card__content">
+          <h3 class="card__title">Eletricista Industrial</h3>
+          <p class="card__description">Instalações elétricas industriais e manutenção.</p>
+        </div>
+        <footer class="card__footer card__footer--single">
+          <button class="card__btn card__btn--subtle">Ver curso</button>
+        </footer>
+      </article>
+      
+      <article class="card card--compact">
+        <header class="card__header">
+          <div class="card__header-left">
+            <div class="card__area-icon card__area-icon--small">
+              <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3z"/></svg>
+            </div>
+          </div>
+        </header>
+        <div class="card__content">
+          <h3 class="card__title">Mecânico de Manutenção</h3>
+          <p class="card__description">Manutenção preventiva e corretiva de máquinas.</p>
+        </div>
+        <footer class="card__footer card__footer--single">
+          <button class="card__btn card__btn--subtle">Ver curso</button>
+        </footer>
+      </article>
+      
+      <article class="card card--compact">
+        <header class="card__header">
+          <div class="card__header-left">
+            <div class="card__area-icon card__area-icon--small">
+              <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3z"/></svg>
+            </div>
+          </div>
+        </header>
+        <div class="card__content">
+          <h3 class="card__title">Soldador MIG/MAG</h3>
+          <p class="card__description">Técnicas de soldagem para indústria metalúrgica.</p>
+        </div>
+        <footer class="card__footer card__footer--single">
+          <button class="card__btn card__btn--subtle">Ver curso</button>
+        </footer>
+      </article>
+      
+      <article class="card card--compact">
+        <header class="card__header">
+          <div class="card__header-left">
+            <div class="card__area-icon card__area-icon--small">
+              <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3z"/></svg>
+            </div>
+          </div>
+        </header>
+        <div class="card__content">
+          <h3 class="card__title">Operador de CNC</h3>
+          <p class="card__description">Programação e operação de máquinas CNC.</p>
+        </div>
+        <footer class="card__footer card__footer--single">
+          <button class="card__btn card__btn--subtle">Ver curso</button>
+        </footer>
+      </article>
+    </div>
+  </section>
+  
+  <script>
+    // Theme toggle
+    let isDarkMode = false;
+    
+    function toggleTheme() {
+      isDarkMode = !isDarkMode;
+      const themeLink = document.getElementById('theme-tokens');
+      const toggleBtn = document.querySelector('.theme-toggle');
+      
+      if (isDarkMode) {
+        themeLink.href = '../../dist/css/tokens-dark.css';
+        toggleBtn.textContent = '☀️ Light Mode';
+      } else {
+        themeLink.href = '../../dist/css/tokens-light.css';
+        toggleBtn.textContent = '🌙 Dark Mode';
+      }
+    }
+  </script>
+</body>
+</html>

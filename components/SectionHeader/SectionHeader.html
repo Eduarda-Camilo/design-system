@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Section Header - Design System SENAI BR</title>
+  <link rel="stylesheet" href="../../dist/css/primitives.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-light.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-dark.css">
+  <link rel="stylesheet" href="../../dist/css/size.css">
+  <link rel="stylesheet" href="../../dist/css/typography.css">
+  <link rel="stylesheet" href="SectionHeader.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: var(--Background-Neutral-Neutral-50);
+      color: var(--Text-Neutral-Neutral-950);
+      min-height: 100vh;
+    }
+    
+    .demo-container {
+      padding: 32px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .demo-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--Text-Neutral-Neutral-950);
+      margin-bottom: 8px;
+    }
+    
+    .demo-description {
+      font-size: 14px;
+      color: var(--Text-Neutral-Neutral-600);
+      margin-bottom: 32px;
+    }
+    
+    .demo-section {
+      margin-bottom: 48px;
+    }
+    
+    .demo-section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--Text-Neutral-Neutral-900);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--Stroke-Neutral-Neutral-150);
+    }
+    
+    .demo-frame {
+      background-color: var(--Background-Neutral-Neutral-50);
+      border: 1px solid var(--Stroke-Neutral-Neutral-200);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    
+    .demo-label {
+      font-size: 12px;
+      color: var(--Text-Neutral-Neutral-600);
+      margin-top: 12px;
+    }
+    
+    /* Theme toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--Background-Neutral-Neutral-50);
+      border: 1px solid var(--Stroke-Neutral-Neutral-200);
+      border-radius: 24px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--Text-Neutral-Neutral-700);
+    }
+    
+    .theme-toggle:hover {
+      background: var(--Background-Neutral-Overlay-Neutral-Overlay-100);
+    }
+    
+    .demo-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    
+    /* Mobile frame */
+    .demo-frame--mobile {
+      max-width: 375px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" onclick="toggleTheme()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 3a1 1 0 011 1v1a1 1 0 11-2 0V4a1 1 0 011-1zm0 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm9-6a1 1 0 110 2h-1a1 1 0 110-2h1zM5 12a1 1 0 110 2H4a1 1 0 110-2h1zM12 8a4 4 0 100 8 4 4 0 000-8z"/>
+    </svg>
+    <span id="themeLabel">Light</span>
+  </button>
+  
+  <div class="demo-container">
+    <h1 class="demo-title">Section Header Component</h1>
+    <p class="demo-description">
+      Componente de cabeçalho de seção do Design System SENAI BR. Usado para títulos de páginas e seções com suporte a busca, filtros e ações.
+    </p>
+    
+    <!-- Default -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Default (Desktop)</h2>
+      
+      <div class="demo-frame">
+        <div class="section-header">
+          <div class="section-header__top">
+            <div class="section-header__info">
+              <div class="section-header__title-row">
+                <button class="section-header__back" aria-label="Voltar">
+                  <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                </button>
+                <h1 class="section-header__title">Lista de Cursos</h1>
+              </div>
+              <p class="section-header__description">
+                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's.
+              </p>
+            </div>
+            
+            <div class="section-header__actions">
+              <div class="section-header__search">
+                <span class="section-header__search-icon">
+                  <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                </span>
+                <input type="text" class="section-header__search-input" placeholder="Buscar cursos...">
+              </div>
+              
+              <button class="section-header__btn section-header__btn--primary section-header__btn--icon" title="Filtrar">
+                <svg viewBox="0 0 24 24"><path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Cabeçalho completo com botão voltar, título, descrição, busca e filtro</p>
+    </section>
+    
+    <!-- Sem botão voltar -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Sem Botão Voltar</h2>
+      
+      <div class="demo-frame">
+        <div class="section-header">
+          <div class="section-header__top">
+            <div class="section-header__info">
+              <h1 class="section-header__title">Dashboard</h1>
+              <p class="section-header__description">
+                Visão geral das suas atividades e progresso nos cursos.
+              </p>
+            </div>
+            
+            <div class="section-header__actions">
+              <button class="section-header__btn section-header__btn--secondary">
+                <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                <span>Exportar</span>
+              </button>
+              <button class="section-header__btn section-header__btn--primary">
+                <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                <span>Novo Curso</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Título principal da página sem navegação de volta</p>
+    </section>
+    
+    <!-- Com Tabs -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Com Tabs</h2>
+      
+      <div class="demo-frame">
+        <div class="section-header section-header--bordered">
+          <div class="section-header__top">
+            <div class="section-header__info">
+              <h1 class="section-header__title">Meus Cursos</h1>
+            </div>
+            
+            <div class="section-header__actions">
+              <div class="section-header__search">
+                <span class="section-header__search-icon">
+                  <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                </span>
+                <input type="text" class="section-header__search-input" placeholder="Buscar...">
+              </div>
+            </div>
+          </div>
+          
+          <nav class="section-header__tabs">
+            <button class="section-header__tab section-header__tab--active">Em andamento</button>
+            <button class="section-header__tab">Concluídos</button>
+            <button class="section-header__tab">Favoritos</button>
+            <button class="section-header__tab">Certificados</button>
+          </nav>
+        </div>
+      </div>
+      <p class="demo-label">Cabeçalho com navegação por abas</p>
+    </section>
+    
+    <!-- Compact -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Variante Compacta</h2>
+      
+      <div class="demo-frame">
+        <div class="section-header section-header--compact">
+          <div class="section-header__top">
+            <div class="section-header__info">
+              <div class="section-header__title-row">
+                <button class="section-header__back" aria-label="Voltar">
+                  <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                </button>
+                <h1 class="section-header__title">Detalhes do Módulo</h1>
+              </div>
+            </div>
+            
+            <div class="section-header__actions">
+              <button class="section-header__btn section-header__btn--secondary section-header__btn--icon" title="Editar">
+                <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+              </button>
+              <button class="section-header__btn section-header__btn--secondary section-header__btn--icon" title="Deletar">
+                <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Apenas título com ações, sem descrição</p>
+    </section>
+    
+    <!-- Apenas título -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Apenas Título</h2>
+      
+      <div class="demo-frame">
+        <div class="section-header">
+          <div class="section-header__info">
+            <h1 class="section-header__title">Configurações</h1>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Versão minimal apenas com título</p>
+    </section>
+    
+    <!-- Mobile -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Variante Mobile</h2>
+      
+      <div class="demo-frame demo-frame--mobile">
+        <div class="section-header section-header--mobile">
+          <div class="section-header__top">
+            <div class="section-header__info">
+              <div class="section-header__title-row">
+                <button class="section-header__back" aria-label="Voltar">
+                  <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                </button>
+                <h1 class="section-header__title">Lista de Cursos</h1>
+              </div>
+              <p class="section-header__description">
+                Encontre cursos disponíveis para você.
+              </p>
+            </div>
+            
+            <div class="section-header__actions">
+              <div class="section-header__search">
+                <span class="section-header__search-icon">
+                  <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                </span>
+                <input type="text" class="section-header__search-input" placeholder="Buscar...">
+              </div>
+              
+              <button class="section-header__btn section-header__btn--primary section-header__btn--icon" title="Filtrar">
+                <svg viewBox="0 0 24 24"><path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Layout adaptado para mobile (375px)</p>
+    </section>
+    
+    <!-- Centralizado -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Centralizado</h2>
+      
+      <div class="demo-frame">
+        <div class="section-header section-header--centered">
+          <div class="section-header__info">
+            <h1 class="section-header__title">Bem-vindo ao SENAI</h1>
+            <p class="section-header__description">
+              Plataforma de educação profissional e tecnológica.
+            </p>
+          </div>
+        </div>
+      </div>
+      <p class="demo-label">Título e descrição centralizados</p>
+    </section>
+  </div>
+  
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const label = document.getElementById('themeLabel');
+      
+      if (html.getAttribute('data-theme') === 'dark') {
+        html.removeAttribute('data-theme');
+        label.textContent = 'Light';
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        label.textContent = 'Dark';
+      }
+    }
+    
+    // Tab interaction
+    document.querySelectorAll('.section-header__tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        const tabs = this.parentElement.querySelectorAll('.section-header__tab');
+        tabs.forEach(t => t.classList.remove('section-header__tab--active'));
+        this.classList.add('section-header__tab--active');
+      });
+    });
+  </script>
+</body>
+</html>

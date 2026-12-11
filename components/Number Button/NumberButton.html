@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Button - Design System SENAI</title>
+  
+  <!-- Design Tokens -->
+  <link rel="stylesheet" href="../../dist/css/primitives.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-light.css" id="theme-tokens">
+  <link rel="stylesheet" href="../../dist/css/typography.css">
+  
+  <!-- Component CSS -->
+  <link rel="stylesheet" href="NumberButton.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: var(--Family-Brand), 'Open Sans', sans-serif;
+      background-color: var(--Background-Neutral-Neutral-50);
+      padding: 32px;
+      min-height: 100vh;
+      transition: background-color 0.3s ease;
+    }
+    
+    .theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      padding: 8px 16px;
+      background: var(--Background-Primary-Primary-500);
+      color: var(--Text-Neutral-White);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 1000;
+    }
+    
+    .theme-toggle:hover {
+      background: var(--Background-Primary-Primary-600);
+    }
+    
+    h1 {
+      font-size: var(--Headline-XXL-Size);
+      line-height: var(--Headline-XXL-Line);
+      font-weight: var(--Headline-XXL-Weight-Bold);
+      color: var(--Text-Neutral-Neutral-900);
+      margin-bottom: 8px;
+    }
+    
+    .subtitle {
+      font-size: var(--Body-M-Size);
+      line-height: var(--Body-M-Line);
+      color: var(--Text-Neutral-Neutral-700);
+      margin-bottom: 48px;
+    }
+    
+    .section {
+      margin-bottom: 48px;
+    }
+    
+    .section-title {
+      font-size: var(--Title-L-Size);
+      line-height: var(--Title-L-Line);
+      font-weight: var(--Title-L-Weight-Bold);
+      color: var(--Text-Neutral-Neutral-900);
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--Border-Neutral-Neutral-200);
+    }
+    
+    .component-row {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    
+    .component-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    
+    .component-label {
+      font-size: var(--Body-XS-Size);
+      line-height: var(--Body-XS-Line);
+      color: var(--Text-Neutral-Neutral-500);
+      font-weight: var(--Body-XS-Weight-Semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .demo-box {
+      background: var(--Background-Neutral-White);
+      border: 1px solid var(--Border-Neutral-Neutral-200);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    /* Interactive demo */
+    .interactive-demo {
+      background: var(--Background-Neutral-White);
+      border: 1px solid var(--Border-Neutral-Neutral-200);
+      border-radius: 12px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .demo-value {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--Text-Neutral-Neutral-900);
+      min-width: 80px;
+      text-align: center;
+    }
+    
+    .demo-label {
+      font-size: var(--Body-S-Size);
+      color: var(--Text-Neutral-Neutral-600);
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+  
+  <h1>Number Button</h1>
+  <p class="subtitle">Componente de incremento/decremento numérico com botões de ação.</p>
+  
+  <!-- Sizes Section -->
+  <section class="section">
+    <h2 class="section-title">Tamanhos</h2>
+    
+    <div class="component-row">
+      <div class="component-item">
+        <span class="component-label">LG (Large)</span>
+        <div class="demo-box">
+          <div class="number-button number-button--lg">
+            <button class="number-button__btn" aria-label="Diminuir">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13H5v-2h14v2z"/>
+              </svg>
+            </button>
+            <span class="number-button__value">000</span>
+            <button class="number-button__btn" aria-label="Aumentar">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="component-item">
+        <span class="component-label">MD (Medium)</span>
+        <div class="demo-box">
+          <div class="number-button number-button--md">
+            <button class="number-button__btn" aria-label="Diminuir">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13H5v-2h14v2z"/>
+              </svg>
+            </button>
+            <span class="number-button__value">000</span>
+            <button class="number-button__btn" aria-label="Aumentar">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="component-item">
+        <span class="component-label">SM (Small)</span>
+        <div class="demo-box">
+          <div class="number-button number-button--sm">
+            <button class="number-button__btn" aria-label="Diminuir">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13H5v-2h14v2z"/>
+              </svg>
+            </button>
+            <span class="number-button__value">000</span>
+            <button class="number-button__btn" aria-label="Aumentar">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="component-item">
+        <span class="component-label">XS (Extra Small)</span>
+        <div class="demo-box">
+          <div class="number-button number-button--xs">
+            <button class="number-button__btn" aria-label="Diminuir">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13H5v-2h14v2z"/>
+              </svg>
+            </button>
+            <span class="number-button__value">000</span>
+            <button class="number-button__btn" aria-label="Aumentar">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- States Section -->
+  <section class="section">
+    <h2 class="section-title">Estados</h2>
+    
+    <div class="component-row">
+      <div class="component-item">
+        <span class="component-label">Default</span>
+        <div class="demo-box">
+          <div class="number-button number-button--lg">
+            <button class="number-button__btn" aria-label="Diminuir">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13H5v-2h14v2z"/>
+              </svg>
+            </button>
+            <span class="number-button__value">005</span>
+            <button class="number-button__btn" aria-label="Aumentar">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="component-item">
+        <span class="component-label">Hover (passe o mouse)</span>
+        <div class="demo-box">
+          <div class="number-button number-button--lg">
+            <button class="number-button__btn" aria-label="Diminuir">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13H5v-2h14v2z"/>
+              </svg>
+            </button>
+            <span class="number-button__value">010</span>
+            <button class="number-button__btn" aria-label="Aumentar">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="component-item">
+        <span class="component-label">Disabled</span>
+        <div class="demo-box">
+          <div class="number-button number-button--lg number-button--disabled">
+            <button class="number-button__btn" disabled aria-label="Diminuir">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13H5v-2h14v2z"/>
+              </svg>
+            </button>
+            <span class="number-button__value">000</span>
+            <button class="number-button__btn" disabled aria-label="Aumentar">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Interactive Demo Section -->
+  <section class="section">
+    <h2 class="section-title">Demo Interativo</h2>
+    
+    <div class="interactive-demo">
+      <div class="number-button number-button--lg" id="interactive-number">
+        <button class="number-button__btn" id="btn-decrease" aria-label="Diminuir">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 13H5v-2h14v2z"/>
+          </svg>
+        </button>
+        <span class="number-button__value" id="number-value">001</span>
+        <button class="number-button__btn" id="btn-increase" aria-label="Aumentar">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+          </svg>
+        </button>
+      </div>
+      <span class="demo-label">Clique nos botões para testar</span>
+    </div>
+  </section>
+  
+  <!-- All Sizes Comparison -->
+  <section class="section">
+    <h2 class="section-title">Comparação de Tamanhos</h2>
+    
+    <div class="demo-box" style="flex-direction: column; gap: 24px; align-items: flex-start;">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <span style="width: 60px; color: var(--Text-Neutral-Neutral-500); font-size: 12px;">LG</span>
+        <div class="number-button number-button--lg">
+          <button class="number-button__btn" aria-label="Diminuir">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 13H5v-2h14v2z"/>
+            </svg>
+          </button>
+          <span class="number-button__value">123</span>
+          <button class="number-button__btn" aria-label="Aumentar">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <span style="width: 60px; color: var(--Text-Neutral-Neutral-500); font-size: 12px;">MD</span>
+        <div class="number-button number-button--md">
+          <button class="number-button__btn" aria-label="Diminuir">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 13H5v-2h14v2z"/>
+            </svg>
+          </button>
+          <span class="number-button__value">123</span>
+          <button class="number-button__btn" aria-label="Aumentar">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <span style="width: 60px; color: var(--Text-Neutral-Neutral-500); font-size: 12px;">SM</span>
+        <div class="number-button number-button--sm">
+          <button class="number-button__btn" aria-label="Diminuir">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 13H5v-2h14v2z"/>
+            </svg>
+          </button>
+          <span class="number-button__value">123</span>
+          <button class="number-button__btn" aria-label="Aumentar">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <span style="width: 60px; color: var(--Text-Neutral-Neutral-500); font-size: 12px;">XS</span>
+        <div class="number-button number-button--xs">
+          <button class="number-button__btn" aria-label="Diminuir">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 13H5v-2h14v2z"/>
+            </svg>
+          </button>
+          <span class="number-button__value">123</span>
+          <button class="number-button__btn" aria-label="Aumentar">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <script>
+    // Theme toggle
+    let isDarkMode = false;
+    
+    function toggleTheme() {
+      isDarkMode = !isDarkMode;
+      const themeLink = document.getElementById('theme-tokens');
+      const toggleBtn = document.querySelector('.theme-toggle');
+      
+      if (isDarkMode) {
+        themeLink.href = '../../dist/css/tokens-dark.css';
+        toggleBtn.textContent = '☀️ Light Mode';
+      } else {
+        themeLink.href = '../../dist/css/tokens-light.css';
+        toggleBtn.textContent = '🌙 Dark Mode';
+      }
+    }
+    
+    // Interactive demo
+    let currentValue = 1;
+    const minValue = 0;
+    const maxValue = 999;
+    
+    const valueDisplay = document.getElementById('number-value');
+    const btnDecrease = document.getElementById('btn-decrease');
+    const btnIncrease = document.getElementById('btn-increase');
+    
+    function updateDisplay() {
+      valueDisplay.textContent = String(currentValue).padStart(3, '0');
+      
+      // Update button states
+      btnDecrease.disabled = currentValue <= minValue;
+      btnIncrease.disabled = currentValue >= maxValue;
+    }
+    
+    btnDecrease.addEventListener('click', () => {
+      if (currentValue > minValue) {
+        currentValue--;
+        updateDisplay();
+      }
+    });
+    
+    btnIncrease.addEventListener('click', () => {
+      if (currentValue < maxValue) {
+        currentValue++;
+        updateDisplay();
+      }
+    });
+    
+    // Initialize
+    updateDisplay();
+  </script>
+</body>
+</html>

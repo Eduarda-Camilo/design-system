@@ -1,0 +1,22 @@
+// Gerado por scripts/generate-storybook.mjs.
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ComponentExample } from '../catalog';
+const meta = { title: 'Componentes/HolographicGradients', tags: ['autodocs'], argTypes: {"static":{"description":"Sem animação: fica na primeira cena (também é o que acontece com prefers-reduced-motion).","table":{"type":{"summary":"boolean | undefined"},"category":"Opcionais"}},"duration":{"description":"Duração em segundos de um ciclo completo das 4 cenas. Padrão 9,2 (protótipo do Figma: 0,8s parada + 1,5s de dissolve por cena).","table":{"type":{"summary":"number | undefined"},"category":"Opcionais"}},"size":{"description":"Tamanho do quadro do Figma em que as manchas foram desenhadas (a composição muda): `desktop` 1920×1080, `notebook` 1440×1024, `tablet` 1280×800, `mobile` 375×812, `mobile-360` 360×640. Tudo escala com a largura.","table":{"type":{"summary":"\"desktop\" | \"notebook\" | \"tablet\" | \"mobile\" | \"mobile-360\" | undefined"},"category":"Opcionais"}},"blur":{"description":"Desfoque das manchas em px no desenho do quadro (Figma: layer blur 500 = CSS 250 no Desktop; 359,6 no Notebook/Tablet; 210,3 no Mobile). Padrão: o do Figma para o tamanho. Escala com a largura.","table":{"type":{"summary":"number | undefined"},"category":"Opcionais"}},"intensity":{"description":"`default`: Overlay 300 (componente do Figma); `soft`: Overlay 100 (instância da Capa 6220:377).","table":{"type":{"summary":"\"default\" | \"soft\" | undefined"},"category":"Opcionais"}}}, render: (args) => <ComponentExample name="HolographicGradients" overrides={args} /> } satisfies Meta;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Default_light: Story = { args: {}, globals: { theme: 'light' } };
+export const size_desktop_light: Story = { args: {"size":"desktop"}, globals: { theme: 'light' } };
+export const size_notebook_light: Story = { args: {"size":"notebook"}, globals: { theme: 'light' } };
+export const size_tablet_light: Story = { args: {"size":"tablet"}, globals: { theme: 'light' } };
+export const size_mobile_light: Story = { args: {"size":"mobile"}, globals: { theme: 'light' } };
+export const size_mobile_360_light: Story = { args: {"size":"mobile-360"}, globals: { theme: 'light' } };
+export const Hover_light: Story = { globals: { theme: 'light' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) { const { userEvent } = await import('storybook/test'); await userEvent.hover(target); }; } };
+export const Focus_light: Story = { globals: { theme: 'light' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) target.focus(); } };
+export const Default_dark: Story = { args: {}, globals: { theme: 'dark' } };
+export const size_desktop_dark: Story = { args: {"size":"desktop"}, globals: { theme: 'dark' } };
+export const size_notebook_dark: Story = { args: {"size":"notebook"}, globals: { theme: 'dark' } };
+export const size_tablet_dark: Story = { args: {"size":"tablet"}, globals: { theme: 'dark' } };
+export const size_mobile_dark: Story = { args: {"size":"mobile"}, globals: { theme: 'dark' } };
+export const size_mobile_360_dark: Story = { args: {"size":"mobile-360"}, globals: { theme: 'dark' } };
+export const Hover_dark: Story = { globals: { theme: 'dark' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) { const { userEvent } = await import('storybook/test'); await userEvent.hover(target); }; } };
+export const Focus_dark: Story = { globals: { theme: 'dark' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) target.focus(); } };

@@ -1,0 +1,16 @@
+// Gerado por scripts/generate-storybook.mjs.
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ComponentExample } from '../catalog';
+const meta = { title: 'Componentes/Snackbar', tags: ['autodocs'], argTypes: {"state":{"description":"Figma: State.","table":{"type":{"summary":"SnackbarState | undefined"},"category":"Opcionais"}},"size":{"description":"Figma: Size = Desktop | Mobile.","table":{"type":{"summary":"\"desktop\" | \"mobile\" | undefined"},"category":"Opcionais"}},"title":{"description":"","table":{"type":{"summary":"ReactNode"},"category":"Obrigatórias"}},"description":{"description":"","table":{"type":{"summary":"ReactNode"},"category":"Opcionais"}},"actionLabel":{"description":"","table":{"type":{"summary":"ReactNode"},"category":"Opcionais"}},"onAction":{"description":"","table":{"type":{"summary":"(() => void) | undefined"},"category":"Opcionais"}},"onClose":{"description":"","table":{"type":{"summary":"(() => void) | undefined"},"category":"Opcionais"}},"closeLabel":{"description":"","table":{"type":{"summary":"string | undefined"},"category":"Opcionais"}},"autoHideMs":{"description":"Fecha sozinho (chama onClose) após N ms. Sem valor, fica até o usuário fechar.","table":{"type":{"summary":"number | undefined"},"category":"Opcionais"}},"icon":{"description":"","table":{"type":{"summary":"IconSlot | undefined"},"category":"Opcionais"}}}, render: (args) => <ComponentExample name="Snackbar" overrides={args} /> } satisfies Meta;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Default_light: Story = { args: {}, globals: { theme: 'light' } };
+export const size_desktop_light: Story = { args: {"size":"desktop"}, globals: { theme: 'light' } };
+export const size_mobile_light: Story = { args: {"size":"mobile"}, globals: { theme: 'light' } };
+export const Hover_light: Story = { globals: { theme: 'light' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) { const { userEvent } = await import('storybook/test'); await userEvent.hover(target); }; } };
+export const Focus_light: Story = { globals: { theme: 'light' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) target.focus(); } };
+export const Default_dark: Story = { args: {}, globals: { theme: 'dark' } };
+export const size_desktop_dark: Story = { args: {"size":"desktop"}, globals: { theme: 'dark' } };
+export const size_mobile_dark: Story = { args: {"size":"mobile"}, globals: { theme: 'dark' } };
+export const Hover_dark: Story = { globals: { theme: 'dark' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) { const { userEvent } = await import('storybook/test'); await userEvent.hover(target); }; } };
+export const Focus_dark: Story = { globals: { theme: 'dark' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) target.focus(); } };

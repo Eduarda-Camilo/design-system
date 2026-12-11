@@ -1,0 +1,11 @@
+/* Fonte Open Sans autohospedada (sem depender do Google Fonts). Pesos usados pelo DS: 400, 600, 700. */
+@import "@fontsource/open-sans/latin-400.css";
+@import "@fontsource/open-sans/latin-600.css";
+@import "@fontsource/open-sans/latin-700.css";
+
+/* Tokens gerados pelo Style Dictionary (npm run build:tokens). Light é o padrão; Dark via [data-theme="dark"]. */
+@import "../../dist/css/primitives.css";
+@import "../../dist/css/tokens-light.css";
+@import "../../dist/css/tokens-dark.css";
+@import "../../dist/css/size.css";
+@import "../../dist/css/typography.css";

@@ -1,0 +1,177 @@
+/* Holographic Gradients — Figma 843:11521 (variantes Home Gradient 1–4 × Desktop 1920×1080, Notebook 1440×1024, Tablet 1280×800, Mobile 375×812 e 360×640;
+   instância da Capa 6220:377). Fundo Neutral 50 e 6 manchas por cena (3 Secondary Overlay e 3 Primary Overlay) com layer blur (500 = CSS 250 no Desktop;
+   359,6 no Notebook/Tablet nas cenas 1–3; 210,3 no Mobile), cada uma na posição e rotação do Figma (coordenadas do quadro; rotação em torno do canto
+   superior esquerdo). O protótipo do Figma faz CHANGE_TO com DISSOLVE de 1,5s (ease-in) após 0,8s, em laço 1→2→3→4→1: aqui são 4 cenas em fusão
+   cruzada (ciclo de 9,2s). Medidas escalam com a largura (--u = largura / largura do quadro do Figma). GERADO a partir das medidas do Figma. */
+.holo { --u: calc(100cqw / 1920); --holo-duration: 9.2s; --holo-fill-sec: var(--Background-Secondary-Overlay-Secondary-Overlay-300); --holo-fill-pri: var(--Background-Primary-Overlay-Primary-Overlay-300);
+  container-type: inline-size; position: relative; overflow: hidden; isolation: isolate; background: var(--Background-Neutral-Neutral-50); }
+.holo--notebook { --u: calc(100cqw / 1440); }
+.holo--tablet { --u: calc(100cqw / 1280); }
+.holo--mobile { --u: calc(100cqw / 375); }
+.holo--mobile-360 { --u: calc(100cqw / 360); }
+/* intensidade da Capa (instância com Overlay 100) */
+.holo--soft { --holo-fill-sec: var(--Background-Secondary-Overlay-Secondary-Overlay-100); --holo-fill-pri: var(--Background-Primary-Overlay-Primary-Overlay-100); }
+.holo__scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; animation: holo-scene var(--holo-duration) linear infinite; }
+.holo__scene--1 { opacity: 1; animation-delay: calc(var(--holo-duration) * -0.163); }
+.holo__scene--2 { animation-delay: calc(var(--holo-duration) * -0.913); }
+.holo__scene--3 { animation-delay: calc(var(--holo-duration) * -0.663); }
+.holo__scene--4 { animation-delay: calc(var(--holo-duration) * -0.413); }
+.holo__blob { position: absolute; transform-origin: 0 0; border-radius: 50%; filter: blur(calc(var(--u) * var(--holo-blur, var(--holo-b, 250)))); background: var(--holo-fill-sec); }
+.holo__blob--4, .holo__blob--5, .holo__blob--6 { background: var(--holo-fill-pri); }
+/* desktop */
+.holo .holo__scene--1 { --holo-b: 250; }
+.holo .holo__scene--1 .holo__blob--1 { left: calc(var(--u) * 870.5); top: calc(var(--u) * -368.3); width: calc(var(--u) * 952); height: calc(var(--u) * 812.4); transform: rotate(5.62deg); }
+.holo .holo__scene--1 .holo__blob--2 { left: calc(var(--u) * 953.2); top: calc(var(--u) * 455.6); width: calc(var(--u) * 1401.3); height: calc(var(--u) * 1196.4); transform: rotate(5.62deg); }
+.holo .holo__scene--1 .holo__blob--3 { left: calc(var(--u) * 406.9); top: calc(var(--u) * 422.1); width: calc(var(--u) * 1134); height: calc(var(--u) * 1019); transform: rotate(5.62deg); }
+.holo .holo__scene--1 .holo__blob--4 { left: calc(var(--u) * -172.9); top: calc(var(--u) * -282.1); width: calc(var(--u) * 914); height: calc(var(--u) * 992); transform: rotate(5.62deg); }
+.holo .holo__scene--1 .holo__blob--5 { left: calc(var(--u) * 1154); top: calc(var(--u) * 814.9); width: calc(var(--u) * 1161.3); height: calc(var(--u) * 1260); transform: rotate(-54.38deg); }
+.holo .holo__scene--1 .holo__blob--6 { left: calc(var(--u) * -370.6); top: calc(var(--u) * 770.2); width: calc(var(--u) * 949.3); height: calc(var(--u) * 853.2); transform: rotate(5.62deg); }
+.holo .holo__scene--2 { --holo-b: 250; }
+.holo .holo__scene--2 .holo__blob--1 { left: calc(var(--u) * 408.4); top: calc(var(--u) * -0.3); width: calc(var(--u) * 952); height: calc(var(--u) * 812.4); transform: rotate(-26.33deg); }
+.holo .holo__scene--2 .holo__blob--2 { left: calc(var(--u) * 928); top: calc(var(--u) * 484.8); width: calc(var(--u) * 1401.3); height: calc(var(--u) * 1196.4); transform: rotate(0deg); }
+.holo .holo__scene--2 .holo__blob--3 { left: calc(var(--u) * 433.3); top: calc(var(--u) * 915.7); width: calc(var(--u) * 1134); height: calc(var(--u) * 1019); transform: rotate(-26.33deg); }
+.holo .holo__scene--2 .holo__blob--4 { left: calc(var(--u) * -514); top: calc(var(--u) * 314.5); width: calc(var(--u) * 914); height: calc(var(--u) * 992); transform: rotate(-26.33deg); }
+.holo .holo__scene--2 .holo__blob--5 { left: calc(var(--u) * 1275.1); top: calc(var(--u) * 853.6); width: calc(var(--u) * 1161.3); height: calc(var(--u) * 1260); transform: rotate(-86.33deg); }
+.holo .holo__scene--2 .holo__blob--6 { left: calc(var(--u) * -358.7); top: calc(var(--u) * 927.6); width: calc(var(--u) * 949.3); height: calc(var(--u) * 853.2); transform: rotate(0deg); }
+.holo .holo__scene--3 { --holo-b: 250; }
+.holo .holo__scene--3 .holo__blob--1 { left: calc(var(--u) * -66); top: calc(var(--u) * 600.9); width: calc(var(--u) * 952); height: calc(var(--u) * 812.4); transform: rotate(-61.66deg); }
+.holo .holo__scene--3 .holo__blob--2 { left: calc(var(--u) * 928); top: calc(var(--u) * 484.8); width: calc(var(--u) * 1401.3); height: calc(var(--u) * 1196.4); transform: rotate(0deg); }
+.holo .holo__scene--3 .holo__blob--3 { left: calc(var(--u) * 677); top: calc(var(--u) * 1414.1); width: calc(var(--u) * 1134); height: calc(var(--u) * 1019); transform: rotate(-61.66deg); }
+.holo .holo__scene--3 .holo__blob--4 { left: calc(var(--u) * -265); top: calc(var(--u) * 416); width: calc(var(--u) * 914); height: calc(var(--u) * 992); transform: rotate(0deg); }
+.holo .holo__scene--3 .holo__blob--5 { left: calc(var(--u) * 1327.9); top: calc(var(--u) * 876.6); width: calc(var(--u) * 1161.3); height: calc(var(--u) * 1260); transform: rotate(-121.66deg); }
+.holo .holo__scene--3 .holo__blob--6 { left: calc(var(--u) * -358.7); top: calc(var(--u) * 927.6); width: calc(var(--u) * 949.3); height: calc(var(--u) * 853.2); transform: rotate(0deg); }
+.holo .holo__scene--4 { --holo-b: 250; }
+.holo .holo__scene--4 .holo__blob--1 { left: calc(var(--u) * 464.6); top: calc(var(--u) * 1284); width: calc(var(--u) * 952); height: calc(var(--u) * 812.4); transform: rotate(-119.36deg); }
+.holo .holo__scene--4 .holo__blob--2 { left: calc(var(--u) * 1012.7); top: calc(var(--u) * 492); width: calc(var(--u) * 1401.3); height: calc(var(--u) * 1196.4); transform: rotate(-26.9deg); }
+.holo .holo__scene--4 .holo__blob--3 { left: calc(var(--u) * 1378); top: calc(var(--u) * 1210.8); width: calc(var(--u) * 1134); height: calc(var(--u) * 1019); transform: rotate(-119.36deg); }
+.holo .holo__scene--4 .holo__blob--4 { left: calc(var(--u) * 894.8); top: calc(var(--u) * 1696); width: calc(var(--u) * 914); height: calc(var(--u) * 992); transform: rotate(-119.36deg); }
+.holo .holo__scene--4 .holo__blob--5 { left: calc(var(--u) * 1271.5); top: calc(var(--u) * 373.4); width: calc(var(--u) * 1161.3); height: calc(var(--u) * 1260); transform: rotate(-179.36deg); }
+.holo .holo__scene--4 .holo__blob--6 { left: calc(var(--u) * 65.6); top: calc(var(--u) * 1469); width: calc(var(--u) * 949.3); height: calc(var(--u) * 853.2); transform: rotate(-26.9deg); }
+/* notebook */
+.holo--notebook .holo__scene--1 { --holo-b: 179.81; }
+.holo--notebook .holo__scene--1 .holo__blob--1 { left: calc(var(--u) * 570.2); top: calc(var(--u) * -211.6); width: calc(var(--u) * 684.7); height: calc(var(--u) * 664.8); transform: rotate(0deg); }
+.holo--notebook .holo__scene--1 .holo__blob--2 { left: calc(var(--u) * 687.4); top: calc(var(--u) * 452.7); width: calc(var(--u) * 1007.9); height: calc(var(--u) * 979); transform: rotate(0deg); }
+.holo--notebook .holo__scene--1 .holo__blob--3 { left: calc(var(--u) * 294); top: calc(var(--u) * 469.2); width: calc(var(--u) * 815.6); height: calc(var(--u) * 833.9); transform: rotate(0deg); }
+.holo--notebook .holo__scene--1 .holo__blob--4 { left: calc(var(--u) * -170.6); top: calc(var(--u) * -57.8); width: calc(var(--u) * 657.4); height: calc(var(--u) * 811.8); transform: rotate(0deg); }
+.holo--notebook .holo__scene--1 .holo__blob--5 { left: calc(var(--u) * 856.4); top: calc(var(--u) * 729.2); width: calc(var(--u) * 922.9); height: calc(var(--u) * 939); transform: rotate(-63.1deg); }
+.holo--notebook .holo__scene--1 .holo__blob--6 { left: calc(var(--u) * -238); top: calc(var(--u) * 815); width: calc(var(--u) * 682.8); height: calc(var(--u) * 698.2); transform: rotate(0deg); }
+.holo--notebook .holo__scene--2 { --holo-b: 179.81; }
+.holo--notebook .holo__scene--2 .holo__blob--1 { left: calc(var(--u) * 309.5); top: calc(var(--u) * -2); width: calc(var(--u) * 698.9); height: calc(var(--u) * 654); transform: rotate(-24.85deg); }
+.holo--notebook .holo__scene--2 .holo__blob--2 { left: calc(var(--u) * 638.2); top: calc(var(--u) * 563); width: calc(var(--u) * 1028.8); height: calc(var(--u) * 963.1); transform: rotate(-24.85deg); }
+.holo--notebook .holo__scene--2 .holo__blob--3 { left: calc(var(--u) * 279.3); top: calc(var(--u) * 747.1); width: calc(var(--u) * 832.5); height: calc(var(--u) * 820.3); transform: rotate(-24.85deg); }
+.holo--notebook .holo__scene--2 .holo__blob--4 { left: calc(var(--u) * -325.7); top: calc(var(--u) * 458.3); width: calc(var(--u) * 671); height: calc(var(--u) * 798.5); transform: rotate(-24.85deg); }
+.holo--notebook .holo__scene--2 .holo__blob--5 { left: calc(var(--u) * 886.4); top: calc(var(--u) * 746.6); width: calc(var(--u) * 948.3); height: calc(var(--u) * 908.7); transform: rotate(-83.09deg); }
+.holo--notebook .holo__scene--2 .holo__blob--6 { left: calc(var(--u) * -98.8); top: calc(var(--u) * 1295.6); width: calc(var(--u) * 696.9); height: calc(var(--u) * 686.8); transform: rotate(-24.85deg); }
+.holo--notebook .holo__scene--3 { --holo-b: 179.81; }
+.holo--notebook .holo__scene--3 .holo__blob--1 { left: calc(var(--u) * -30.2); top: calc(var(--u) * 391); width: calc(var(--u) * 744.9); height: calc(var(--u) * 615.8); transform: rotate(-55.67deg); }
+.holo--notebook .holo__scene--3 .holo__blob--2 { left: calc(var(--u) * 502.8); top: calc(var(--u) * 693.2); width: calc(var(--u) * 1096.5); height: calc(var(--u) * 906.9); transform: rotate(-55.67deg); }
+.holo--notebook .holo__scene--3 .holo__blob--3 { left: calc(var(--u) * 272.9); top: calc(var(--u) * 1056.8); width: calc(var(--u) * 887.4); height: calc(var(--u) * 772.5); transform: rotate(-55.67deg); }
+.holo--notebook .holo__scene--3 .holo__blob--4 { left: calc(var(--u) * -377.9); top: calc(var(--u) * 1151); width: calc(var(--u) * 715.2); height: calc(var(--u) * 752); transform: rotate(-55.67deg); }
+.holo--notebook .holo__scene--3 .holo__blob--5 { left: calc(var(--u) * 798.5); top: calc(var(--u) * 711); width: calc(var(--u) * 934.8); height: calc(var(--u) * 925); transform: rotate(-109.69deg); }
+.holo--notebook .holo__scene--3 .holo__blob--6 { left: calc(var(--u) * 186.6); top: calc(var(--u) * 1747); width: calc(var(--u) * 742.9); height: calc(var(--u) * 646.8); transform: rotate(-55.67deg); }
+.holo--notebook .holo__scene--4 { --holo-b: 250; }
+.holo--notebook .holo__scene--4 .holo__blob--1 { left: calc(var(--u) * 348.4); top: calc(var(--u) * 1217.5); width: calc(var(--u) * 861.1); height: calc(var(--u) * 651.6); transform: rotate(-113.99deg); }
+.holo--notebook .holo__scene--4 .holo__blob--2 { left: calc(var(--u) * 759.5); top: calc(var(--u) * 466.5); width: calc(var(--u) * 1113.5); height: calc(var(--u) * 1090); transform: rotate(-32.68deg); }
+.holo--notebook .holo__scene--4 .holo__blob--3 { left: calc(var(--u) * 1033.5); top: calc(var(--u) * 1148); width: calc(var(--u) * 1025.7); height: calc(var(--u) * 817.4); transform: rotate(-113.99deg); }
+.holo--notebook .holo__scene--4 .holo__blob--4 { left: calc(var(--u) * 671.1); top: calc(var(--u) * 1608.1); width: calc(var(--u) * 826.7); height: calc(var(--u) * 795.7); transform: rotate(-113.99deg); }
+.holo--notebook .holo__scene--4 .holo__blob--5 { left: calc(var(--u) * 953.6); top: calc(var(--u) * 354.1); width: calc(var(--u) * 871); height: calc(var(--u) * 1194.6); transform: rotate(-179.19deg); }
+.holo--notebook .holo__scene--4 .holo__blob--6 { left: calc(var(--u) * 49.2); top: calc(var(--u) * 1392.8); width: calc(var(--u) * 754.3); height: calc(var(--u) * 777.4); transform: rotate(-32.68deg); }
+/* tablet */
+.holo--tablet .holo__scene--1 { --holo-b: 179.81; }
+.holo--tablet .holo__scene--1 .holo__blob--1 { left: calc(var(--u) * 459.2); top: calc(var(--u) * -203); width: calc(var(--u) * 684.7); height: calc(var(--u) * 584.3); transform: rotate(0deg); }
+.holo--tablet .holo__scene--1 .holo__blob--2 { left: calc(var(--u) * 576.4); top: calc(var(--u) * 380.9); width: calc(var(--u) * 1007.9); height: calc(var(--u) * 860.5); transform: rotate(0deg); }
+.holo--tablet .holo__scene--1 .holo__blob--3 { left: calc(var(--u) * 183); top: calc(var(--u) * 395.4); width: calc(var(--u) * 815.6); height: calc(var(--u) * 732.9); transform: rotate(0deg); }
+.holo--tablet .holo__scene--1 .holo__blob--4 { left: calc(var(--u) * -281.6); top: calc(var(--u) * -67.8); width: calc(var(--u) * 657.4); height: calc(var(--u) * 713.5); transform: rotate(0deg); }
+.holo--tablet .holo__scene--1 .holo__blob--5 { left: calc(var(--u) * 745.4); top: calc(var(--u) * 623.9); width: calc(var(--u) * 835.3); height: calc(var(--u) * 906.2); transform: rotate(-60deg); }
+.holo--tablet .holo__scene--1 .holo__blob--6 { left: calc(var(--u) * -349); top: calc(var(--u) * 699.4); width: calc(var(--u) * 682.8); height: calc(var(--u) * 613.6); transform: rotate(0deg); }
+.holo--tablet .holo__scene--2 { --holo-b: 179.81; }
+.holo--tablet .holo__scene--2 .holo__blob--1 { left: calc(var(--u) * 106.4); top: calc(var(--u) * 96.7); width: calc(var(--u) * 684.7); height: calc(var(--u) * 584.3); transform: rotate(-32.35deg); }
+.holo--tablet .holo__scene--2 .holo__blob--2 { left: calc(var(--u) * 517.9); top: calc(var(--u) * 527.2); width: calc(var(--u) * 1007.9); height: calc(var(--u) * 860.5); transform: rotate(-32.35deg); }
+.holo--tablet .holo__scene--2 .holo__blob--3 { left: calc(var(--u) * 193.3); top: calc(var(--u) * 750); width: calc(var(--u) * 815.6); height: calc(var(--u) * 732.9); transform: rotate(-32.35deg); }
+.holo--tablet .holo__scene--2 .holo__blob--4 { left: calc(var(--u) * -447.1); top: calc(var(--u) * 607.3); width: calc(var(--u) * 657.4); height: calc(var(--u) * 713.5); transform: rotate(-32.35deg); }
+.holo--tablet .holo__scene--2 .holo__blob--5 { left: calc(var(--u) * 790.7); top: calc(var(--u) * 642.1); width: calc(var(--u) * 835.3); height: calc(var(--u) * 906.2); transform: rotate(-92.35deg); }
+.holo--tablet .holo__scene--2 .holo__blob--6 { left: calc(var(--u) * -93.5); top: calc(var(--u) * 1291.4); width: calc(var(--u) * 682.8); height: calc(var(--u) * 613.6); transform: rotate(-32.35deg); }
+.holo--tablet .holo__scene--3 { --holo-b: 179.81; }
+.holo--tablet .holo__scene--3 .holo__blob--1 { left: calc(var(--u) * -88.5); top: calc(var(--u) * 590.1); width: calc(var(--u) * 684.7); height: calc(var(--u) * 584.3); transform: rotate(-73.06deg); }
+.holo--tablet .holo__scene--3 .holo__blob--2 { left: calc(var(--u) * 504.2); top: calc(var(--u) * 648.1); width: calc(var(--u) * 1007.9); height: calc(var(--u) * 860.5); transform: rotate(-73.06deg); }
+.holo--tablet .holo__scene--3 .holo__blob--3 { left: calc(var(--u) * 403.5); top: calc(var(--u) * 1028.7); width: calc(var(--u) * 815.6); height: calc(var(--u) * 732.9); transform: rotate(-73.06deg); }
+.holo--tablet .holo__scene--3 .holo__blob--4 { left: calc(var(--u) * -175); top: calc(var(--u) * 1338.1); width: calc(var(--u) * 657.4); height: calc(var(--u) * 713.5); transform: rotate(-73.06deg); }
+.holo--tablet .holo__scene--3 .holo__blob--5 { left: calc(var(--u) * 786); top: calc(var(--u) * 557.3); width: calc(var(--u) * 835.3); height: calc(var(--u) * 906.2); transform: rotate(-133.06deg); }
+.holo--tablet .holo__scene--3 .holo__blob--6 { left: calc(var(--u) * 539.2); top: calc(var(--u) * 1626.2); width: calc(var(--u) * 682.8); height: calc(var(--u) * 613.6); transform: rotate(-73.06deg); }
+.holo--tablet .holo__scene--4 { --holo-b: 250; }
+.holo--tablet .holo__scene--4 .holo__blob--1 { left: calc(var(--u) * 309.7); top: calc(var(--u) * 951.1); width: calc(var(--u) * 688.9); height: calc(var(--u) * 556.7); transform: rotate(-116.85deg); }
+.holo--tablet .holo__scene--4 .holo__blob--2 { left: calc(var(--u) * 675.1); top: calc(var(--u) * 364.4); width: calc(var(--u) * 956.4); height: calc(var(--u) * 868.8); transform: rotate(-29.41deg); }
+.holo--tablet .holo__scene--4 .holo__blob--3 { left: calc(var(--u) * 918.7); top: calc(var(--u) * 896.9); width: calc(var(--u) * 820.6); height: calc(var(--u) * 698.2); transform: rotate(-116.85deg); }
+.holo--tablet .holo__scene--4 .holo__blob--4 { left: calc(var(--u) * 596.5); top: calc(var(--u) * 1256.3); width: calc(var(--u) * 661.4); height: calc(var(--u) * 679.7); transform: rotate(-116.85deg); }
+.holo--tablet .holo__scene--4 .holo__blob--5 { left: calc(var(--u) * 847.7); top: calc(var(--u) * 276.6); width: calc(var(--u) * 774.2); height: calc(var(--u) * 933.3); transform: rotate(-179.29deg); }
+.holo--tablet .holo__scene--4 .holo__blob--6 { left: calc(var(--u) * 43.7); top: calc(var(--u) * 1088.2); width: calc(var(--u) * 647.9); height: calc(var(--u) * 619.6); transform: rotate(-29.41deg); }
+/* mobile */
+.holo--mobile .holo__scene--1 { --holo-b: 105.17; }
+.holo--mobile .holo__scene--1 .holo__blob--1 { left: calc(var(--u) * 607.7); top: calc(var(--u) * 73.2); width: calc(var(--u) * 508.1); height: calc(var(--u) * 341.8); transform: rotate(90deg); }
+.holo--mobile .holo__scene--1 .holo__blob--2 { left: calc(var(--u) * 266.2); top: calc(var(--u) * 160.2); width: calc(var(--u) * 747.9); height: calc(var(--u) * 503.3); transform: rotate(90deg); }
+.holo--mobile .holo__scene--1 .holo__blob--3 { left: calc(var(--u) * 257.7); top: calc(var(--u) * -131.7); width: calc(var(--u) * 605.3); height: calc(var(--u) * 428.7); transform: rotate(90deg); }
+.holo--mobile .holo__scene--1 .holo__blob--4 { left: calc(var(--u) * 528.6); top: calc(var(--u) * -476.5); width: calc(var(--u) * 487.8); height: calc(var(--u) * 417.3); transform: rotate(90deg); }
+.holo--mobile .holo__scene--1 .holo__blob--5 { left: calc(var(--u) * 124); top: calc(var(--u) * 285.6); width: calc(var(--u) * 524.5); height: calc(var(--u) * 639.9); transform: rotate(36.22deg); }
+.holo--mobile .holo__scene--1 .holo__blob--6 { left: calc(var(--u) * 79.9); top: calc(var(--u) * -526.5); width: calc(var(--u) * 506.7); height: calc(var(--u) * 358.9); transform: rotate(90deg); }
+.holo--mobile .holo__scene--2 { --holo-b: 105.17; }
+.holo--mobile .holo__scene--2 .holo__blob--1 { left: calc(var(--u) * 86.9); top: calc(var(--u) * -283); width: calc(var(--u) * 408.6); height: calc(var(--u) * 428.1); transform: rotate(18.78deg); }
+.holo--mobile .holo__scene--2 .holo__blob--2 { left: calc(var(--u) * 64.7); top: calc(var(--u) * 158.1); width: calc(var(--u) * 601.4); height: calc(var(--u) * 630.4); transform: rotate(18.78deg); }
+.holo--mobile .holo__scene--2 .holo__blob--3 { left: calc(var(--u) * -159.8); top: calc(var(--u) * 92.9); width: calc(var(--u) * 486.7); height: calc(var(--u) * 536.9); transform: rotate(18.78deg); }
+.holo--mobile .holo__scene--2 .holo__blob--4 { left: calc(var(--u) * -352.1); top: calc(var(--u) * -328.3); width: calc(var(--u) * 392.3); height: calc(var(--u) * 522.7); transform: rotate(18.78deg); }
+.holo--mobile .holo__scene--2 .holo__blob--5 { left: calc(var(--u) * 123.4); top: calc(var(--u) * 364.8); width: calc(var(--u) * 558.1); height: calc(var(--u) * 605.5); transform: rotate(-51.76deg); }
+.holo--mobile .holo__scene--2 .holo__blob--6 { left: calc(var(--u) * -506.3); top: calc(var(--u) * 208.6); width: calc(var(--u) * 407.4); height: calc(var(--u) * 449.6); transform: rotate(18.78deg); }
+.holo--mobile .holo__scene--3 { --holo-b: 105.17; }
+.holo--mobile .holo__scene--3 .holo__blob--1 { left: calc(var(--u) * -211.5); top: calc(var(--u) * -166.4); width: calc(var(--u) * 408.6); height: calc(var(--u) * 428.1); transform: rotate(-18.78deg); }
+.holo--mobile .holo__scene--3 .holo__blob--2 { left: calc(var(--u) * -56.8); top: calc(var(--u) * 229.6); width: calc(var(--u) * 601.4); height: calc(var(--u) * 630.4); transform: rotate(-18.78deg); }
+.holo--mobile .holo__scene--3 .holo__blob--3 { left: calc(var(--u) * -276.9); top: calc(var(--u) * 315.6); width: calc(var(--u) * 486.7); height: calc(var(--u) * 536.9); transform: rotate(-18.78deg); }
+.holo--mobile .holo__scene--3 .holo__blob--4 { left: calc(var(--u) * -609.5); top: calc(var(--u) * 72.8); width: calc(var(--u) * 392.3); height: calc(var(--u) * 522.7); transform: rotate(-18.78deg); }
+.holo--mobile .holo__scene--3 .holo__blob--5 { left: calc(var(--u) * 75.4); top: calc(var(--u) * 371.4); width: calc(var(--u) * 611.9); height: calc(var(--u) * 540.8); transform: rotate(-78.07deg); }
+.holo--mobile .holo__scene--3 .holo__blob--6 { left: calc(var(--u) * -531.5); top: calc(var(--u) * 635.6); width: calc(var(--u) * 407.4); height: calc(var(--u) * 449.6); transform: rotate(-18.78deg); }
+.holo--mobile .holo__scene--4 { --holo-b: 105.17; }
+.holo--mobile .holo__scene--4 .holo__blob--1 { left: calc(var(--u) * -333.6); top: calc(var(--u) * 615); width: calc(var(--u) * 507.7); height: calc(var(--u) * 342.2); transform: rotate(-92.81deg); }
+.holo--mobile .holo__scene--4 .holo__blob--2 { left: calc(var(--u) * 3); top: calc(var(--u) * 501.3); width: calc(var(--u) * 747.4); height: calc(var(--u) * 503.9); transform: rotate(-92.81deg); }
+.holo--mobile .holo__scene--4 .holo__blob--3 { left: calc(var(--u) * 25.7); top: calc(var(--u) * 792); width: calc(var(--u) * 604.8); height: calc(var(--u) * 429.2); transform: rotate(-92.81deg); }
+.holo--mobile .holo__scene--4 .holo__blob--4 { left: calc(var(--u) * -227.8); top: calc(var(--u) * 1157.5); width: calc(var(--u) * 487.5); height: calc(var(--u) * 417.8); transform: rotate(-92.81deg); }
+.holo--mobile .holo__scene--4 .holo__blob--5 { left: calc(var(--u) * 138.7); top: calc(var(--u) * 364.9); width: calc(var(--u) * 517.2); height: calc(var(--u) * 646.8); transform: rotate(-147.75deg); }
+.holo--mobile .holo__scene--4 .holo__blob--6 { left: calc(var(--u) * 222.5); top: calc(var(--u) * 1172); width: calc(var(--u) * 506.3); height: calc(var(--u) * 359.3); transform: rotate(-92.81deg); }
+/* mobile-360 */
+.holo--mobile-360 .holo__scene--1 { --holo-b: 105.17; }
+.holo--mobile-360 .holo__scene--1 .holo__blob--1 { left: calc(var(--u) * 583.4); top: calc(var(--u) * 57.7); width: calc(var(--u) * 400.5); height: calc(var(--u) * 328.1); transform: rotate(90deg); }
+.holo--mobile-360 .holo__scene--1 .holo__blob--2 { left: calc(var(--u) * 255.6); top: calc(var(--u) * 126.3); width: calc(var(--u) * 589.5); height: calc(var(--u) * 483.2); transform: rotate(90deg); }
+.holo--mobile-360 .holo__scene--1 .holo__blob--3 { left: calc(var(--u) * 247.4); top: calc(var(--u) * -103.8); width: calc(var(--u) * 477); height: calc(var(--u) * 411.5); transform: rotate(90deg); }
+.holo--mobile-360 .holo__scene--1 .holo__blob--4 { left: calc(var(--u) * 507.5); top: calc(var(--u) * -375.6); width: calc(var(--u) * 384.5); height: calc(var(--u) * 400.6); transform: rotate(90deg); }
+.holo--mobile-360 .holo__scene--1 .holo__blob--5 { left: calc(var(--u) * 119.1); top: calc(var(--u) * 225.1); width: calc(var(--u) * 474); height: calc(var(--u) * 524.8); transform: rotate(31.02deg); }
+.holo--mobile-360 .holo__scene--1 .holo__blob--6 { left: calc(var(--u) * 76.7); top: calc(var(--u) * -415); width: calc(var(--u) * 399.4); height: calc(var(--u) * 344.6); transform: rotate(90deg); }
+.holo--mobile-360 .holo__scene--2 { --holo-b: 105.17; }
+.holo--mobile-360 .holo__scene--2 .holo__blob--1 { left: calc(var(--u) * 86.9); top: calc(var(--u) * -223); width: calc(var(--u) * 400.5); height: calc(var(--u) * 341.8); transform: rotate(15deg); }
+.holo--mobile-360 .holo__scene--2 .holo__blob--2 { left: calc(var(--u) * 64.7); top: calc(var(--u) * 124.6); width: calc(var(--u) * 589.5); height: calc(var(--u) * 503.3); transform: rotate(15deg); }
+.holo--mobile-360 .holo__scene--2 .holo__blob--3 { left: calc(var(--u) * -159.8); top: calc(var(--u) * 73.2); width: calc(var(--u) * 477); height: calc(var(--u) * 428.7); transform: rotate(15deg); }
+.holo--mobile-360 .holo__scene--2 .holo__blob--4 { left: calc(var(--u) * -352.1); top: calc(var(--u) * -258.8); width: calc(var(--u) * 384.5); height: calc(var(--u) * 417.3); transform: rotate(15deg); }
+.holo--mobile-360 .holo__scene--2 .holo__blob--5 { left: calc(var(--u) * 123.4); top: calc(var(--u) * 287.5); width: calc(var(--u) * 488.5); height: calc(var(--u) * 530.1); transform: rotate(-45deg); }
+.holo--mobile-360 .holo__scene--2 .holo__blob--6 { left: calc(var(--u) * -506.3); top: calc(var(--u) * 164.4); width: calc(var(--u) * 399.4); height: calc(var(--u) * 358.9); transform: rotate(15deg); }
+.holo--mobile-360 .holo__scene--3 { --holo-b: 105.17; }
+.holo--mobile-360 .holo__scene--3 .holo__blob--1 { left: calc(var(--u) * -211.5); top: calc(var(--u) * -131.1); width: calc(var(--u) * 400.5); height: calc(var(--u) * 341.8); transform: rotate(-15deg); }
+.holo--mobile-360 .holo__scene--3 .holo__blob--2 { left: calc(var(--u) * -56.8); top: calc(var(--u) * 181); width: calc(var(--u) * 589.5); height: calc(var(--u) * 503.3); transform: rotate(-15deg); }
+.holo--mobile-360 .holo__scene--3 .holo__blob--3 { left: calc(var(--u) * -276.9); top: calc(var(--u) * 248.7); width: calc(var(--u) * 477); height: calc(var(--u) * 428.7); transform: rotate(-15deg); }
+.holo--mobile-360 .holo__scene--3 .holo__blob--4 { left: calc(var(--u) * -609.5); top: calc(var(--u) * 57.4); width: calc(var(--u) * 384.5); height: calc(var(--u) * 417.3); transform: rotate(-15deg); }
+.holo--mobile-360 .holo__scene--3 .holo__blob--5 { left: calc(var(--u) * 75.4); top: calc(var(--u) * 292.7); width: calc(var(--u) * 488.5); height: calc(var(--u) * 530.1); transform: rotate(-75deg); }
+.holo--mobile-360 .holo__scene--3 .holo__blob--6 { left: calc(var(--u) * -531.5); top: calc(var(--u) * 501); width: calc(var(--u) * 399.4); height: calc(var(--u) * 358.9); transform: rotate(-15deg); }
+.holo--mobile-360 .holo__scene--4 { --holo-b: 105.17; }
+.holo--mobile-360 .holo__scene--4 .holo__blob--1 { left: calc(var(--u) * -333.6); top: calc(var(--u) * 484.7); width: calc(var(--u) * 400.5); height: calc(var(--u) * 341.8); transform: rotate(-93.56deg); }
+.holo--mobile-360 .holo__scene--4 .holo__blob--2 { left: calc(var(--u) * 3); top: calc(var(--u) * 395.1); width: calc(var(--u) * 589.5); height: calc(var(--u) * 503.3); transform: rotate(-93.56deg); }
+.holo--mobile-360 .holo__scene--4 .holo__blob--3 { left: calc(var(--u) * 25.7); top: calc(var(--u) * 624.2); width: calc(var(--u) * 477); height: calc(var(--u) * 428.7); transform: rotate(-93.56deg); }
+.holo--mobile-360 .holo__scene--4 .holo__blob--4 { left: calc(var(--u) * -227.8); top: calc(var(--u) * 912.3); width: calc(var(--u) * 384.5); height: calc(var(--u) * 417.3); transform: rotate(-93.56deg); }
+.holo--mobile-360 .holo__scene--4 .holo__blob--5 { left: calc(var(--u) * 138.7); top: calc(var(--u) * 287.6); width: calc(var(--u) * 488.5); height: calc(var(--u) * 530.1); transform: rotate(-153.56deg); }
+.holo--mobile-360 .holo__scene--4 .holo__blob--6 { left: calc(var(--u) * 222.5); top: calc(var(--u) * 923.8); width: calc(var(--u) * 399.4); height: calc(var(--u) * 358.9); transform: rotate(-93.56deg); }
+/* cena 1 (início do laço): 0,8s parada, DISSOLVE 1,5s para a próxima, ease-in */
+@keyframes holo-scene {
+  0%     { opacity: 0; animation-timing-function: ease-in; }
+  16.3%  { opacity: 1; }
+  25%    { opacity: 1; animation-timing-function: ease-in; }
+  41.3%  { opacity: 0; }
+  100%   { opacity: 0; }
+}
+.holo__content { position: relative; z-index: 0; }
+.holo--static .holo__scene { animation: none; opacity: 0; }
+.holo--static .holo__scene--1 { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .holo__scene { animation: none; opacity: 0; } .holo__scene--1 { opacity: 1; } }

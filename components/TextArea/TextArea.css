@@ -1,0 +1,6 @@
+/* Text Area — Figma 6110:467: caixa mín. 78px (pad 10/12, r12, texto 16/24), contador 12/18 abaixo. */
+.textarea .field__box { align-items: flex-start; min-height: 78px; }
+.textarea .field__control { resize: vertical; min-height: 56px; display: block; }
+/* Estado Error (Figma 6110:486): caixa de 74px (não 78), mensagem a 4px da caixa, sem ícone de ajuda — total 120px. */
+.textarea.field--error .field__box { min-height: 74px; }
+.textarea.field--error .field__control { min-height: 52px; }

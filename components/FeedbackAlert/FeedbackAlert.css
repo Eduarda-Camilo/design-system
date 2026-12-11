@@ -1,0 +1,16 @@
+/* Feedback Alert — Figma 24190:165 (432x92): pad 16, gap 12, r16, ícone 28, título 16/24 bold + texto 14/20 (gap 16). */
+.feedback-alert { box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 16px; width: 432px; max-width: 100%; font-family: var(--Family-Brand), sans-serif; }
+.feedback-alert__icon { width: 28px; height: 28px; flex-shrink: 0; background-color: currentColor; -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.feedback-alert__text { display: flex; flex-direction: column; gap: 16px; flex: 1; min-width: 0; }
+.feedback-alert__title { margin: 0; font-size: var(--Body-S-Size); line-height: var(--Body-S-Line); font-weight: var(--Weight-Bold); }
+.feedback-alert__description { margin: 0; font-size: var(--Body-XS-Size); line-height: var(--Body-XS-Line); font-weight: var(--Weight-Regular); }
+.feedback-alert--error { background: var(--Background-Semantic-Overlay-Danger-Danger-Overlay-100); color: var(--Text-Semantic-Danger-Danger-700); }
+.feedback-alert--error .feedback-alert__icon { color: var(--Icon-Semantic-Danger-Danger-700); }
+.feedback-alert--warning { background: var(--Background-Semantic-Overlay-Warning-Warning-Overlay-100); color: var(--Text-Semantic-Warning-Warning-700); }
+.feedback-alert--warning .feedback-alert__icon { color: var(--Icon-Semantic-Warning-Warning-700); }
+.feedback-alert--success { background: var(--Background-Semantic-Overlay-Sucess-Sucess-Overlay-100); color: var(--Text-Semantic-Sucess-Sucess-700); }
+.feedback-alert--success .feedback-alert__icon { color: var(--Icon-Semantic-Sucess-Sucess-700); }
+.feedback-alert--info { background: var(--Background-Semantic-Overlay-Info-Info-Overlay-100); color: var(--Text-Semantic-Info-Info-700); }
+.feedback-alert--info .feedback-alert__icon { color: var(--Icon-Semantic-Info-Info-700); }
+.feedback-alert--neutral { background: var(--Background-Neutral-Overlay-Neutral-Overlay-100); color: var(--Text-Neutral-Neutral-700); }
+.feedback-alert--neutral .feedback-alert__icon { color: var(--Icon-Neutral-Neutral-900); }

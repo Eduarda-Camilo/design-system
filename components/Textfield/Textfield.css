@@ -1,0 +1,7 @@
+/* Text Input — Figma 1124:707 (LG 56 · MD 48 · SM 40 · XS 32; estados Default/Active/Focus/Typing/Error/Success/Disable). Reutiliza .field e as medidas do .search. */
+.text-input .field__box { padding-left: 16px; padding-right: 16px; }
+.text-input--success .field__box, .text-input--success .field__box:focus-within { border-color: var(--Stroke-Semantic-Sucess-Sucess-700); }
+.text-input--success .field__message { color: var(--Text-Semantic-Sucess-Sucess-700); }
+.text-input__icon { width: 20px; height: 20px; flex-shrink: 0; color: var(--Icon-Neutral-Neutral-900); background-color: currentColor; -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.text-input--xs .text-input__icon { width: 18px; height: 18px; }
+.field--disabled .text-input__icon { color: var(--Color-Primitives-Neutral-400); }

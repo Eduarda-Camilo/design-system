@@ -1,0 +1,506 @@
+{
+  "date": "2026-12-04T19:00:19.581Z",
+  "figmaRef": {
+    "family": "Open Sans",
+    "style": "SemiBold",
+    "wght": 600,
+    "wdth": 100,
+    "mode": "Desktop 3747:0",
+    "sizeLine": {
+      "LG": "18/28",
+      "MD": "16/24",
+      "SM": "14/20",
+      "XS": "12/18"
+    }
+  },
+  "fontResponses": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap",
+      "status": 200,
+      "type": "text/css; charset=utf-8"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/opensans/v44/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTUGmu1aB.woff2",
+      "status": 200,
+      "type": "font/woff2"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/opensans/v44/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTS-muw.woff2",
+      "status": 200,
+      "type": "font/woff2"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/opensans/v44/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTVOmu1aB.woff2",
+      "status": 200,
+      "type": "font/woff2"
+    }
+  ],
+  "loadedFaces": [
+    {
+      "family": "Open Sans",
+      "weight": "400",
+      "style": "normal",
+      "stretch": "100%",
+      "unicodeRange": "U+302-303, U+305, U+307-308, U+310, U+31",
+      "variationSettings": "normal"
+    },
+    {
+      "family": "Open Sans",
+      "weight": "400",
+      "style": "normal",
+      "stretch": "100%",
+      "unicodeRange": "U+1-C, U+E-1F, U+7F-9F, U+20DD-20E0, U+2",
+      "variationSettings": "normal"
+    },
+    {
+      "family": "Open Sans",
+      "weight": "400",
+      "style": "normal",
+      "stretch": "100%",
+      "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2",
+      "variationSettings": "normal"
+    },
+    {
+      "family": "Open Sans",
+      "weight": "600",
+      "style": "normal",
+      "stretch": "100%",
+      "unicodeRange": "U+302-303, U+305, U+307-308, U+310, U+31",
+      "variationSettings": "normal"
+    },
+    {
+      "family": "Open Sans",
+      "weight": "600",
+      "style": "normal",
+      "stretch": "100%",
+      "unicodeRange": "U+1-C, U+E-1F, U+7F-9F, U+20DD-20E0, U+2",
+      "variationSettings": "normal"
+    },
+    {
+      "family": "Open Sans",
+      "weight": "600",
+      "style": "normal",
+      "stretch": "100%",
+      "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2",
+      "variationSettings": "normal"
+    },
+    {
+      "family": "Open Sans",
+      "weight": "700",
+      "style": "normal",
+      "stretch": "100%",
+      "unicodeRange": "U+302-303, U+305, U+307-308, U+310, U+31",
+      "variationSettings": "normal"
+    },
+    {
+      "family": "Open Sans",
+      "weight": "700",
+      "style": "normal",
+      "stretch": "100%",
+      "unicodeRange": "U+1-C, U+E-1F, U+7F-9F, U+20DD-20E0, U+2",
+      "variationSettings": "normal"
+    },
+    {
+      "family": "Open Sans",
+      "weight": "700",
+      "style": "normal",
+      "stretch": "100%",
+      "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2",
+      "variationSettings": "normal"
+    }
+  ],
+  "cases": [
+    {
+      "variant": "filled",
+      "size": "lg",
+      "platformFonts": [
+        {
+          "familyName": "Open Sans",
+          "postScriptName": "Open-Sans-SemiBold",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "font": {
+        "family": "\"Open Sans\", \"Open Sans\", sans-serif",
+        "weight": "600",
+        "style": "normal",
+        "stretch": "100%",
+        "variation": "normal",
+        "size": "18px",
+        "lineHeight": "28px",
+        "letterSpacing": "normal",
+        "wordSpacing": "0px",
+        "kerning": "auto",
+        "smoothing": "auto",
+        "textRendering": "auto",
+        "opticalSizing": "auto"
+      },
+      "button": {
+        "x": 40,
+        "y": 40,
+        "w": 166.21875,
+        "h": 56
+      },
+      "textRange": {
+        "x": 72,
+        "y": 56,
+        "w": 102.21875,
+        "h": 24
+      },
+      "offsets": {
+        "left": 32,
+        "right": 32,
+        "top": 16,
+        "bottom": 16
+      },
+      "centerDelta": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "variant": "filled",
+      "size": "md",
+      "platformFonts": [
+        {
+          "familyName": "Open Sans",
+          "postScriptName": "Open-Sans-SemiBold",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "font": {
+        "family": "\"Open Sans\", \"Open Sans\", sans-serif",
+        "weight": "600",
+        "style": "normal",
+        "stretch": "100%",
+        "variation": "normal",
+        "size": "16px",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "wordSpacing": "0px",
+        "kerning": "auto",
+        "smoothing": "auto",
+        "textRendering": "auto",
+        "opticalSizing": "auto"
+      },
+      "button": {
+        "x": 40,
+        "y": 40,
+        "w": 138.859375,
+        "h": 48
+      },
+      "textRange": {
+        "x": 64,
+        "y": 53,
+        "w": 90.859375,
+        "h": 22
+      },
+      "offsets": {
+        "left": 24,
+        "right": 24,
+        "top": 13,
+        "bottom": 13
+      },
+      "centerDelta": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "variant": "filled",
+      "size": "sm",
+      "platformFonts": [
+        {
+          "familyName": "Open Sans",
+          "postScriptName": "Open-Sans-SemiBold",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "font": {
+        "family": "\"Open Sans\", \"Open Sans\", sans-serif",
+        "weight": "600",
+        "style": "normal",
+        "stretch": "100%",
+        "variation": "normal",
+        "size": "14px",
+        "lineHeight": "20px",
+        "letterSpacing": "normal",
+        "wordSpacing": "0px",
+        "kerning": "auto",
+        "smoothing": "auto",
+        "textRendering": "auto",
+        "opticalSizing": "auto"
+      },
+      "button": {
+        "x": 40,
+        "y": 40,
+        "w": 111.5,
+        "h": 40
+      },
+      "textRange": {
+        "x": 56,
+        "y": 50,
+        "w": 79.5,
+        "h": 19
+      },
+      "offsets": {
+        "left": 16,
+        "right": 16,
+        "top": 10,
+        "bottom": 11
+      },
+      "centerDelta": {
+        "x": 0,
+        "y": -0.5
+      }
+    },
+    {
+      "variant": "filled",
+      "size": "xs",
+      "platformFonts": [
+        {
+          "familyName": "Open Sans",
+          "postScriptName": "Open-Sans-SemiBold",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "font": {
+        "family": "\"Open Sans\", \"Open Sans\", sans-serif",
+        "weight": "600",
+        "style": "normal",
+        "stretch": "100%",
+        "variation": "normal",
+        "size": "12px",
+        "lineHeight": "18px",
+        "letterSpacing": "normal",
+        "wordSpacing": "0px",
+        "kerning": "auto",
+        "smoothing": "auto",
+        "textRendering": "auto",
+        "opticalSizing": "auto"
+      },
+      "button": {
+        "x": 40,
+        "y": 40,
+        "w": 92.140625,
+        "h": 32
+      },
+      "textRange": {
+        "x": 52,
+        "y": 47,
+        "w": 68.140625,
+        "h": 17
+      },
+      "offsets": {
+        "left": 12,
+        "right": 12,
+        "top": 7,
+        "bottom": 8
+      },
+      "centerDelta": {
+        "x": 0,
+        "y": -0.5
+      }
+    },
+    {
+      "variant": "outline",
+      "size": "lg",
+      "platformFonts": [
+        {
+          "familyName": "Open Sans",
+          "postScriptName": "Open-Sans-SemiBold",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "font": {
+        "family": "\"Open Sans\", \"Open Sans\", sans-serif",
+        "weight": "600",
+        "style": "normal",
+        "stretch": "100%",
+        "variation": "normal",
+        "size": "18px",
+        "lineHeight": "28px",
+        "letterSpacing": "normal",
+        "wordSpacing": "0px",
+        "kerning": "auto",
+        "smoothing": "auto",
+        "textRendering": "auto",
+        "opticalSizing": "auto"
+      },
+      "button": {
+        "x": 40,
+        "y": 40,
+        "w": 166.21875,
+        "h": 56
+      },
+      "textRange": {
+        "x": 72,
+        "y": 56,
+        "w": 102.21875,
+        "h": 24
+      },
+      "offsets": {
+        "left": 32,
+        "right": 32,
+        "top": 16,
+        "bottom": 16
+      },
+      "centerDelta": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "variant": "outline",
+      "size": "md",
+      "platformFonts": [
+        {
+          "familyName": "Open Sans",
+          "postScriptName": "Open-Sans-SemiBold",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "font": {
+        "family": "\"Open Sans\", \"Open Sans\", sans-serif",
+        "weight": "600",
+        "style": "normal",
+        "stretch": "100%",
+        "variation": "normal",
+        "size": "16px",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "wordSpacing": "0px",
+        "kerning": "auto",
+        "smoothing": "auto",
+        "textRendering": "auto",
+        "opticalSizing": "auto"
+      },
+      "button": {
+        "x": 40,
+        "y": 40,
+        "w": 138.859375,
+        "h": 48
+      },
+      "textRange": {
+        "x": 64,
+        "y": 53,
+        "w": 90.859375,
+        "h": 22
+      },
+      "offsets": {
+        "left": 24,
+        "right": 24,
+        "top": 13,
+        "bottom": 13
+      },
+      "centerDelta": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "variant": "outline",
+      "size": "sm",
+      "platformFonts": [
+        {
+          "familyName": "Open Sans",
+          "postScriptName": "Open-Sans-SemiBold",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "font": {
+        "family": "\"Open Sans\", \"Open Sans\", sans-serif",
+        "weight": "600",
+        "style": "normal",
+        "stretch": "100%",
+        "variation": "normal",
+        "size": "14px",
+        "lineHeight": "20px",
+        "letterSpacing": "normal",
+        "wordSpacing": "0px",
+        "kerning": "auto",
+        "smoothing": "auto",
+        "textRendering": "auto",
+        "opticalSizing": "auto"
+      },
+      "button": {
+        "x": 40,
+        "y": 40,
+        "w": 111.5,
+        "h": 40
+      },
+      "textRange": {
+        "x": 56,
+        "y": 50,
+        "w": 79.5,
+        "h": 19
+      },
+      "offsets": {
+        "left": 16,
+        "right": 16,
+        "top": 10,
+        "bottom": 11
+      },
+      "centerDelta": {
+        "x": 0,
+        "y": -0.5
+      }
+    },
+    {
+      "variant": "outline",
+      "size": "xs",
+      "platformFonts": [
+        {
+          "familyName": "Open Sans",
+          "postScriptName": "Open-Sans-SemiBold",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "font": {
+        "family": "\"Open Sans\", \"Open Sans\", sans-serif",
+        "weight": "600",
+        "style": "normal",
+        "stretch": "100%",
+        "variation": "normal",
+        "size": "12px",
+        "lineHeight": "18px",
+        "letterSpacing": "normal",
+        "wordSpacing": "0px",
+        "kerning": "auto",
+        "smoothing": "auto",
+        "textRendering": "auto",
+        "opticalSizing": "auto"
+      },
+      "button": {
+        "x": 40,
+        "y": 40,
+        "w": 92.140625,
+        "h": 32
+      },
+      "textRange": {
+        "x": 52,
+        "y": 47,
+        "w": 68.140625,
+        "h": 17
+      },
+      "offsets": {
+        "left": 12,
+        "right": 12,
+        "top": 7,
+        "bottom": 8
+      },
+      "centerDelta": {
+        "x": 0,
+        "y": -0.5
+      }
+    }
+  ]
+}

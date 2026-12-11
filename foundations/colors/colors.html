@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Styles - Design System SENAI BR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="colors.css">
+</head>
+<body class="color-page">
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" onclick="toggleTheme()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 3a1 1 0 011 1v1a1 1 0 11-2 0V4a1 1 0 011-1zm0 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm9-6a1 1 0 110 2h-1a1 1 0 110-2h1zM5 12a1 1 0 110 2H4a1 1 0 110-2h1zm12.364-5.364a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM7.757 16.243a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zm10.606.707a1 1 0 01-1.414 0l-.707-.707a1 1 0 111.414-1.414l.707.707a1 1 0 010 1.414zM7.757 7.757a1 1 0 01-1.414 0l-.707-.707a1 1 0 111.414-1.414l.707.707a1 1 0 010 1.414zM12 8a4 4 0 100 8 4 4 0 000-8z"/>
+    </svg>
+    <span id="themeLabel">Light</span>
+  </button>
+  
+  <div class="color-page__body">
+    <!-- Header -->
+    <header class="color-page__header">
+      <div class="color-page__subtitle">
+        <span class="color-page__dot"></span>
+        <span class="color-page__subtitle-text">Foundations</span>
+      </div>
+      <h1 class="color-page__title">Color Styles</h1>
+    </header>
+
+    <!-- ==========================================
+         PRIMARY - BRAND ORANGE
+         ========================================== -->
+    <section class="row-color">
+      <div class="description-color">
+        <h2 class="description-color__title">Primary - Brand Orange</h2>
+        <p class="description-color__text">A cor primária é aplicada em elementos interativos, como botões e links, com o objetivo de guiar a navegação do usuário e facilitar a interação com a interface.</p>
+      </div>
+      <div class="colors-container">
+        <div class="card-color card-color--dark-text" style="background-color: #FFF6ED;">
+          <span class="card-color__level">50</span>
+          <span class="card-color__hex">#FFF6ED</span>
+          <span class="card-color__var">$color-brandorange-50</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #FEEAD6;">
+          <span class="card-color__level">100</span>
+          <span class="card-color__hex">#FEEAD6</span>
+          <span class="card-color__var">$color-brandorange-100</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #FDD1AB;">
+          <span class="card-color__level">200</span>
+          <span class="card-color__hex">#FDD1AB</span>
+          <span class="card-color__var">$color-brandorange-200</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #FBB076;">
+          <span class="card-color__level">300</span>
+          <span class="card-color__hex">#FBB076</span>
+          <span class="card-color__var">$color-brandorange-300</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #F8833F;">
+          <span class="card-color__level">400</span>
+          <span class="card-color__hex">#F8833F</span>
+          <span class="card-color__var">$color-brandorange-400</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #F5631A;">
+          <span class="card-color__level">500</span>
+          <span class="card-color__hex">#F5631A</span>
+          <span class="card-color__var">$color-brandorange-500</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #E84910;">
+          <span class="card-color__level">600</span>
+          <span class="card-color__hex">#E84910</span>
+          <span class="card-color__var">$color-brandorange-600</span>
+          <span class="card-color__contrast">contrast-ratio: A</span>
+          <span class="card-color__base">color base</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #BF340F;">
+          <span class="card-color__level">700</span>
+          <span class="card-color__hex">#BF340F</span>
+          <span class="card-color__var">$color-brandorange-700</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #982B14;">
+          <span class="card-color__level">800</span>
+          <span class="card-color__hex">#982B14</span>
+          <span class="card-color__var">$color-brandorange-800</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #7A2614;">
+          <span class="card-color__level">900</span>
+          <span class="card-color__hex">#7A2614</span>
+          <span class="card-color__var">$color-brandorange-900</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #421008;">
+          <span class="card-color__level">950</span>
+          <span class="card-color__hex">#421008</span>
+          <span class="card-color__var">$color-brandorange-950</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECONDARY - BRAND BLUE
+         ========================================== -->
+    <section class="row-color">
+      <div class="description-color">
+        <h2 class="description-color__title">Secondary - Brand Blue</h2>
+        <p class="description-color__text">A cor secundária complementa a primária e é usada para destaque em elementos secundários, como ícones, badges e indicadores.</p>
+      </div>
+      <div class="colors-container">
+        <div class="card-color card-color--dark-text" style="background-color: #EEF7FF;">
+          <span class="card-color__level">50</span>
+          <span class="card-color__hex">#EEF7FF</span>
+          <span class="card-color__var">$color-brandblue-50</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #D8EDFF;">
+          <span class="card-color__level">100</span>
+          <span class="card-color__hex">#D8EDFF</span>
+          <span class="card-color__var">$color-brandblue-100</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #BAE0FF;">
+          <span class="card-color__level">200</span>
+          <span class="card-color__hex">#BAE0FF</span>
+          <span class="card-color__var">$color-brandblue-200</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #8BCFFF;">
+          <span class="card-color__level">300</span>
+          <span class="card-color__hex">#8BCFFF</span>
+          <span class="card-color__var">$color-brandblue-300</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #54B2FF;">
+          <span class="card-color__level">400</span>
+          <span class="card-color__hex">#54B2FF</span>
+          <span class="card-color__var">$color-brandblue-400</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #2D90FF;">
+          <span class="card-color__level">500</span>
+          <span class="card-color__hex">#2D90FF</span>
+          <span class="card-color__var">$color-brandblue-500</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #1670FA;">
+          <span class="card-color__level">600</span>
+          <span class="card-color__hex">#1670FA</span>
+          <span class="card-color__var">$color-brandblue-600</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #0F59E6;">
+          <span class="card-color__level">700</span>
+          <span class="card-color__hex">#0F59E6</span>
+          <span class="card-color__var">$color-brandblue-700</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #1348BA;">
+          <span class="card-color__level">800</span>
+          <span class="card-color__hex">#1348BA</span>
+          <span class="card-color__var">$color-brandblue-800</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #164194;">
+          <span class="card-color__level">900</span>
+          <span class="card-color__hex">#164194</span>
+          <span class="card-color__var">$color-brandblue-900</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+          <span class="card-color__base">color base</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #122859;">
+          <span class="card-color__level">950</span>
+          <span class="card-color__hex">#122859</span>
+          <span class="card-color__var">$color-brandblue-950</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         DANGER
+         ========================================== -->
+    <section class="row-color">
+      <div class="description-color">
+        <h2 class="description-color__title">Danger</h2>
+        <p class="description-color__text">A cor de erro é aplicada para sinalizar erros ou situações críticas, como alertas de campos preenchidos em formulários ou avisar o usuário de códigos inválidos que precisam de correção.</p>
+      </div>
+      <div class="colors-container">
+        <div class="card-color card-color--dark-text" style="background-color: #FFF1F1;">
+          <span class="card-color__level">50</span>
+          <span class="card-color__hex">#FFF1F1</span>
+          <span class="card-color__var">$color-danger-50</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #FFE1E1;">
+          <span class="card-color__level">100</span>
+          <span class="card-color__hex">#FFE1E1</span>
+          <span class="card-color__var">$color-danger-100</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #FFC7C7;">
+          <span class="card-color__level">200</span>
+          <span class="card-color__hex">#FFC7C7</span>
+          <span class="card-color__var">$color-danger-200</span>
+          <span class="card-color__contrast">contrast-ratio: A</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #FFA1A1;">
+          <span class="card-color__level">300</span>
+          <span class="card-color__hex">#FFA1A1</span>
+          <span class="card-color__var">$color-danger-300</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #FF6A6A;">
+          <span class="card-color__level">400</span>
+          <span class="card-color__hex">#FF6A6A</span>
+          <span class="card-color__var">$color-danger-400</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #F83B3B;">
+          <span class="card-color__level">500</span>
+          <span class="card-color__hex">#F83B3B</span>
+          <span class="card-color__var">$color-danger-500</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #E31A1A;">
+          <span class="card-color__level">600</span>
+          <span class="card-color__hex">#E31A1A</span>
+          <span class="card-color__var">$color-danger-600</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+          <span class="card-color__base">color base</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #C11414;">
+          <span class="card-color__level">700</span>
+          <span class="card-color__hex">#C11414</span>
+          <span class="card-color__var">$color-danger-700</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #9F1515;">
+          <span class="card-color__level">800</span>
+          <span class="card-color__hex">#9F1515</span>
+          <span class="card-color__var">$color-danger-800</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #841818;">
+          <span class="card-color__level">900</span>
+          <span class="card-color__hex">#841818</span>
+          <span class="card-color__var">$color-danger-900</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SUCCESS
+         ========================================== -->
+    <section class="row-color">
+      <div class="description-color">
+        <h2 class="description-color__title">Success</h2>
+        <p class="description-color__text">As cores de sucesso têm a função de confirmar ações concluídas corretamente, fornecendo feedback positivo ao usuário sobre o resultado bem-sucedido, como finalização de tarefas ou envio de informações.</p>
+      </div>
+      <div class="colors-container">
+        <div class="card-color card-color--dark-text" style="background-color: #EBFEF4;">
+          <span class="card-color__level">50</span>
+          <span class="card-color__hex">#EBFEF4</span>
+          <span class="card-color__var">$color-sucess-50</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #CDFEE4;">
+          <span class="card-color__level">100</span>
+          <span class="card-color__hex">#CDFEE4</span>
+          <span class="card-color__var">$color-sucess-100</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #A0FACE;">
+          <span class="card-color__level">200</span>
+          <span class="card-color__hex">#A0FACE</span>
+          <span class="card-color__var">$color-sucess-200</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #63F2B5;">
+          <span class="card-color__level">300</span>
+          <span class="card-color__hex">#63F2B5</span>
+          <span class="card-color__var">$color-sucess-300</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #26E197;">
+          <span class="card-color__level">400</span>
+          <span class="card-color__hex">#26E197</span>
+          <span class="card-color__var">$color-sucess-400</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #01B574;">
+          <span class="card-color__level">500</span>
+          <span class="card-color__hex">#01B574</span>
+          <span class="card-color__var">$color-sucess-500</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+          <span class="card-color__base">color base</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #00A369;">
+          <span class="card-color__level">600</span>
+          <span class="card-color__hex">#00A369</span>
+          <span class="card-color__var">$color-sucess-600</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #008257;">
+          <span class="card-color__level">700</span>
+          <span class="card-color__hex">#008257</span>
+          <span class="card-color__var">$color-sucess-700</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #006746;">
+          <span class="card-color__level">800</span>
+          <span class="card-color__hex">#006746</span>
+          <span class="card-color__var">$color-sucess-800</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #00543C;">
+          <span class="card-color__level">900</span>
+          <span class="card-color__hex">#00543C</span>
+          <span class="card-color__var">$color-sucess-900</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         WARNING
+         ========================================== -->
+    <section class="row-color">
+      <div class="description-color">
+        <h2 class="description-color__title">Warning</h2>
+        <p class="description-color__text">As cores de advertência são usadas para indicar recomendações ou precauções, geralmente em situações onde o usuário precisa tomar uma ação específica, como um aviso para concluir o perfil ou atenção a uma tarefa importante.</p>
+      </div>
+      <div class="colors-container">
+        <div class="card-color card-color--dark-text" style="background-color: #FFF8EB;">
+          <span class="card-color__level">50</span>
+          <span class="card-color__hex">#FFF8EB</span>
+          <span class="card-color__var">$color-warning-50</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #FFEBC6;">
+          <span class="card-color__level">100</span>
+          <span class="card-color__hex">#FFEBC6</span>
+          <span class="card-color__var">$color-warning-100</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #FFD388;">
+          <span class="card-color__level">200</span>
+          <span class="card-color__hex">#FFD388</span>
+          <span class="card-color__var">$color-warning-200</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #FFB74A;">
+          <span class="card-color__level">300</span>
+          <span class="card-color__hex">#FFB74A</span>
+          <span class="card-color__var">$color-warning-300</span>
+          <span class="card-color__contrast">contrast-ratio: A</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #FF9C20;">
+          <span class="card-color__level">400</span>
+          <span class="card-color__hex">#FF9C20</span>
+          <span class="card-color__var">$color-warning-400</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+          <span class="card-color__base">color base</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #F97607;">
+          <span class="card-color__level">500</span>
+          <span class="card-color__hex">#F97607</span>
+          <span class="card-color__var">$color-warning-500</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #DD5202;">
+          <span class="card-color__level">600</span>
+          <span class="card-color__hex">#DD5202</span>
+          <span class="card-color__var">$color-warning-600</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #B73506;">
+          <span class="card-color__level">700</span>
+          <span class="card-color__hex">#B73506</span>
+          <span class="card-color__var">$color-warning-700</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #94280C;">
+          <span class="card-color__level">800</span>
+          <span class="card-color__hex">#94280C</span>
+          <span class="card-color__var">$color-warning-800</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #7A230D;">
+          <span class="card-color__level">900</span>
+          <span class="card-color__hex">#7A230D</span>
+          <span class="card-color__var">$color-warning-900</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         INFO
+         ========================================== -->
+    <section class="row-color">
+      <div class="description-color">
+        <h2 class="description-color__title">Info</h2>
+        <p class="description-color__text">As cores informativas destacam dados e informações relevantes na interface. São usadas em ícones, textos e componentes que transmitem orientações ou status importantes, como notificações, alertas de sistema e links com dados essenciais.</p>
+      </div>
+      <div class="colors-container">
+        <div class="card-color card-color--dark-text" style="background-color: #E9FAFF;">
+          <span class="card-color__level">50</span>
+          <span class="card-color__hex">#E9FAFF</span>
+          <span class="card-color__var">$color-info-50</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #A7EEFF;">
+          <span class="card-color__level">100</span>
+          <span class="card-color__hex">#A7EEFF</span>
+          <span class="card-color__var">$color-info-100</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #6BE7FF;">
+          <span class="card-color__level">200</span>
+          <span class="card-color__hex">#6BE7FF</span>
+          <span class="card-color__var">$color-info-200</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #26D4FF;">
+          <span class="card-color__level">300</span>
+          <span class="card-color__hex">#26D4FF</span>
+          <span class="card-color__var">$color-info-300</span>
+          <span class="card-color__contrast">contrast-ratio: A</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #00B0FF;">
+          <span class="card-color__level">400</span>
+          <span class="card-color__hex">#00B0FF</span>
+          <span class="card-color__var">$color-info-400</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+          <span class="card-color__base">color base</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #0086FF;">
+          <span class="card-color__level">500</span>
+          <span class="card-color__hex">#0086FF</span>
+          <span class="card-color__var">$color-info-500</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #006BFF;">
+          <span class="card-color__level">600</span>
+          <span class="card-color__hex">#006BFF</span>
+          <span class="card-color__var">$color-info-600</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #005CE6;">
+          <span class="card-color__level">700</span>
+          <span class="card-color__hex">#005CE6</span>
+          <span class="card-color__var">$color-info-700</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #0052B3;">
+          <span class="card-color__level">800</span>
+          <span class="card-color__hex">#0052B3</span>
+          <span class="card-color__var">$color-info-800</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #002752;">
+          <span class="card-color__level">900</span>
+          <span class="card-color__hex">#002752</span>
+          <span class="card-color__var">$color-info-900</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         NEUTRALS - LIGHT MODE
+         ========================================== -->
+    <section class="row-color">
+      <div class="description-color">
+        <h2 class="description-color__title">Neutrals - Light Mode</h2>
+        <p class="description-color__text">As cores neutras são usadas para textos, fundos e componentes como bordas e divisores. Essas cores garantem legibilidade e consistência visual, tanto em interfaces claras quanto em escuras, sempre preservando a acessibilidade.</p>
+      </div>
+      <div class="colors-container">
+        <div class="card-color card-color--dark-text" style="background-color: #FFFFFF;">
+          <span class="card-color__level">50</span>
+          <span class="card-color__hex">#FFFFFF</span>
+          <span class="card-color__var">$color-neutral-50</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #F5F5F5;">
+          <span class="card-color__level">100</span>
+          <span class="card-color__hex">#F5F5F5</span>
+          <span class="card-color__var">$color-neutral-100</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #E4E8E9;">
+          <span class="card-color__level">150</span>
+          <span class="card-color__hex">#E4E8E9</span>
+          <span class="card-color__var">$color-neutral-150</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #CBD4D6;">
+          <span class="card-color__level">200</span>
+          <span class="card-color__hex">#CBD4D6</span>
+          <span class="card-color__var">$color-neutral-200</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #A7B5B9;">
+          <span class="card-color__level">300</span>
+          <span class="card-color__hex">#A7B5B9</span>
+          <span class="card-color__var">$color-neutral-300</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #7C8E94;">
+          <span class="card-color__level">400</span>
+          <span class="card-color__hex">#7C8E94</span>
+          <span class="card-color__var">$color-neutral-400</span>
+          <span class="card-color__contrast">contrast-ratio: A</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #617379;">
+          <span class="card-color__level">500</span>
+          <span class="card-color__hex">#617379</span>
+          <span class="card-color__var">$color-neutral-500</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #536167;">
+          <span class="card-color__level">600</span>
+          <span class="card-color__hex">#536167</span>
+          <span class="card-color__var">$color-neutral-600</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #475157;">
+          <span class="card-color__level">700</span>
+          <span class="card-color__hex">#475157</span>
+          <span class="card-color__var">$color-neutral-700</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #3D4448;">
+          <span class="card-color__level">800</span>
+          <span class="card-color__hex">#3D4448</span>
+          <span class="card-color__var">$color-neutral-800</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #383E41;">
+          <span class="card-color__level">900</span>
+          <span class="card-color__hex">#383E41</span>
+          <span class="card-color__var">$color-neutral-900</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #22272A;">
+          <span class="card-color__level">950</span>
+          <span class="card-color__hex">#22272A</span>
+          <span class="card-color__var">$color-neutral-950</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         NEUTRALS - DARK MODE
+         ========================================== -->
+    <section class="row-color">
+      <div class="description-color">
+        <h2 class="description-color__title">Neutrals - Dark Mode</h2>
+        <p class="description-color__text">No modo escuro, as cores neutras são otimizadas para acessibilidade e são comumente aplicadas em superfícies e espaços, garantindo que os elementos mantenham boa legibilidade e contraste em ambientes de baixa luminosidade.</p>
+      </div>
+      <div class="colors-container">
+        <div class="card-color card-color--light-text" style="background-color: #22272A;">
+          <span class="card-color__level">50</span>
+          <span class="card-color__hex">#22272A</span>
+          <span class="card-color__var">$color-neutral-950</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #383E41;">
+          <span class="card-color__level">100</span>
+          <span class="card-color__hex">#383E41</span>
+          <span class="card-color__var">$color-neutral-900</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #3D4448;">
+          <span class="card-color__level">150</span>
+          <span class="card-color__hex">#3D4448</span>
+          <span class="card-color__var">$color-neutral-800</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #3D4448;">
+          <span class="card-color__level">200</span>
+          <span class="card-color__hex">#3D4448</span>
+          <span class="card-color__var">$color-neutral-800</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #475157;">
+          <span class="card-color__level">300</span>
+          <span class="card-color__hex">#475157</span>
+          <span class="card-color__var">$color-neutral-700</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #536167;">
+          <span class="card-color__level">400</span>
+          <span class="card-color__hex">#536167</span>
+          <span class="card-color__var">$color-neutral-600</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #617379;">
+          <span class="card-color__level">500</span>
+          <span class="card-color__hex">#617379</span>
+          <span class="card-color__var">$color-neutral-500</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--light-text" style="background-color: #536167;">
+          <span class="card-color__level">600</span>
+          <span class="card-color__hex">#536167</span>
+          <span class="card-color__var">$color-neutral-600</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #7C8E94;">
+          <span class="card-color__level">700</span>
+          <span class="card-color__hex">#7C8E94</span>
+          <span class="card-color__var">$color-neutral-400</span>
+          <span class="card-color__contrast">contrast-ratio: A</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #A7B5B9;">
+          <span class="card-color__level">800</span>
+          <span class="card-color__hex">#A7B5B9</span>
+          <span class="card-color__var">$color-neutral-300</span>
+          <span class="card-color__contrast">contrast-ratio: AA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #F5F5F5;">
+          <span class="card-color__level">900</span>
+          <span class="card-color__hex">#CBD4D6</span>
+          <span class="card-color__var">$color-neutral-200</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+        <div class="card-color card-color--dark-text" style="background-color: #F5F5F5;">
+          <span class="card-color__level">950</span>
+          <span class="card-color__hex">#F5F5F5</span>
+          <span class="card-color__var">$color-neutral-100</span>
+          <span class="card-color__contrast">contrast-ratio: AAA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         GRADIENTS
+         ========================================== -->
+    <section class="row-color">
+      <div class="description-color">
+        <h2 class="description-color__title">Gradient</h2>
+        <p class="description-color__text">Os gradientes são aplicados em fundos, botões de destaque, overlays e outros elementos interativos, criando uma transição suave entre cores que guia o olhar do usuário e agrega riqueza ao design.</p>
+      </div>
+      <div class="colors-container">
+        <div class="card-gradient card-color--light-text" style="background: linear-gradient(135deg, #0F59E6 0%, #1670FA 5%, #E84910 54%, #F5631A 72%, #F8833F 89%, #FBB076 100%);">
+          <span class="card-gradient__number">1</span>
+          <span class="card-gradient__hex">#0F59E6</span>
+          <span class="card-gradient__var">$color-gradient-1</span>
+        </div>
+        <div class="card-gradient card-color--dark-text" style="background: linear-gradient(135deg, #D8EDFF 0%, #54B2FF 34%, #A7B5B9 58%, #FBB076 82%);">
+          <span class="card-gradient__number">2</span>
+          <span class="card-gradient__hex">#D8EDFF</span>
+          <span class="card-gradient__var">$color-gradient-2</span>
+        </div>
+        <div class="card-gradient card-color--light-text" style="background: linear-gradient(135deg, #54B2FF 0%, #006BFF 100%);">
+          <span class="card-gradient__number">3</span>
+          <span class="card-gradient__hex">#54B2FF</span>
+          <span class="card-gradient__var">$color-gradient-3</span>
+        </div>
+        <div class="card-gradient card-color--light-text" style="background: linear-gradient(135deg, #E31A1A 0%, #9F1515 100%);">
+          <span class="card-gradient__number">4</span>
+          <span class="card-gradient__hex">#E31A1A</span>
+          <span class="card-gradient__var">$color-gradient-4</span>
+        </div>
+        <div class="card-gradient card-color--light-text" style="background: linear-gradient(135deg, #F8833F 0%, #F97607 100%);">
+          <span class="card-gradient__number">5</span>
+          <span class="card-gradient__hex">#F8833F</span>
+          <span class="card-gradient__var">$color-gradient-5</span>
+        </div>
+        <div class="card-gradient card-color--light-text" style="background: linear-gradient(135deg, #008257 0%, #01B574 100%);">
+          <span class="card-gradient__number">6</span>
+          <span class="card-gradient__hex">#008257</span>
+          <span class="card-gradient__var">$color-gradient-6</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="color-page__footer">
+      <span class="color-page__footer-logo">SENAI</span>
+      <span class="color-page__footer-text">Design System</span>
+    </footer>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      document.getElementById('themeLabel').textContent = newTheme === 'dark' ? 'Dark' : 'Light';
+      localStorage.setItem('theme', newTheme);
+    }
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeLabel').textContent = savedTheme === 'dark' ? 'Dark' : 'Light';
+  </script>
+</body>
+</html>

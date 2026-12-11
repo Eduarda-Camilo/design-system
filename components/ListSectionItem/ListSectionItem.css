@@ -1,0 +1,15 @@
+/* List Section Item — Figma 1537:4807 (375, pad 12, gap 8, r16, stroke INSIDE): [checkbox + conteúdo] · toggle XS · more_vert. */
+.list-item { box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 375px; max-width: 100%; padding: 12px; border-radius: 16px; font-family: var(--Family-Brand), sans-serif;
+  background: var(--Background-Neutral-Neutral-50); box-shadow: inset 0 0 0 1px var(--Stroke-Neutral-Neutral-150); }
+.list-item__main { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.list-item__body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1; min-width: 0; }
+.list-item__visual { display: flex; align-items: center; gap: 10px; min-height: 32px; }
+.list-item__visual-label { font-size: var(--Body-XS-Size); line-height: var(--Body-XS-Line); color: var(--Text-Neutral-Neutral-500); }
+.list-item__icon { width: 24px; height: 24px; flex-shrink: 0; background-color: currentColor; color: var(--Icon-Neutral-Neutral-700); -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.list-item__text { display: flex; flex-direction: column; gap: 4px; align-self: stretch; }
+.list-item__title { margin: 0; font-size: var(--Body-M-Size); line-height: var(--Body-M-Line); font-weight: var(--Weight-Semibold); color: var(--Text-Neutral-Neutral-950); }
+.list-item__description { margin: 0; font-size: var(--Body-XS-Size); line-height: var(--Body-XS-Line); color: var(--Text-Neutral-Neutral-900); }
+.list-item__description2 { margin: 0; font-size: var(--Body-XXS-Size); line-height: var(--Body-XXS-Line); color: var(--Text-Neutral-Neutral-700); }
+.list-item__more { appearance: none; border: 0; background: transparent; padding: 0; margin: 0; width: 24px; height: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--Icon-Primary-Primary-700); flex-shrink: 0; }
+.list-item__more:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: 2px; border-radius: 4px; }
+.list-item__more-icon { width: 24px; height: 24px; background-color: currentColor; -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }

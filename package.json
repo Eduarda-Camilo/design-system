@@ -1,0 +1,749 @@
+{
+  "name": "@eduarda.camilo/design-system",
+  "version": "0.2.0",
+  "description": "Design System SENAI BR — tokens (Style Dictionary) e componentes React fiéis ao Figma",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./lib/index.cjs",
+  "module": "./lib/index.js",
+  "types": "./lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./lib/types/index.d.ts",
+        "default": "./lib/index.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/index.d.ts",
+        "default": "./lib/index.cjs"
+      }
+    },
+    "./alert-box": {
+      "import": {
+        "types": "./lib/types/components/AlertBox/index.d.ts",
+        "default": "./lib/alert-box.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/AlertBox/index.d.ts",
+        "default": "./lib/alert-box.cjs"
+      }
+    },
+    "./area-icon": {
+      "import": {
+        "types": "./lib/types/components/AreaIcon/index.d.ts",
+        "default": "./lib/area-icon.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/AreaIcon/index.d.ts",
+        "default": "./lib/area-icon.cjs"
+      }
+    },
+    "./avatar": {
+      "import": {
+        "types": "./lib/types/components/Avatar/index.d.ts",
+        "default": "./lib/avatar.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Avatar/index.d.ts",
+        "default": "./lib/avatar.cjs"
+      }
+    },
+    "./badge": {
+      "import": {
+        "types": "./lib/types/components/Badge/index.d.ts",
+        "default": "./lib/badge.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Badge/index.d.ts",
+        "default": "./lib/badge.cjs"
+      }
+    },
+    "./bottom-bar": {
+      "import": {
+        "types": "./lib/types/components/BottomBar/index.d.ts",
+        "default": "./lib/bottom-bar.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/BottomBar/index.d.ts",
+        "default": "./lib/bottom-bar.cjs"
+      }
+    },
+    "./breadcrumbs": {
+      "import": {
+        "types": "./lib/types/components/Breadcrumbs/index.d.ts",
+        "default": "./lib/breadcrumbs.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Breadcrumbs/index.d.ts",
+        "default": "./lib/breadcrumbs.cjs"
+      }
+    },
+    "./button": {
+      "import": {
+        "types": "./lib/types/components/Button/index.d.ts",
+        "default": "./lib/button.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Button/index.d.ts",
+        "default": "./lib/button.cjs"
+      }
+    },
+    "./calendar": {
+      "import": {
+        "types": "./lib/types/components/Calendar/index.d.ts",
+        "default": "./lib/calendar.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Calendar/index.d.ts",
+        "default": "./lib/calendar.cjs"
+      }
+    },
+    "./card": {
+      "import": {
+        "types": "./lib/types/components/Card/index.d.ts",
+        "default": "./lib/card.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Card/index.d.ts",
+        "default": "./lib/card.cjs"
+      }
+    },
+    "./chat": {
+      "import": {
+        "types": "./lib/types/components/Chat/index.d.ts",
+        "default": "./lib/chat.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Chat/index.d.ts",
+        "default": "./lib/chat.cjs"
+      }
+    },
+    "./checkbox": {
+      "import": {
+        "types": "./lib/types/components/Checkbox/index.d.ts",
+        "default": "./lib/checkbox.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Checkbox/index.d.ts",
+        "default": "./lib/checkbox.cjs"
+      }
+    },
+    "./circular-progress": {
+      "import": {
+        "types": "./lib/types/components/CircularProgress/index.d.ts",
+        "default": "./lib/circular-progress.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/CircularProgress/index.d.ts",
+        "default": "./lib/circular-progress.cjs"
+      }
+    },
+    "./collapse": {
+      "import": {
+        "types": "./lib/types/components/Collapse/index.d.ts",
+        "default": "./lib/collapse.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Collapse/index.d.ts",
+        "default": "./lib/collapse.cjs"
+      }
+    },
+    "./cropper": {
+      "import": {
+        "types": "./lib/types/components/Cropper/index.d.ts",
+        "default": "./lib/cropper.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Cropper/index.d.ts",
+        "default": "./lib/cropper.cjs"
+      }
+    },
+    "./data-viz": {
+      "import": {
+        "types": "./lib/types/components/DataViz/index.d.ts",
+        "default": "./lib/data-viz.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/DataViz/index.d.ts",
+        "default": "./lib/data-viz.cjs"
+      }
+    },
+    "./date-picker": {
+      "import": {
+        "types": "./lib/types/components/DatePicker/index.d.ts",
+        "default": "./lib/date-picker.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/DatePicker/index.d.ts",
+        "default": "./lib/date-picker.cjs"
+      }
+    },
+    "./empty-state": {
+      "import": {
+        "types": "./lib/types/components/EmptyState/index.d.ts",
+        "default": "./lib/empty-state.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/EmptyState/index.d.ts",
+        "default": "./lib/empty-state.cjs"
+      }
+    },
+    "./feedback-alert": {
+      "import": {
+        "types": "./lib/types/components/FeedbackAlert/index.d.ts",
+        "default": "./lib/feedback-alert.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/FeedbackAlert/index.d.ts",
+        "default": "./lib/feedback-alert.cjs"
+      }
+    },
+    "./field": {
+      "import": {
+        "types": "./lib/types/components/Field/index.d.ts",
+        "default": "./lib/field.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Field/index.d.ts",
+        "default": "./lib/field.cjs"
+      }
+    },
+    "./filter": {
+      "import": {
+        "types": "./lib/types/components/Filter/index.d.ts",
+        "default": "./lib/filter.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Filter/index.d.ts",
+        "default": "./lib/filter.cjs"
+      }
+    },
+    "./footer": {
+      "import": {
+        "types": "./lib/types/components/Footer/index.d.ts",
+        "default": "./lib/footer.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Footer/index.d.ts",
+        "default": "./lib/footer.cjs"
+      }
+    },
+    "./guided-tour": {
+      "import": {
+        "types": "./lib/types/components/GuidedTour/index.d.ts",
+        "default": "./lib/guided-tour.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/GuidedTour/index.d.ts",
+        "default": "./lib/guided-tour.cjs"
+      }
+    },
+    "./header": {
+      "import": {
+        "types": "./lib/types/components/Header/index.d.ts",
+        "default": "./lib/header.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Header/index.d.ts",
+        "default": "./lib/header.cjs"
+      }
+    },
+    "./highlight-term-tooltip": {
+      "import": {
+        "types": "./lib/types/components/HighlightTermTooltip/index.d.ts",
+        "default": "./lib/highlight-term-tooltip.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/HighlightTermTooltip/index.d.ts",
+        "default": "./lib/highlight-term-tooltip.cjs"
+      }
+    },
+    "./holographic-gradients": {
+      "import": {
+        "types": "./lib/types/components/HolographicGradients/index.d.ts",
+        "default": "./lib/holographic-gradients.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/HolographicGradients/index.d.ts",
+        "default": "./lib/holographic-gradients.cjs"
+      }
+    },
+    "./list-section-item": {
+      "import": {
+        "types": "./lib/types/components/ListSectionItem/index.d.ts",
+        "default": "./lib/list-section-item.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/ListSectionItem/index.d.ts",
+        "default": "./lib/list-section-item.cjs"
+      }
+    },
+    "./logo": {
+      "import": {
+        "types": "./lib/types/components/Logo/index.d.ts",
+        "default": "./lib/logo.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Logo/index.d.ts",
+        "default": "./lib/logo.cjs"
+      }
+    },
+    "./modal": {
+      "import": {
+        "types": "./lib/types/components/Modal/index.d.ts",
+        "default": "./lib/modal.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Modal/index.d.ts",
+        "default": "./lib/modal.cjs"
+      }
+    },
+    "./number-button": {
+      "import": {
+        "types": "./lib/types/components/NumberButton/index.d.ts",
+        "default": "./lib/number-button.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/NumberButton/index.d.ts",
+        "default": "./lib/number-button.cjs"
+      }
+    },
+    "./outline-item": {
+      "import": {
+        "types": "./lib/types/components/OutlineItem/index.d.ts",
+        "default": "./lib/outline-item.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/OutlineItem/index.d.ts",
+        "default": "./lib/outline-item.cjs"
+      }
+    },
+    "./pagination": {
+      "import": {
+        "types": "./lib/types/components/Pagination/index.d.ts",
+        "default": "./lib/pagination.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Pagination/index.d.ts",
+        "default": "./lib/pagination.cjs"
+      }
+    },
+    "./password-input": {
+      "import": {
+        "types": "./lib/types/components/PasswordInput/index.d.ts",
+        "default": "./lib/password-input.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/PasswordInput/index.d.ts",
+        "default": "./lib/password-input.cjs"
+      }
+    },
+    "./progress-bar": {
+      "import": {
+        "types": "./lib/types/components/ProgressBar/index.d.ts",
+        "default": "./lib/progress-bar.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/ProgressBar/index.d.ts",
+        "default": "./lib/progress-bar.cjs"
+      }
+    },
+    "./rich-text-editor": {
+      "import": {
+        "types": "./lib/types/components/RichTextEditor/index.d.ts",
+        "default": "./lib/rich-text-editor.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/RichTextEditor/index.d.ts",
+        "default": "./lib/rich-text-editor.cjs"
+      }
+    },
+    "./scroll-area": {
+      "import": {
+        "types": "./lib/types/components/ScrollArea/index.d.ts",
+        "default": "./lib/scroll-area.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/ScrollArea/index.d.ts",
+        "default": "./lib/scroll-area.cjs"
+      }
+    },
+    "./search": {
+      "import": {
+        "types": "./lib/types/components/Search/index.d.ts",
+        "default": "./lib/search.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Search/index.d.ts",
+        "default": "./lib/search.cjs"
+      }
+    },
+    "./section-header": {
+      "import": {
+        "types": "./lib/types/components/SectionHeader/index.d.ts",
+        "default": "./lib/section-header.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/SectionHeader/index.d.ts",
+        "default": "./lib/section-header.cjs"
+      }
+    },
+    "./segmented": {
+      "import": {
+        "types": "./lib/types/components/Segmented/index.d.ts",
+        "default": "./lib/segmented.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Segmented/index.d.ts",
+        "default": "./lib/segmented.cjs"
+      }
+    },
+    "./select": {
+      "import": {
+        "types": "./lib/types/components/Select/index.d.ts",
+        "default": "./lib/select.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Select/index.d.ts",
+        "default": "./lib/select.cjs"
+      }
+    },
+    "./sidebar": {
+      "import": {
+        "types": "./lib/types/components/Sidebar/index.d.ts",
+        "default": "./lib/sidebar.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Sidebar/index.d.ts",
+        "default": "./lib/sidebar.cjs"
+      }
+    },
+    "./skeleton": {
+      "import": {
+        "types": "./lib/types/components/Skeleton/index.d.ts",
+        "default": "./lib/skeleton.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Skeleton/index.d.ts",
+        "default": "./lib/skeleton.cjs"
+      }
+    },
+    "./slider": {
+      "import": {
+        "types": "./lib/types/components/Slider/index.d.ts",
+        "default": "./lib/slider.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Slider/index.d.ts",
+        "default": "./lib/slider.cjs"
+      }
+    },
+    "./slider-dots": {
+      "import": {
+        "types": "./lib/types/components/SliderDots/index.d.ts",
+        "default": "./lib/slider-dots.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/SliderDots/index.d.ts",
+        "default": "./lib/slider-dots.cjs"
+      }
+    },
+    "./snackbar": {
+      "import": {
+        "types": "./lib/types/components/Snackbar/index.d.ts",
+        "default": "./lib/snackbar.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Snackbar/index.d.ts",
+        "default": "./lib/snackbar.cjs"
+      }
+    },
+    "./stepper": {
+      "import": {
+        "types": "./lib/types/components/Stepper/index.d.ts",
+        "default": "./lib/stepper.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Stepper/index.d.ts",
+        "default": "./lib/stepper.cjs"
+      }
+    },
+    "./support": {
+      "import": {
+        "types": "./lib/types/components/Support/index.d.ts",
+        "default": "./lib/support.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Support/index.d.ts",
+        "default": "./lib/support.cjs"
+      }
+    },
+    "./table": {
+      "import": {
+        "types": "./lib/types/components/Table/index.d.ts",
+        "default": "./lib/table.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Table/index.d.ts",
+        "default": "./lib/table.cjs"
+      }
+    },
+    "./tabs": {
+      "import": {
+        "types": "./lib/types/components/Tabs/index.d.ts",
+        "default": "./lib/tabs.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Tabs/index.d.ts",
+        "default": "./lib/tabs.cjs"
+      }
+    },
+    "./tag": {
+      "import": {
+        "types": "./lib/types/components/Tag/index.d.ts",
+        "default": "./lib/tag.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Tag/index.d.ts",
+        "default": "./lib/tag.cjs"
+      }
+    },
+    "./text-area": {
+      "import": {
+        "types": "./lib/types/components/TextArea/index.d.ts",
+        "default": "./lib/text-area.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/TextArea/index.d.ts",
+        "default": "./lib/text-area.cjs"
+      }
+    },
+    "./text-input": {
+      "import": {
+        "types": "./lib/types/components/TextInput/index.d.ts",
+        "default": "./lib/text-input.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/TextInput/index.d.ts",
+        "default": "./lib/text-input.cjs"
+      }
+    },
+    "./time-picker": {
+      "import": {
+        "types": "./lib/types/components/TimePicker/index.d.ts",
+        "default": "./lib/time-picker.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/TimePicker/index.d.ts",
+        "default": "./lib/time-picker.cjs"
+      }
+    },
+    "./toggle": {
+      "import": {
+        "types": "./lib/types/components/Toggle/index.d.ts",
+        "default": "./lib/toggle.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Toggle/index.d.ts",
+        "default": "./lib/toggle.cjs"
+      }
+    },
+    "./tooltip": {
+      "import": {
+        "types": "./lib/types/components/Tooltip/index.d.ts",
+        "default": "./lib/tooltip.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Tooltip/index.d.ts",
+        "default": "./lib/tooltip.cjs"
+      }
+    },
+    "./upload-file": {
+      "import": {
+        "types": "./lib/types/components/UploadFile/index.d.ts",
+        "default": "./lib/upload-file.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/UploadFile/index.d.ts",
+        "default": "./lib/upload-file.cjs"
+      }
+    },
+    "./widget": {
+      "import": {
+        "types": "./lib/types/components/Widget/index.d.ts",
+        "default": "./lib/widget.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/components/Widget/index.d.ts",
+        "default": "./lib/widget.cjs"
+      }
+    },
+    "./icon": {
+      "import": {
+        "types": "./lib/types/icons/Icon.d.ts",
+        "default": "./lib/icon.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/icons/Icon.d.ts",
+        "default": "./lib/icon.cjs"
+      }
+    },
+    "./theme": {
+      "import": {
+        "types": "./lib/types/theme/ThemeProvider.d.ts",
+        "default": "./lib/theme.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/theme/ThemeProvider.d.ts",
+        "default": "./lib/theme.cjs"
+      }
+    },
+    "./styles.css": "./lib/styles.css",
+    "./base.css": "./lib/base.css",
+    "./tokens/*": "./dist/css/*",
+    "./tokens/json/*": "./dist/json/*",
+    "./tokens/scss/*": "./dist/scss/*",
+    "./package.json": "./package.json",
+    "./alert-box/styles.css": "./lib/styles/alert-box.css",
+    "./area-icon/styles.css": "./lib/styles/area-icon.css",
+    "./avatar/styles.css": "./lib/styles/avatar.css",
+    "./badge/styles.css": "./lib/styles/badge.css",
+    "./bottom-bar/styles.css": "./lib/styles/bottom-bar.css",
+    "./breadcrumbs/styles.css": "./lib/styles/breadcrumbs.css",
+    "./button/styles.css": "./lib/styles/button.css",
+    "./calendar/styles.css": "./lib/styles/calendar.css",
+    "./card/styles.css": "./lib/styles/card.css",
+    "./chat/styles.css": "./lib/styles/chat.css",
+    "./checkbox/styles.css": "./lib/styles/checkbox.css",
+    "./circular-progress/styles.css": "./lib/styles/circular-progress.css",
+    "./collapse/styles.css": "./lib/styles/collapse.css",
+    "./cropper/styles.css": "./lib/styles/cropper.css",
+    "./data-viz/styles.css": "./lib/styles/data-viz.css",
+    "./date-picker/styles.css": "./lib/styles/date-picker.css",
+    "./empty-state/styles.css": "./lib/styles/empty-state.css",
+    "./feedback-alert/styles.css": "./lib/styles/feedback-alert.css",
+    "./field/styles.css": "./lib/styles/field.css",
+    "./filter/styles.css": "./lib/styles/filter.css",
+    "./footer/styles.css": "./lib/styles/footer.css",
+    "./guided-tour/styles.css": "./lib/styles/guided-tour.css",
+    "./header/styles.css": "./lib/styles/header.css",
+    "./highlight-term-tooltip/styles.css": "./lib/styles/highlight-term-tooltip.css",
+    "./holographic-gradients/styles.css": "./lib/styles/holographic-gradients.css",
+    "./list-section-item/styles.css": "./lib/styles/list-section-item.css",
+    "./logo/styles.css": "./lib/styles/logo.css",
+    "./modal/styles.css": "./lib/styles/modal.css",
+    "./number-button/styles.css": "./lib/styles/number-button.css",
+    "./outline-item/styles.css": "./lib/styles/outline-item.css",
+    "./pagination/styles.css": "./lib/styles/pagination.css",
+    "./password-input/styles.css": "./lib/styles/password-input.css",
+    "./progress-bar/styles.css": "./lib/styles/progress-bar.css",
+    "./rich-text-editor/styles.css": "./lib/styles/rich-text-editor.css",
+    "./scroll-area/styles.css": "./lib/styles/scroll-area.css",
+    "./search/styles.css": "./lib/styles/search.css",
+    "./section-header/styles.css": "./lib/styles/section-header.css",
+    "./segmented/styles.css": "./lib/styles/segmented.css",
+    "./select/styles.css": "./lib/styles/select.css",
+    "./sidebar/styles.css": "./lib/styles/sidebar.css",
+    "./skeleton/styles.css": "./lib/styles/skeleton.css",
+    "./slider/styles.css": "./lib/styles/slider.css",
+    "./slider-dots/styles.css": "./lib/styles/slider-dots.css",
+    "./snackbar/styles.css": "./lib/styles/snackbar.css",
+    "./stepper/styles.css": "./lib/styles/stepper.css",
+    "./support/styles.css": "./lib/styles/support.css",
+    "./table/styles.css": "./lib/styles/table.css",
+    "./tabs/styles.css": "./lib/styles/tabs.css",
+    "./tag/styles.css": "./lib/styles/tag.css",
+    "./text-area/styles.css": "./lib/styles/text-area.css",
+    "./text-input/styles.css": "./lib/styles/text-input.css",
+    "./time-picker/styles.css": "./lib/styles/time-picker.css",
+    "./toggle/styles.css": "./lib/styles/toggle.css",
+    "./tooltip/styles.css": "./lib/styles/tooltip.css",
+    "./upload-file/styles.css": "./lib/styles/upload-file.css",
+    "./widget/styles.css": "./lib/styles/widget.css",
+    "./icon/styles.css": "./lib/styles/icon.css",
+    "./theme/styles.css": "./lib/styles/theme.css"
+  },
+  "files": [
+    "lib",
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "scripts": {
+    "build:tokens": "node build-tokens.js",
+    "build:lib": "npm run package:prepare && vite build && tsc -p tsconfig.build.json && node scripts/prepare-types.mjs && node scripts/build-component-css.mjs",
+    "build": "npm run build:tokens && npm run build:lib && npm run build:layers",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "sync:check": "node scripts/sync-check.mjs",
+    "test": "playwright test",
+    "test:update-budgets": "UPDATE_BUDGETS=1 playwright test tests/figma-visual.spec.ts",
+    "clean": "rimraf lib",
+    "package:prepare": "node scripts/prepare-package.mjs",
+    "test:package": "node --test --test-isolation=none tests/packaging/verify.mjs",
+    "test:package:types": "tsc -p tests/packaging/tsconfig.json",
+    "build:layers": "node scripts/build-layers.mjs",
+    "test:package:browser": "node tests/packaging/browser.mjs",
+    "consumer:install": "node scripts/install-consumer.mjs",
+    "typecheck:tooling": "tsc -p tsconfig.tooling.json",
+    "test:a11y": "playwright test tests/a11y.spec.ts tests/estrutura.spec.ts",
+    "docs:generate": "node scripts/generate-docs.mjs && node scripts/generate-component-readmes.mjs",
+    "storybook:generate": "node scripts/generate-storybook.mjs",
+    "storybook": "storybook dev --port 6006 --no-open --disable-telemetry",
+    "storybook:build": "storybook build --output-dir artifacts/storybook --disable-telemetry",
+    "storybook:verify": "node scripts/verify-storybook.mjs",
+    "lint": "node tools/quality/node_modules/eslint/bin/eslint.js .",
+    "format:check": "prettier --check \"scripts/*.{mjs,mts}\" \"stories/catalog.tsx\" \".storybook/**/*.{ts,tsx}\" \"examples/consumer/**/*.{ts,tsx,css,html,json}\" \"tests/packaging/*.{mjs,mts,cts,json}\" \"tests/a11y.spec.ts\" \"tests/estrutura.spec.ts\" \"*.config.{ts,mjs}\"",
+    "format": "prettier --write \"scripts/*.{mjs,mts}\" \"stories/catalog.tsx\" \".storybook/**/*.{ts,tsx}\" \"examples/consumer/**/*.{ts,tsx,css,html,json}\" \"tests/packaging/*.{mjs,mts,cts,json}\" \"tests/a11y.spec.ts\" \"tests/estrutura.spec.ts\" \"*.config.{ts,mjs}\"",
+    "size:check": "node scripts/check-package-size.mjs",
+    "strict:audit": "node scripts/audit-strict.mjs",
+    "package:pack": "node scripts/pack-packages.mjs",
+    "changeset": "changeset",
+    "version:packages": "changeset version && node scripts/sync-package-versions.mjs",
+    "release:publish": "node scripts/publish-packages.mjs",
+    "docs:check": "tsc -p tsconfig.readmes.json"
+  },
+  "keywords": [
+    "design-system",
+    "tokens",
+    "senai",
+    "figma",
+    "react"
+  ],
+  "author": "SENAI BR",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@changesets/cli": "2.31.1",
+    "@material-symbols/font-300": "^0.50.0",
+    "@playwright/test": "^1.65.2",
+    "@storybook/addon-a11y": "11.0.3",
+    "@storybook/addon-docs": "11.0.3",
+    "@storybook/react-vite": "11.0.3",
+    "@types/node": "^26.6.11",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "axe-core": "^4.14.1",
+    "pngjs": "^7.0.0",
+    "prettier": "3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rimraf": "^6.1.4",
+    "storybook": "11.0.3",
+    "style-dictionary": "^5.8.0",
+    "typescript": "^7.0.2",
+    "typescript-docgen": "npm:typescript@5.9.3",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "@fontsource/open-sans": "^5.3.1"
+  }
+}

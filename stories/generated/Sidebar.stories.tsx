@@ -1,0 +1,12 @@
+// Gerado por scripts/generate-storybook.mjs.
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ComponentExample } from '../catalog';
+const meta = { title: 'Componentes/Sidebar', tags: ['autodocs'], argTypes: {"items":{"description":"","table":{"type":{"summary":"SidebarItem[]"},"category":"Obrigatórias"}},"selectedId":{"description":"","table":{"type":{"summary":"string | undefined"},"category":"Opcionais"}},"onSelect":{"description":"","table":{"type":{"summary":"((id: string) => void) | undefined"},"category":"Opcionais"}},"apps":{"description":"Figma: Variant2 — lista de apps ao lado (aberta pelo botão de menu).","table":{"type":{"summary":"SidebarApp[] | undefined"},"category":"Opcionais"}},"appsOpen":{"description":"","table":{"type":{"summary":"boolean | undefined"},"category":"Opcionais"}},"onAppsOpenChange":{"description":"","table":{"type":{"summary":"((open: boolean) => void) | undefined"},"category":"Opcionais"}},"menuLabel":{"description":"","table":{"type":{"summary":"string | undefined"},"category":"Opcionais"}}}, render: (args) => <ComponentExample name="Sidebar" overrides={args} /> } satisfies Meta;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Default_light: Story = { args: {}, globals: { theme: 'light' } };
+export const Hover_light: Story = { globals: { theme: 'light' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) { const { userEvent } = await import('storybook/test'); await userEvent.hover(target); }; } };
+export const Focus_light: Story = { globals: { theme: 'light' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) target.focus(); } };
+export const Default_dark: Story = { args: {}, globals: { theme: 'dark' } };
+export const Hover_dark: Story = { globals: { theme: 'dark' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) { const { userEvent } = await import('storybook/test'); await userEvent.hover(target); }; } };
+export const Focus_dark: Story = { globals: { theme: 'dark' }, play: async ({ canvasElement }) => { const target = canvasElement.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'); if (target) target.focus(); } };

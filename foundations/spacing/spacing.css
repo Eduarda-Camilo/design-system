@@ -1,0 +1,200 @@
+/* ============================================
+   SENAI BR Design System - Spacing Tokens
+   Foundation: Spacing Scale
+   ============================================ */
+
+:root {
+  /* Spacing Scale */
+  --spacing-none: 0px;
+  --spacing-4xs: 2px;
+  --spacing-xxxs: 4px;
+  --spacing-xxs: 8px;
+  --spacing-xs: 12px;
+  --spacing-s: 16px;
+  --spacing-m: 24px;
+  --spacing-l: 32px;
+  --spacing-xl: 48px;
+  --spacing-xxl: 64px;
+  --spacing-xxxl: 80px;
+  --spacing-4xl: 96px;
+}
+
+/* ============================================
+   Spacing Documentation Styles
+   ============================================ */
+
+.spacing-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+  background: #F8F9FA;
+  min-height: 100vh;
+}
+
+.spacing-header {
+  margin-bottom: 16px;
+}
+
+.spacing-header h1 {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 48px;
+  color: #1A1A1A;
+  margin: 0 0 8px 0;
+}
+
+.spacing-header p {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: #6B7280;
+  margin: 0;
+}
+
+.spacing-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.spacing-item {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 20px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.spacing-visual {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.spacing-bar {
+  height: 24px;
+  background: linear-gradient(135deg, #F37021 0%, #FF8C42 100%);
+  border-radius: 4px;
+  min-width: 2px;
+}
+
+.spacing-bar--none {
+  width: 2px;
+  background: #E5E7EB;
+  border: 1px dashed #9CA3AF;
+}
+
+.spacing-bar--4xs { width: 2px; }
+.spacing-bar--xxxs { width: 4px; }
+.spacing-bar--xxs { width: 8px; }
+.spacing-bar--xs { width: 12px; }
+.spacing-bar--s { width: 16px; }
+.spacing-bar--m { width: 24px; }
+.spacing-bar--l { width: 32px; }
+.spacing-bar--xl { width: 48px; }
+.spacing-bar--xxl { width: 64px; }
+.spacing-bar--xxxl { width: 80px; }
+.spacing-bar--4xl { width: 96px; }
+
+.spacing-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.spacing-name {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #1A1A1A;
+}
+
+.spacing-token {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  line-height: 20px;
+  color: #F37021;
+  background: #FFF5F0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.spacing-value {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #374151;
+  min-width: 60px;
+  text-align: right;
+}
+
+/* Use Cases Section */
+.spacing-use-cases {
+  margin-top: 32px;
+}
+
+.spacing-use-cases h2 {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 34px;
+  color: #1A1A1A;
+  margin: 0 0 16px 0;
+}
+
+.use-case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.use-case-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.use-case-card h3 {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #1A1A1A;
+  margin: 0 0 8px 0;
+}
+
+.use-case-card p {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  color: #6B7280;
+  margin: 0 0 12px 0;
+}
+
+.use-case-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.use-case-tokens span {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  line-height: 18px;
+  color: #F37021;
+  background: #FFF5F0;
+  padding: 4px 8px;
+  border-radius: 4px;
+}

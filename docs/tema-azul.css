@@ -1,0 +1,116 @@
+/**
+ * Modelo de tema azul para o Design System.
+ *
+ * Como usar: importe este arquivo DEPOIS do CSS do pacote, para que ele vença na cascata.
+ *   import '@eduarda.camilo/design-system/styles.css';
+ *   import './tema-azul.css';
+ *
+ * Troca só a cor de marca (a família "Primary", hoje laranja) por azul. Neutros, feedback (sucesso, perigo, aviso, info)
+ * e tipografia continuam como estão. Para trocar outra família, siga o mesmo padrão com os nomes de docs/TEMA-PERSONALIZADO.md.
+ *
+ * Escala azul usada (contraste de texto branco): 600 #2563EB = 5,2:1; 700 #1D4ED8 = 6,7:1; 800 #1E40AF = 8,7:1.
+ */
+
+/* ---------- 1. Primitivas (usadas direto pelo gradiente do botão "IA") ---------- */
+:root {
+  --Color-Primitives-Primary-50: #EFF6FF;
+  --Color-Primitives-Primary-100: #DBEAFE;
+  --Color-Primitives-Primary-200: #BFDBFE;
+  --Color-Primitives-Primary-300: #93C5FD;
+  --Color-Primitives-Primary-400: #60A5FA;
+  --Color-Primitives-Primary-500: #3B82F6;
+  --Color-Primitives-Primary-600: #2563EB;
+  --Color-Primitives-Primary-700: #1D4ED8;
+  --Color-Primitives-Primary-800: #1E40AF;
+  --Color-Primitives-Primary-900: #1E3A8A;
+  --Color-Primitives-Primary-950: #172554;
+}
+
+/* ---------- 2. Tokens semânticos, tema claro ---------- */
+:root,
+[data-theme='light'] {
+  --Brand-Accent: #2563EB;
+
+  /* Fundos */
+  --Background-Primary-Primary-300: #93C5FD;
+  --Background-Primary-Primary-500: #3B82F6;
+  --Background-Primary-Primary-600: #2563EB; /* hover */
+  --Background-Primary-Primary-700: #1D4ED8; /* padrão (botão, seleção) */
+  --Background-Primary-Primary-800: #1E40AF; /* clique */
+
+  /* Camadas translúcidas da cor primária (hover/seleção de fundo): mesmo azul 600 com transparência */
+  --Background-Primary-Overlay-Primary-Overlay-50: #2563EB0d;
+  --Background-Primary-Overlay-Primary-Overlay-100: #2563EB1a;
+  --Background-Primary-Overlay-Primary-Overlay-300: #2563EB4d;
+  --Background-Primary-Overlay-Primary-Overlay-400: #2563EB66;
+
+  /* Texto e ícones de destaque */
+  --Text-Primary-Primary-600: #2563EB;
+  --Text-Primary-Primary-700: #1D4ED8;
+  --Text-Primary-Primary-750: #1D4ED8;
+  --Text-Primary-Primary-800: #1E40AF;
+  --Icon-Primary-Primary-600: #2563EB;
+  --Icon-Primary-Primary-700: #1D4ED8;
+  --Icon-Primary-Primary-750: #1D4ED8;
+  --Icon-Primary-Primary-800: #1E40AF;
+
+  /* Bordas e foco */
+  --Stroke-Primary-Primary-100: #DBEAFE;
+  --Stroke-Primary-Primary-200: #BFDBFE;
+  --Stroke-Primary-Primary-400: #60A5FA;
+  --Stroke-Primary-Primary-600: #2563EB;
+  --Stroke-Primary-Primary-700: #1D4ED8;
+  --Stroke-Primary-Primary-800: #1E40AF;
+
+  /* Sombra tingida e gráficos (Dashboard) */
+  --Shadow-Primary-Overlay-Primary: #2563EB4d;
+  --Dashboard-Primary-Primary-200: #BFDBFE;
+  --Dashboard-Primary-Primary-300: #93C5FD;
+  --Dashboard-Primary-Primary-400: #60A5FA;
+  --Dashboard-Primary-Primary-500: #3B82F6;
+  --Dashboard-Primary-Primary-600: #2563EB;
+  --Dashboard-Primary-Primary-900: #1E3A8A;
+  --Dashboard-Primary-Overlay-Primary-Overlay-600: #2563EB99;
+}
+
+/* ---------- 3. Tokens semânticos, tema escuro ---------- */
+[data-theme='dark'] {
+  --Brand-Accent: #FFFFFF;
+
+  --Background-Primary-Primary-300: #93C5FD;
+  --Background-Primary-Primary-500: #3B82F6;
+  --Background-Primary-Primary-600: #2563EB;
+  --Background-Primary-Primary-700: #1D4ED8;
+  --Background-Primary-Primary-800: #1E40AF;
+
+  --Background-Primary-Overlay-Primary-Overlay-50: #3B82F60d;
+  --Background-Primary-Overlay-Primary-Overlay-100: #3B82F61a;
+  --Background-Primary-Overlay-Primary-Overlay-300: #3B82F64d;
+  --Background-Primary-Overlay-Primary-Overlay-400: #3B82F666;
+
+  /* No escuro o laranja original usa branco no texto; mantenha esse padrão (texto sobre fundo escuro) */
+  --Text-Primary-Primary-600: #FFFFFF;
+  --Text-Primary-Primary-700: #FFFFFF;
+  --Text-Primary-Primary-750: #60A5FA;
+  --Text-Primary-Primary-800: #FFFFFF;
+  --Icon-Primary-Primary-600: #FFFFFF;
+  --Icon-Primary-Primary-700: #FFFFFF;
+  --Icon-Primary-Primary-750: #1D4ED8;
+  --Icon-Primary-Primary-800: #FFFFFF;
+
+  --Stroke-Primary-Primary-100: #1E3A8A;
+  --Stroke-Primary-Primary-200: #1E40AF;
+  --Stroke-Primary-Primary-400: #60A5FA;
+  --Stroke-Primary-Primary-600: #2563EB;
+  --Stroke-Primary-Primary-700: #1D4ED8;
+  --Stroke-Primary-Primary-800: #1E40AF;
+
+  --Shadow-Primary-Overlay-Primary: #3B82F64d;
+  --Dashboard-Primary-Primary-200: #BFDBFE;
+  --Dashboard-Primary-Primary-300: #93C5FD;
+  --Dashboard-Primary-Primary-400: #60A5FA;
+  --Dashboard-Primary-Primary-500: #3B82F6;
+  --Dashboard-Primary-Primary-600: #2563EB;
+  --Dashboard-Primary-Primary-900: #172554;
+  --Dashboard-Primary-Overlay-Primary-Overlay-600: #2563EBcc;
+}

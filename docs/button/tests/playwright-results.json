@@ -1,0 +1,332 @@
+﻿[
+    {
+        "file":  "alertbox-integration.spec.cjs",
+        "title":  "AlertBox.css should NOT contain button visual styles",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "alertbox-integration.spec.cjs",
+        "title":  "AlertBox HTML should import Button.css",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "alertbox-integration.spec.cjs",
+        "title":  "AlertBox buttons should use correct Button classes",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "alertbox-integration.spec.cjs",
+        "title":  "AlertBox buttons should inherit Button styles visually",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "alertbox-integration.spec.cjs",
+        "title":  "AlertBox Subtle button should inherit Button styles",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "alertbox-integration.spec.cjs",
+        "title":  "AlertBox Mobile buttons should use MD size",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "alertbox-integration.spec.cjs",
+        "title":  "Dark mode: bot├Áes do AlertBox t├¬m os valores Figma do Button (dark)",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button-bindings.spec.cjs",
+        "title":  "sem cores literais em Button.css",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button-bindings.spec.cjs",
+        "title":  "toda var(--token) existe em dist/css ou ├® local --btn-*",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button-bindings.spec.cjs",
+        "title":  "├¡cone: data URI de Button.icons.css == bytes dos SVGs oficiais em assets/",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button-bindings.spec.cjs",
+        "title":  "callsites de texto do Button.html usam o slot de ├¡cone sem SVG inline",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button-theme-values.spec.cjs",
+        "title":  "todas as variantes/estados (sem IA) conferem com o Figma (light)",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button-theme-values.spec.cjs",
+        "title":  "todas as variantes/estados (sem IA) conferem com o Figma (dark)",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button-theme-values.spec.cjs",
+        "title":  "letter-spacing do Button vem dos tokens Body*/Tracking (0) por tamanho",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "deve renderizar todos os tamanhos de Filled",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "deve ter dimens├Áes corretas - Filled SM",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "deve ter cores corretas - Filled SM Default",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "deve ter cores corretas - Outline SM Default",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "deve ter cores corretas - Subtle SM Default",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "captura visual - Compara├º├úo de Tamanhos",
+        "status":  "failed",
+        "error":  "Error: expect(locator).toHaveScreenshot(expected) failed |  | Locator: locator(\u0027.section\u0027).first()"
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "captura visual - Variante Filled",
+        "status":  "failed",
+        "error":  "Error: expect(locator).toHaveScreenshot(expected) failed |  | Locator: locator(\u0027.section:has-text(\"Variante: Filled\")\u0027)"
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "captura visual - Variante Outline",
+        "status":  "failed",
+        "error":  "Error: expect(locator).toHaveScreenshot(expected) failed |  | Locator: locator(\u0027.section:has-text(\"Variante: Outline\")\u0027)"
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "captura visual - Variante Subtle",
+        "status":  "failed",
+        "error":  "Error: expect(locator).toHaveScreenshot(expected) failed |  | Locator: locator(\u0027.section:has-text(\"Variante: Subtle\")\u0027)"
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "captura visual - Variante Light",
+        "status":  "failed",
+        "error":  "Error: expect(locator).toHaveScreenshot(expected) failed |  | Locator: locator(\u0027.section:has-text(\"Variante: Light\")\u0027)"
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "captura visual - Variante IA",
+        "status":  "failed",
+        "error":  "Error: expect(locator).toHaveScreenshot(expected) failed |  | Locator: locator(\u0027.section:has-text(\"Variante: IA\")\u0027)"
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "captura visual - Action Icons",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "captura visual - Variantes Alert Box",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "deve ter cores corretas no dark mode - Filled SM",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "deve ter cores corretas no dark mode - Subtle SM",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "captura visual - Compara├º├úo de Tamanhos Dark",
+        "status":  "failed",
+        "error":  "Error: expect(locator).toHaveScreenshot(expected) failed |  | Locator: locator(\u0027.section\u0027).first()"
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "captura visual - Variantes Alert Box Dark",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "hover deve mudar background - Filled",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "button.spec.cjs",
+        "title":  "disabled deve ter estilo correto - Filled",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "propagation-real.spec.cjs",
+        "title":  "Sandbox n├úo aponta para o Button.css real",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "propagation-real.spec.cjs",
+        "title":  "Altera├º├úo no Button.css deve refletir no Button isolado",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "propagation-real.spec.cjs",
+        "title":  "Altera├º├úo no Button.css deve refletir no AlertBox",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "propagation-real.spec.cjs",
+        "title":  "Button isolado e AlertBox devem ter mesma cor ap├│s altera├º├úo",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "propagation-real.spec.cjs",
+        "title":  "Restaura├º├úo do Button.css deve reverter ambos os componentes",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "propagation-real.spec.cjs",
+        "title":  "AlertBox N├âO deve ter estilos que sobrescrevam Button.css",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "Button Filled deve ter cores corretas em Light Mode",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "Button Filled deve ter cores corretas em Dark Mode",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "Button Subtle deve ter cores corretas em Light Mode",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "Button Subtle deve ter cor de texto diferente em Dark Mode",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "Button Light deve ter fundo e texto corretos em Light Mode",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "Button Light deve mudar em Dark Mode",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "Button Outline deve ter borda correta em Light Mode",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "AlertBox Filled Button deve ter cores corretas em Light Mode",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "AlertBox Subtle Button deve ter cores corretas em ambos os temas",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "theme-values.spec.cjs",
+        "title":  "Background-Primary-Primary-700 deve ser igual em ambos os temas",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "verifier-behavior.spec.cjs",
+        "title":  "Verificador deve retornar PASS quando tudo est├í correto",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "verifier-behavior.spec.cjs",
+        "title":  "Verificador deve considerar tokens.incorrect no status",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "verifier-behavior.spec.cjs",
+        "title":  "Verificador deve identificar tokens CSS faltando",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "verifier-behavior.spec.cjs",
+        "title":  "Verificador deve validar dimens├Áes dos tamanhos",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "visual-comparison.spec.cjs",
+        "title":  "Captura Button Filled SM Default - Light Mode",
+        "status":  "passed",
+        "error":  ""
+    },
+    {
+        "file":  "visual-comparison.spec.cjs",
+        "title":  "Compara├º├úo de propriedades Filled SM",
+        "status":  "passed",
+        "error":  ""
+    }
+]

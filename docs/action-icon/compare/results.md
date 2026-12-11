@@ -1,0 +1,179 @@
+# Button: comparação Figma x código
+
+Tolerância por pixel: 24/255 (média RGB). Fonte: {"light":{"fontOk":true,"loadedFaces":["Open Sans 600"]},"dark":{"fontOk":true,"loadedFaces":["Open Sans 600"]}}
+
+## Tema light: 80 variantes
+
+- Dimensão igual ao Figma: 80/80
+- Pixels fora da tolerância (média): 0.64%
+
+| Variante | Size | Estado | Ícone | Figma | Código | Dim | meanDiff | %px>tol | Strip |
+|---|---|---|---|---|---|---|---|---|---|
+| IA | LG | Default | Off | 56x56 | 56x56 | ok | 4.208 | 6.95 | docs/action-icon/compare/strips/light/IA_LG_Default_Off_21618-3380.png |
+| IA | LG | Hover | Off | 56x56 | 56x56 | ok | 4.696 | 6.82 | docs/action-icon/compare/strips/light/IA_LG_Hover_Off_21618-3386.png |
+| IA | LG | Click | Off | 56x56 | 56x56 | ok | 4.368 | 6.79 | docs/action-icon/compare/strips/light/IA_LG_Click_Off_21618-3392.png |
+| IA | LG | Disable | Off | 56x56 | 56x56 | ok | 2.246 | 4.94 | docs/action-icon/compare/strips/light/IA_LG_Disable_Off_21618-3398.png |
+| IA | XS | Default | Off | 32x32 | 32x32 | ok | 1.828 | 2.64 | docs/action-icon/compare/strips/light/IA_XS_Default_Off_21618-3372.png |
+| IA | XS | Hover | Off | 32x32 | 32x32 | ok | 2.348 | 2.54 | docs/action-icon/compare/strips/light/IA_XS_Hover_Off_21618-3374.png |
+| IA | XS | Click | Off | 32x32 | 32x32 | ok | 2.099 | 2.25 | docs/action-icon/compare/strips/light/IA_XS_Click_Off_21618-3376.png |
+| IA | SM | Default | Off | 40x40 | 40x40 | ok | 1.271 | 1.5 | docs/action-icon/compare/strips/light/IA_SM_Default_Off_21618-3384.png |
+| IA | SM | Hover | Off | 40x40 | 40x40 | ok | 1.799 | 1.5 | docs/action-icon/compare/strips/light/IA_SM_Hover_Off_21618-3390.png |
+| IA | SM | Click | Off | 40x40 | 40x40 | ok | 1.576 | 1.5 | docs/action-icon/compare/strips/light/IA_SM_Click_Off_21618-3396.png |
+| IA | MD | Default | Off | 48x48 | 48x48 | ok | 1.073 | 1.35 | docs/action-icon/compare/strips/light/IA_MD_Default_Off_21618-3382.png |
+| IA | MD | Hover | Off | 48x48 | 48x48 | ok | 1.598 | 1.3 | docs/action-icon/compare/strips/light/IA_MD_Hover_Off_21618-3388.png |
+| IA | MD | Click | Off | 48x48 | 48x48 | ok | 1.386 | 1.22 | docs/action-icon/compare/strips/light/IA_MD_Click_Off_21618-3394.png |
+| Outline | XS | Disable | Off | 32x32 | 32x32 | ok | 1.322 | 0.88 | docs/action-icon/compare/strips/light/Outline_XS_Disable_Off_5608-866.png |
+| Outline | XS | Default | Off | 32x32 | 32x32 | ok | 1.263 | 0.78 | docs/action-icon/compare/strips/light/Outline_XS_Default_Off_5608-860.png |
+| Outline | XS | Click | Off | 32x32 | 32x32 | ok | 1.496 | 0.78 | docs/action-icon/compare/strips/light/Outline_XS_Click_Off_5608-864.png |
+| Outline | XS | Hover | Off | 32x32 | 32x32 | ok | 1.785 | 0.68 | docs/action-icon/compare/strips/light/Outline_XS_Hover_Off_5608-862.png |
+| Outline | MD | Click | Off | 48x48 | 48x48 | ok | 1.175 | 0.56 | docs/action-icon/compare/strips/light/Outline_MD_Click_Off_5608-890.png |
+| Outline | SM | Disable | Off | 40x40 | 40x40 | ok | 1.022 | 0.56 | docs/action-icon/compare/strips/light/Outline_SM_Disable_Off_5608-898.png |
+| Outline | MD | Disable | Off | 48x48 | 48x48 | ok | 0.957 | 0.52 | docs/action-icon/compare/strips/light/Outline_MD_Disable_Off_5608-896.png |
+| Outline | SM | Default | Off | 40x40 | 40x40 | ok | 0.969 | 0.5 | docs/action-icon/compare/strips/light/Outline_SM_Default_Off_5608-880.png |
+| Outline | SM | Click | Off | 40x40 | 40x40 | ok | 1.23 | 0.5 | docs/action-icon/compare/strips/light/Outline_SM_Click_Off_5608-892.png |
+| Outline | SM | Hover | Off | 40x40 | 40x40 | ok | 1.602 | 0.44 | docs/action-icon/compare/strips/light/Outline_SM_Hover_Off_5608-886.png |
+| Outline | MD | Default | Off | 48x48 | 48x48 | ok | 0.914 | 0.43 | docs/action-icon/compare/strips/light/Outline_MD_Default_Off_5608-878.png |
+| Outline | LG | Click | Off | 56x56 | 56x56 | ok | 0.846 | 0.41 | docs/action-icon/compare/strips/light/Outline_LG_Click_Off_5608-888.png |
+| Outline | LG | Disable | Off | 56x56 | 56x56 | ok | 0.602 | 0.38 | docs/action-icon/compare/strips/light/Outline_LG_Disable_Off_5608-894.png |
+| Outline | LG | Default | Off | 56x56 | 56x56 | ok | 0.57 | 0.32 | docs/action-icon/compare/strips/light/Outline_LG_Default_Off_5608-876.png |
+| Filled | MD | Click | Off | 48x48 | 48x48 | ok | 0.52 | 0.17 | docs/action-icon/compare/strips/light/Filled_MD_Click_Off_5608-842.png |
+| Light | MD | Click | Off | 48x48 | 48x48 | ok | 0.52 | 0.17 | docs/action-icon/compare/strips/light/Light_MD_Click_Off_21614-3175.png |
+| Filled | LG | Click | Off | 56x56 | 56x56 | ok | 0.264 | 0.13 | docs/action-icon/compare/strips/light/Filled_LG_Click_Off_5608-840.png |
+| Outline | MD | Hover | Off | 48x48 | 48x48 | ok | 1.565 | 0.13 | docs/action-icon/compare/strips/light/Outline_MD_Hover_Off_5608-884.png |
+| Light | LG | Click | Off | 56x56 | 56x56 | ok | 0.264 | 0.13 | docs/action-icon/compare/strips/light/Light_LG_Click_Off_21614-3173.png |
+| IA | SM | Disable | Off | 40x40 | 40x40 | ok | 0.764 | 0.13 | docs/action-icon/compare/strips/light/IA_SM_Disable_Off_21618-3402.png |
+| Light | XS | Click | Off | 32x32 | 32x32 | ok | 0.609 | 0.1 | docs/action-icon/compare/strips/light/Light_XS_Click_Off_21614-3157.png |
+| IA | XS | Disable | Off | 32x32 | 32x32 | ok | 1.071 | 0.1 | docs/action-icon/compare/strips/light/IA_XS_Disable_Off_21618-3378.png |
+| Filled | XS | Click | Off | 32x32 | 32x32 | ok | 0.609 | 0.1 | docs/action-icon/compare/strips/light/Filled_XS_Click_Off_5608-872.png |
+| Outline | LG | Hover | Off | 56x56 | 56x56 | ok | 1.314 | 0.1 | docs/action-icon/compare/strips/light/Outline_LG_Hover_Off_5608-882.png |
+| Filled | MD | Default | Off | 48x48 | 48x48 | ok | 0.477 | 0.09 | docs/action-icon/compare/strips/light/Filled_MD_Default_Off_5608-830.png |
+| Filled | MD | Hover | Off | 48x48 | 48x48 | ok | 0.42 | 0.09 | docs/action-icon/compare/strips/light/Filled_MD_Hover_Off_5608-836.png |
+| Light | MD | Hover | Off | 48x48 | 48x48 | ok | 0.42 | 0.09 | docs/action-icon/compare/strips/light/Light_MD_Hover_Off_21614-3169.png |
+| IA | MD | Disable | Off | 48x48 | 48x48 | ok | 0.637 | 0.09 | docs/action-icon/compare/strips/light/IA_MD_Disable_Off_21618-3400.png |
+| Filled | LG | Default | Off | 56x56 | 56x56 | ok | 0.241 | 0.06 | docs/action-icon/compare/strips/light/Filled_LG_Default_Off_5608-828.png |
+| Filled | LG | Hover | Off | 56x56 | 56x56 | ok | 0.22 | 0.06 | docs/action-icon/compare/strips/light/Filled_LG_Hover_Off_5608-834.png |
+| Filled | SM | Click | Off | 40x40 | 40x40 | ok | 0.569 | 0.06 | docs/action-icon/compare/strips/light/Filled_SM_Click_Off_5608-844.png |
+| Light | LG | Hover | Off | 56x56 | 56x56 | ok | 0.22 | 0.06 | docs/action-icon/compare/strips/light/Light_LG_Hover_Off_21614-3167.png |
+| Light | SM | Click | Off | 40x40 | 40x40 | ok | 0.57 | 0.06 | docs/action-icon/compare/strips/light/Light_SM_Click_Off_21614-3177.png |
+| Filled | SM | Default | Off | 40x40 | 40x40 | ok | 0.518 | 0 | docs/action-icon/compare/strips/light/Filled_SM_Default_Off_5608-832.png |
+| Filled | SM | Hover | Off | 40x40 | 40x40 | ok | 0.455 | 0 | docs/action-icon/compare/strips/light/Filled_SM_Hover_Off_5608-838.png |
+| Filled | LG | Disable | Off | 56x56 | 56x56 | ok | 1.005 | 0 | docs/action-icon/compare/strips/light/Filled_LG_Disable_Off_15009-33193.png |
+| Filled | MD | Disable | Off | 48x48 | 48x48 | ok | 1.04 | 0 | docs/action-icon/compare/strips/light/Filled_MD_Disable_Off_15009-33271.png |
+| Filled | SM | Disable | Off | 40x40 | 40x40 | ok | 1.064 | 0 | docs/action-icon/compare/strips/light/Filled_SM_Disable_Off_15009-33280.png |
+| Subtle | XS | Default | Off | 32x32 | 32x32 | ok | 0.051 | 0 | docs/action-icon/compare/strips/light/Subtle_XS_Default_Off_5608-852.png |
+| Light | XS | Default | Off | 32x32 | 32x32 | ok | 0.084 | 0 | docs/action-icon/compare/strips/light/Light_XS_Default_Off_21614-3153.png |
+| Subtle | XS | Hover | Off | 32x32 | 32x32 | ok | 0.957 | 0 | docs/action-icon/compare/strips/light/Subtle_XS_Hover_Off_5608-854.png |
+| Light | XS | Hover | Off | 32x32 | 32x32 | ok | 0.488 | 0 | docs/action-icon/compare/strips/light/Light_XS_Hover_Off_21614-3155.png |
+| Subtle | XS | Click | Off | 32x32 | 32x32 | ok | 0.393 | 0 | docs/action-icon/compare/strips/light/Subtle_XS_Click_Off_5608-856.png |
+| Subtle | XS | Disable | Off | 32x32 | 32x32 | ok | 0.051 | 0 | docs/action-icon/compare/strips/light/Subtle_XS_Disable_Off_5608-858.png |
+| Light | XS | Disable | Off | 32x32 | 32x32 | ok | 1.044 | 0 | docs/action-icon/compare/strips/light/Light_XS_Disable_Off_21614-3159.png |
+| Filled | XS | Default | Off | 32x32 | 32x32 | ok | 0.553 | 0 | docs/action-icon/compare/strips/light/Filled_XS_Default_Off_5608-868.png |
+| Filled | XS | Hover | Off | 32x32 | 32x32 | ok | 0.488 | 0 | docs/action-icon/compare/strips/light/Filled_XS_Hover_Off_5608-870.png |
+| Filled | XS | Disable | Off | 32x32 | 32x32 | ok | 1.044 | 0 | docs/action-icon/compare/strips/light/Filled_XS_Disable_Off_15009-33285.png |
+| Subtle | LG | Default | Off | 56x56 | 56x56 | ok | 0.029 | 0 | docs/action-icon/compare/strips/light/Subtle_LG_Default_Off_5608-900.png |
+| Light | LG | Default | Off | 56x56 | 56x56 | ok | 0.046 | 0 | docs/action-icon/compare/strips/light/Light_LG_Default_Off_21614-3161.png |
+| Subtle | MD | Default | Off | 48x48 | 48x48 | ok | 0.183 | 0 | docs/action-icon/compare/strips/light/Subtle_MD_Default_Off_5608-902.png |
+| Light | MD | Default | Off | 48x48 | 48x48 | ok | 0.219 | 0 | docs/action-icon/compare/strips/light/Light_MD_Default_Off_21614-3163.png |
+| Subtle | SM | Default | Off | 40x40 | 40x40 | ok | 0.187 | 0 | docs/action-icon/compare/strips/light/Subtle_SM_Default_Off_5608-904.png |
+| Light | SM | Default | Off | 40x40 | 40x40 | ok | 0.228 | 0 | docs/action-icon/compare/strips/light/Light_SM_Default_Off_21614-3165.png |
+| Subtle | LG | Hover | Off | 56x56 | 56x56 | ok | 0.975 | 0 | docs/action-icon/compare/strips/light/Subtle_LG_Hover_Off_5608-906.png |
+| Subtle | MD | Hover | Off | 48x48 | 48x48 | ok | 1.081 | 0 | docs/action-icon/compare/strips/light/Subtle_MD_Hover_Off_5608-908.png |
+| Subtle | SM | Hover | Off | 40x40 | 40x40 | ok | 1.095 | 0 | docs/action-icon/compare/strips/light/Subtle_SM_Hover_Off_5608-910.png |
+| Light | SM | Hover | Off | 40x40 | 40x40 | ok | 0.455 | 0 | docs/action-icon/compare/strips/light/Light_SM_Hover_Off_21614-3171.png |
+| Subtle | LG | Click | Off | 56x56 | 56x56 | ok | 0.365 | 0 | docs/action-icon/compare/strips/light/Subtle_LG_Click_Off_5608-912.png |
+| Subtle | MD | Click | Off | 48x48 | 48x48 | ok | 0.515 | 0 | docs/action-icon/compare/strips/light/Subtle_MD_Click_Off_5608-914.png |
+| Subtle | SM | Click | Off | 40x40 | 40x40 | ok | 0.531 | 0 | docs/action-icon/compare/strips/light/Subtle_SM_Click_Off_5608-916.png |
+| Subtle | LG | Disable | Off | 56x56 | 56x56 | ok | 0.034 | 0 | docs/action-icon/compare/strips/light/Subtle_LG_Disable_Off_5608-918.png |
+| Light | LG | Disable | Off | 56x56 | 56x56 | ok | 1.005 | 0 | docs/action-icon/compare/strips/light/Light_LG_Disable_Off_21614-3179.png |
+| Subtle | MD | Disable | Off | 48x48 | 48x48 | ok | 0.19 | 0 | docs/action-icon/compare/strips/light/Subtle_MD_Disable_Off_5608-920.png |
+| Light | MD | Disable | Off | 48x48 | 48x48 | ok | 1.04 | 0 | docs/action-icon/compare/strips/light/Light_MD_Disable_Off_21614-3181.png |
+| Subtle | SM | Disable | Off | 40x40 | 40x40 | ok | 0.199 | 0 | docs/action-icon/compare/strips/light/Subtle_SM_Disable_Off_5608-922.png |
+| Light | SM | Disable | Off | 40x40 | 40x40 | ok | 1.064 | 0 | docs/action-icon/compare/strips/light/Light_SM_Disable_Off_21614-3183.png |
+
+## Tema dark: 80 variantes
+
+- Dimensão igual ao Figma: 80/80
+- Pixels fora da tolerância (média): 0.46%
+
+| Variante | Size | Estado | Ícone | Figma | Código | Dim | meanDiff | %px>tol | Strip |
+|---|---|---|---|---|---|---|---|---|---|
+| IA | LG | Disable | Off | 56x56 | 56x56 | ok | 4.441 | 7.02 | docs/action-icon/compare/strips/dark/IA_LG_Disable_Off_26219-10644.png |
+| IA | LG | Default | Off | 56x56 | 56x56 | ok | 2.611 | 6.12 | docs/action-icon/compare/strips/dark/IA_LG_Default_Off_26219-10590.png |
+| IA | LG | Hover | Off | 56x56 | 56x56 | ok | 3.102 | 6.06 | docs/action-icon/compare/strips/dark/IA_LG_Hover_Off_26219-10608.png |
+| IA | LG | Click | Off | 56x56 | 56x56 | ok | 2.672 | 4.02 | docs/action-icon/compare/strips/dark/IA_LG_Click_Off_26219-10626.png |
+| IA | XS | Disable | Off | 32x32 | 32x32 | ok | 2.011 | 2.54 | docs/action-icon/compare/strips/dark/IA_XS_Disable_Off_26219-10544.png |
+| IA | SM | Disable | Off | 40x40 | 40x40 | ok | 1.427 | 1.56 | docs/action-icon/compare/strips/dark/IA_SM_Disable_Off_26219-10656.png |
+| IA | MD | Disable | Off | 48x48 | 48x48 | ok | 1.178 | 1.48 | docs/action-icon/compare/strips/dark/IA_MD_Disable_Off_26219-10650.png |
+| Outline | XS | Disable | Off | 32x32 | 32x32 | ok | 1.208 | 0.78 | docs/action-icon/compare/strips/dark/Outline_XS_Disable_Off_26219-10552.png |
+| Light | MD | Default | Off | 48x48 | 48x48 | ok | 0.283 | 0.69 | docs/action-icon/compare/strips/dark/Light_MD_Default_Off_26219-10594.png |
+| IA | SM | Hover | Off | 40x40 | 40x40 | ok | 1.371 | 0.63 | docs/action-icon/compare/strips/dark/IA_SM_Hover_Off_26219-10620.png |
+| IA | XS | Default | Off | 32x32 | 32x32 | ok | 1.173 | 0.59 | docs/action-icon/compare/strips/dark/IA_XS_Default_Off_26219-10526.png |
+| IA | SM | Default | Off | 40x40 | 40x40 | ok | 0.837 | 0.56 | docs/action-icon/compare/strips/dark/IA_SM_Default_Off_26219-10602.png |
+| Outline | SM | Disable | Off | 40x40 | 40x40 | ok | 0.922 | 0.5 | docs/action-icon/compare/strips/dark/Outline_SM_Disable_Off_26219-10584.png |
+| IA | XS | Hover | Off | 32x32 | 32x32 | ok | 1.689 | 0.49 | docs/action-icon/compare/strips/dark/IA_XS_Hover_Off_26219-10532.png |
+| IA | MD | Default | Off | 48x48 | 48x48 | ok | 0.684 | 0.43 | docs/action-icon/compare/strips/dark/IA_MD_Default_Off_26219-10596.png |
+| Light | SM | Default | Off | 40x40 | 40x40 | ok | 0.3 | 0.38 | docs/action-icon/compare/strips/dark/Light_SM_Default_Off_26219-10600.png |
+| Outline | MD | Default | Off | 48x48 | 48x48 | ok | 0.545 | 0.35 | docs/action-icon/compare/strips/dark/Outline_MD_Default_Off_26219-10564.png |
+| Outline | MD | Click | Off | 48x48 | 48x48 | ok | 0.989 | 0.35 | docs/action-icon/compare/strips/dark/Outline_MD_Click_Off_26219-10576.png |
+| Subtle | MD | Default | Off | 48x48 | 48x48 | ok | 0.217 | 0.35 | docs/action-icon/compare/strips/dark/Subtle_MD_Default_Off_26219-10592.png |
+| Subtle | MD | Click | Off | 48x48 | 48x48 | ok | 0.85 | 0.35 | docs/action-icon/compare/strips/dark/Subtle_MD_Click_Off_26219-10628.png |
+| IA | MD | Hover | Off | 48x48 | 48x48 | ok | 1.222 | 0.3 | docs/action-icon/compare/strips/dark/IA_MD_Hover_Off_26219-10614.png |
+| IA | XS | Click | Off | 32x32 | 32x32 | ok | 1.397 | 0.2 | docs/action-icon/compare/strips/dark/IA_XS_Click_Off_26219-10538.png |
+| IA | SM | Click | Off | 40x40 | 40x40 | ok | 1.131 | 0.19 | docs/action-icon/compare/strips/dark/IA_SM_Click_Off_26219-10638.png |
+| Outline | MD | Disable | Off | 48x48 | 48x48 | ok | 0.848 | 0.17 | docs/action-icon/compare/strips/dark/Outline_MD_Disable_Off_26219-10582.png |
+| IA | MD | Click | Off | 48x48 | 48x48 | ok | 0.981 | 0.17 | docs/action-icon/compare/strips/dark/IA_MD_Click_Off_26219-10632.png |
+| Outline | LG | Disable | Off | 56x56 | 56x56 | ok | 0.533 | 0.13 | docs/action-icon/compare/strips/dark/Outline_LG_Disable_Off_26219-10580.png |
+| Filled | LG | Default | Off | 56x56 | 56x56 | ok | 0.124 | 0 | docs/action-icon/compare/strips/dark/Filled_LG_Default_Off_26219-10498.png |
+| Filled | MD | Default | Off | 48x48 | 48x48 | ok | 0.317 | 0 | docs/action-icon/compare/strips/dark/Filled_MD_Default_Off_26219-10500.png |
+| Filled | SM | Default | Off | 40x40 | 40x40 | ok | 0.339 | 0 | docs/action-icon/compare/strips/dark/Filled_SM_Default_Off_26219-10502.png |
+| Filled | LG | Hover | Off | 56x56 | 56x56 | ok | 0.146 | 0 | docs/action-icon/compare/strips/dark/Filled_LG_Hover_Off_26219-10504.png |
+| Filled | MD | Hover | Off | 48x48 | 48x48 | ok | 0.319 | 0 | docs/action-icon/compare/strips/dark/Filled_MD_Hover_Off_26219-10506.png |
+| Filled | SM | Hover | Off | 40x40 | 40x40 | ok | 0.346 | 0 | docs/action-icon/compare/strips/dark/Filled_SM_Hover_Off_26219-10508.png |
+| Filled | LG | Click | Off | 56x56 | 56x56 | ok | 0.11 | 0 | docs/action-icon/compare/strips/dark/Filled_LG_Click_Off_26219-10510.png |
+| Filled | LG | Disable | Off | 56x56 | 56x56 | ok | 0.701 | 0 | docs/action-icon/compare/strips/dark/Filled_LG_Disable_Off_26219-10512.png |
+| Filled | MD | Click | Off | 48x48 | 48x48 | ok | 0.31 | 0 | docs/action-icon/compare/strips/dark/Filled_MD_Click_Off_26219-10514.png |
+| Filled | MD | Disable | Off | 48x48 | 48x48 | ok | 0.864 | 0 | docs/action-icon/compare/strips/dark/Filled_MD_Disable_Off_26219-10516.png |
+| Filled | SM | Click | Off | 40x40 | 40x40 | ok | 0.33 | 0 | docs/action-icon/compare/strips/dark/Filled_SM_Click_Off_26219-10518.png |
+| Filled | SM | Disable | Off | 40x40 | 40x40 | ok | 0.899 | 0 | docs/action-icon/compare/strips/dark/Filled_SM_Disable_Off_26219-10520.png |
+| Subtle | XS | Default | Off | 32x32 | 32x32 | ok | 0.076 | 0 | docs/action-icon/compare/strips/dark/Subtle_XS_Default_Off_26219-10522.png |
+| Light | XS | Default | Off | 32x32 | 32x32 | ok | 0.14 | 0 | docs/action-icon/compare/strips/dark/Light_XS_Default_Off_26219-10524.png |
+| Subtle | XS | Hover | Off | 32x32 | 32x32 | ok | 0.715 | 0 | docs/action-icon/compare/strips/dark/Subtle_XS_Hover_Off_26219-10528.png |
+| Light | XS | Hover | Off | 32x32 | 32x32 | ok | 0.316 | 0 | docs/action-icon/compare/strips/dark/Light_XS_Hover_Off_26219-10530.png |
+| Subtle | XS | Click | Off | 32x32 | 32x32 | ok | 0.706 | 0 | docs/action-icon/compare/strips/dark/Subtle_XS_Click_Off_26219-10534.png |
+| Light | XS | Click | Off | 32x32 | 32x32 | ok | 0.24 | 0 | docs/action-icon/compare/strips/dark/Light_XS_Click_Off_26219-10536.png |
+| Subtle | XS | Disable | Off | 32x32 | 32x32 | ok | 0.058 | 0 | docs/action-icon/compare/strips/dark/Subtle_XS_Disable_Off_26219-10540.png |
+| Light | XS | Disable | Off | 32x32 | 32x32 | ok | 0.773 | 0 | docs/action-icon/compare/strips/dark/Light_XS_Disable_Off_26219-10542.png |
+| Outline | XS | Default | Off | 32x32 | 32x32 | ok | 0.615 | 0 | docs/action-icon/compare/strips/dark/Outline_XS_Default_Off_26219-10546.png |
+| Outline | XS | Hover | Off | 32x32 | 32x32 | ok | 1.163 | 0 | docs/action-icon/compare/strips/dark/Outline_XS_Hover_Off_26219-10548.png |
+| Outline | XS | Click | Off | 32x32 | 32x32 | ok | 0.952 | 0 | docs/action-icon/compare/strips/dark/Outline_XS_Click_Off_26219-10550.png |
+| Filled | XS | Default | Off | 32x32 | 32x32 | ok | 0.277 | 0 | docs/action-icon/compare/strips/dark/Filled_XS_Default_Off_26219-10554.png |
+| Filled | XS | Hover | Off | 32x32 | 32x32 | ok | 0.316 | 0 | docs/action-icon/compare/strips/dark/Filled_XS_Hover_Off_26219-10556.png |
+| Filled | XS | Click | Off | 32x32 | 32x32 | ok | 0.24 | 0 | docs/action-icon/compare/strips/dark/Filled_XS_Click_Off_26219-10558.png |
+| Filled | XS | Disable | Off | 32x32 | 32x32 | ok | 0.773 | 0 | docs/action-icon/compare/strips/dark/Filled_XS_Disable_Off_26219-10560.png |
+| Outline | LG | Default | Off | 56x56 | 56x56 | ok | 0.285 | 0 | docs/action-icon/compare/strips/dark/Outline_LG_Default_Off_26219-10562.png |
+| Outline | SM | Default | Off | 40x40 | 40x40 | ok | 0.584 | 0 | docs/action-icon/compare/strips/dark/Outline_SM_Default_Off_26219-10566.png |
+| Outline | LG | Hover | Off | 56x56 | 56x56 | ok | 0.868 | 0 | docs/action-icon/compare/strips/dark/Outline_LG_Hover_Off_26219-10568.png |
+| Outline | MD | Hover | Off | 48x48 | 48x48 | ok | 1.117 | 0 | docs/action-icon/compare/strips/dark/Outline_MD_Hover_Off_26219-10570.png |
+| Outline | SM | Hover | Off | 40x40 | 40x40 | ok | 1.151 | 0 | docs/action-icon/compare/strips/dark/Outline_SM_Hover_Off_26219-10572.png |
+| Outline | LG | Click | Off | 56x56 | 56x56 | ok | 0.775 | 0 | docs/action-icon/compare/strips/dark/Outline_LG_Click_Off_26219-10574.png |
+| Outline | SM | Click | Off | 40x40 | 40x40 | ok | 1.013 | 0 | docs/action-icon/compare/strips/dark/Outline_SM_Click_Off_26219-10578.png |
+| Subtle | LG | Default | Off | 56x56 | 56x56 | ok | 0.039 | 0 | docs/action-icon/compare/strips/dark/Subtle_LG_Default_Off_26219-10586.png |
+| Light | LG | Default | Off | 56x56 | 56x56 | ok | 0.072 | 0 | docs/action-icon/compare/strips/dark/Light_LG_Default_Off_26219-10588.png |
+| Subtle | SM | Default | Off | 40x40 | 40x40 | ok | 0.231 | 0 | docs/action-icon/compare/strips/dark/Subtle_SM_Default_Off_26219-10598.png |
+| Subtle | LG | Hover | Off | 56x56 | 56x56 | ok | 0.68 | 0 | docs/action-icon/compare/strips/dark/Subtle_LG_Hover_Off_26219-10604.png |
+| Light | LG | Hover | Off | 56x56 | 56x56 | ok | 0.146 | 0 | docs/action-icon/compare/strips/dark/Light_LG_Hover_Off_26219-10606.png |
+| Subtle | MD | Hover | Off | 48x48 | 48x48 | ok | 0.851 | 0 | docs/action-icon/compare/strips/dark/Subtle_MD_Hover_Off_26219-10610.png |
+| Light | MD | Hover | Off | 48x48 | 48x48 | ok | 0.319 | 0 | docs/action-icon/compare/strips/dark/Light_MD_Hover_Off_26219-10612.png |
+| Subtle | SM | Hover | Off | 40x40 | 40x40 | ok | 0.873 | 0 | docs/action-icon/compare/strips/dark/Subtle_SM_Hover_Off_26219-10616.png |
+| Light | SM | Hover | Off | 40x40 | 40x40 | ok | 0.346 | 0 | docs/action-icon/compare/strips/dark/Light_SM_Hover_Off_26219-10618.png |
+| Subtle | LG | Click | Off | 56x56 | 56x56 | ok | 0.681 | 0 | docs/action-icon/compare/strips/dark/Subtle_LG_Click_Off_26219-10622.png |
+| Light | LG | Click | Off | 56x56 | 56x56 | ok | 0.11 | 0 | docs/action-icon/compare/strips/dark/Light_LG_Click_Off_26219-10624.png |
+| Light | MD | Click | Off | 48x48 | 48x48 | ok | 0.31 | 0 | docs/action-icon/compare/strips/dark/Light_MD_Click_Off_26219-10630.png |
+| Subtle | SM | Click | Off | 40x40 | 40x40 | ok | 0.869 | 0 | docs/action-icon/compare/strips/dark/Subtle_SM_Click_Off_26219-10634.png |
+| Light | SM | Click | Off | 40x40 | 40x40 | ok | 0.332 | 0 | docs/action-icon/compare/strips/dark/Light_SM_Click_Off_26219-10636.png |
+| Subtle | LG | Disable | Off | 56x56 | 56x56 | ok | 0.032 | 0 | docs/action-icon/compare/strips/dark/Subtle_LG_Disable_Off_26219-10640.png |
+| Light | LG | Disable | Off | 56x56 | 56x56 | ok | 0.701 | 0 | docs/action-icon/compare/strips/dark/Light_LG_Disable_Off_26219-10642.png |
+| Subtle | MD | Disable | Off | 48x48 | 48x48 | ok | 0.171 | 0 | docs/action-icon/compare/strips/dark/Subtle_MD_Disable_Off_26219-10646.png |
+| Light | MD | Disable | Off | 48x48 | 48x48 | ok | 0.864 | 0 | docs/action-icon/compare/strips/dark/Light_MD_Disable_Off_26219-10648.png |
+| Subtle | SM | Disable | Off | 40x40 | 40x40 | ok | 0.179 | 0 | docs/action-icon/compare/strips/dark/Subtle_SM_Disable_Off_26219-10652.png |
+| Light | SM | Disable | Off | 40x40 | 40x40 | ok | 0.899 | 0 | docs/action-icon/compare/strips/dark/Light_SM_Disable_Off_26219-10654.png |

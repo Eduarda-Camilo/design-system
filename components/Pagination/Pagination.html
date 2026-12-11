@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagination - Design System SENAI BR</title>
+  <link rel="stylesheet" href="../../dist/css/primitives.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-light.css">
+  <link rel="stylesheet" href="../../dist/css/tokens-dark.css">
+  <link rel="stylesheet" href="../../dist/css/size.css">
+  <link rel="stylesheet" href="../../dist/css/typography.css">
+  <link rel="stylesheet" href="Pagination.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: var(--Background-Neutral-Neutral-50);
+      color: var(--Text-Neutral-Neutral-950);
+      min-height: 100vh;
+    }
+    
+    .demo-container {
+      padding: 32px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .demo-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--Text-Neutral-Neutral-950);
+      margin-bottom: 8px;
+    }
+    
+    .demo-description {
+      font-size: 14px;
+      color: var(--Text-Neutral-Neutral-600);
+      margin-bottom: 32px;
+    }
+    
+    .demo-section {
+      margin-bottom: 48px;
+    }
+    
+    .demo-section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--Text-Neutral-Neutral-900);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--Stroke-Neutral-Neutral-150);
+    }
+    
+    .demo-frame {
+      background-color: var(--Background-Neutral-Neutral-50);
+      border: 1px solid var(--Stroke-Neutral-Neutral-200);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    
+    .demo-label {
+      font-size: 12px;
+      color: var(--Text-Neutral-Neutral-600);
+      margin-top: 12px;
+    }
+    
+    /* Theme toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--Background-Neutral-Neutral-50);
+      border: 1px solid var(--Stroke-Neutral-Neutral-200);
+      border-radius: 24px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--Text-Neutral-Neutral-700);
+    }
+    
+    .theme-toggle:hover {
+      background: var(--Background-Neutral-Overlay-Neutral-Overlay-100);
+    }
+    
+    .demo-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" onclick="toggleTheme()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 3a1 1 0 011 1v1a1 1 0 11-2 0V4a1 1 0 011-1zm0 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm9-6a1 1 0 110 2h-1a1 1 0 110-2h1zM5 12a1 1 0 110 2H4a1 1 0 110-2h1zM12 8a4 4 0 100 8 4 4 0 000-8z"/>
+    </svg>
+    <span id="themeLabel">Light</span>
+  </button>
+  
+  <div class="demo-container">
+    <h1 class="demo-title">Pagination Component</h1>
+    <p class="demo-description">
+      Componente de paginação do Design System SENAI BR. Permite navegação entre páginas de conteúdo com suporte a "ir para página".
+    </p>
+    
+    <!-- Pagination Completa -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Paginação Completa</h2>
+      
+      <div class="demo-frame">
+        <nav class="pagination" aria-label="Paginação">
+          <div class="pagination__pages">
+            <button class="pagination__arrow" aria-label="Página anterior" disabled>
+              <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            
+            <button class="pagination__page pagination__page--active" aria-current="page">1</button>
+            <span class="pagination__ellipsis">...</span>
+            <button class="pagination__page">3</button>
+            <button class="pagination__page">4</button>
+            <button class="pagination__page">5</button>
+            <span class="pagination__ellipsis">...</span>
+            <button class="pagination__page">10</button>
+            
+            <button class="pagination__arrow" aria-label="Próxima página">
+              <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+            </button>
+          </div>
+          
+          <div class="pagination__goto">
+            <span class="pagination__goto-label">Ir para página</span>
+            <input type="number" class="pagination__goto-input" placeholder="5" min="1" max="10" aria-label="Número da página">
+            <button class="pagination__goto-submit" aria-label="Ir para página">
+              <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+      <p class="demo-label">Paginação completa com navegação de páginas e "ir para"</p>
+    </section>
+    
+    <!-- Diferentes Posições da Página Ativa -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Diferentes Posições da Página Ativa</h2>
+      
+      <div class="demo-stack">
+        <!-- Início -->
+        <div class="demo-frame">
+          <nav class="pagination" aria-label="Paginação início">
+            <div class="pagination__pages">
+              <button class="pagination__arrow" aria-label="Página anterior" disabled>
+                <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+              </button>
+              
+              <button class="pagination__page pagination__page--active" aria-current="page">1</button>
+              <button class="pagination__page">2</button>
+              <button class="pagination__page">3</button>
+              <button class="pagination__page">4</button>
+              <button class="pagination__page">5</button>
+              <span class="pagination__ellipsis">...</span>
+              <button class="pagination__page">20</button>
+              
+              <button class="pagination__arrow" aria-label="Próxima página">
+                <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+              </button>
+            </div>
+          </nav>
+          <p class="demo-label">Página 1 de 20 (início)</p>
+        </div>
+        
+        <!-- Meio -->
+        <div class="demo-frame">
+          <nav class="pagination" aria-label="Paginação meio">
+            <div class="pagination__pages">
+              <button class="pagination__arrow" aria-label="Página anterior">
+                <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+              </button>
+              
+              <button class="pagination__page">1</button>
+              <span class="pagination__ellipsis">...</span>
+              <button class="pagination__page">9</button>
+              <button class="pagination__page pagination__page--active" aria-current="page">10</button>
+              <button class="pagination__page">11</button>
+              <span class="pagination__ellipsis">...</span>
+              <button class="pagination__page">20</button>
+              
+              <button class="pagination__arrow" aria-label="Próxima página">
+                <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+              </button>
+            </div>
+          </nav>
+          <p class="demo-label">Página 10 de 20 (meio)</p>
+        </div>
+        
+        <!-- Fim -->
+        <div class="demo-frame">
+          <nav class="pagination" aria-label="Paginação fim">
+            <div class="pagination__pages">
+              <button class="pagination__arrow" aria-label="Página anterior">
+                <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+              </button>
+              
+              <button class="pagination__page">1</button>
+              <span class="pagination__ellipsis">...</span>
+              <button class="pagination__page">16</button>
+              <button class="pagination__page">17</button>
+              <button class="pagination__page">18</button>
+              <button class="pagination__page">19</button>
+              <button class="pagination__page pagination__page--active" aria-current="page">20</button>
+              
+              <button class="pagination__arrow" aria-label="Próxima página" disabled>
+                <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+              </button>
+            </div>
+          </nav>
+          <p class="demo-label">Página 20 de 20 (fim)</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Tamanhos -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Tamanhos</h2>
+      
+      <div class="demo-stack">
+        <!-- Small -->
+        <div class="demo-frame">
+          <nav class="pagination pagination--small" aria-label="Paginação pequena">
+            <div class="pagination__pages">
+              <button class="pagination__arrow" aria-label="Página anterior">
+                <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+              </button>
+              <button class="pagination__page">1</button>
+              <button class="pagination__page">2</button>
+              <button class="pagination__page pagination__page--active">3</button>
+              <button class="pagination__page">4</button>
+              <button class="pagination__page">5</button>
+              <button class="pagination__arrow" aria-label="Próxima página">
+                <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+              </button>
+            </div>
+          </nav>
+          <p class="demo-label">Small (28px)</p>
+        </div>
+        
+        <!-- Default -->
+        <div class="demo-frame">
+          <nav class="pagination" aria-label="Paginação padrão">
+            <div class="pagination__pages">
+              <button class="pagination__arrow" aria-label="Página anterior">
+                <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+              </button>
+              <button class="pagination__page">1</button>
+              <button class="pagination__page">2</button>
+              <button class="pagination__page pagination__page--active">3</button>
+              <button class="pagination__page">4</button>
+              <button class="pagination__page">5</button>
+              <button class="pagination__arrow" aria-label="Próxima página">
+                <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+              </button>
+            </div>
+          </nav>
+          <p class="demo-label">Default (32px)</p>
+        </div>
+        
+        <!-- Large -->
+        <div class="demo-frame">
+          <nav class="pagination pagination--large" aria-label="Paginação grande">
+            <div class="pagination__pages">
+              <button class="pagination__arrow" aria-label="Página anterior">
+                <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+              </button>
+              <button class="pagination__page">1</button>
+              <button class="pagination__page">2</button>
+              <button class="pagination__page pagination__page--active">3</button>
+              <button class="pagination__page">4</button>
+              <button class="pagination__page">5</button>
+              <button class="pagination__arrow" aria-label="Próxima página">
+                <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+              </button>
+            </div>
+          </nav>
+          <p class="demo-label">Large (40px)</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Variante Simples -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Variante Simples</h2>
+      
+      <div class="demo-frame">
+        <nav class="pagination pagination--simple" aria-label="Paginação simples">
+          <button class="pagination__arrow" aria-label="Página anterior">
+            <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+          </button>
+          
+          <span class="pagination__info">
+            Página <strong>5</strong> de <strong>20</strong>
+          </span>
+          
+          <button class="pagination__arrow" aria-label="Próxima página">
+            <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+          </button>
+        </nav>
+      </div>
+      <p class="demo-label">Apenas setas com indicador de página atual</p>
+    </section>
+    
+    <!-- Poucas Páginas -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Poucas Páginas (sem ellipsis)</h2>
+      
+      <div class="demo-frame">
+        <nav class="pagination" aria-label="Paginação curta">
+          <div class="pagination__pages">
+            <button class="pagination__arrow" aria-label="Página anterior" disabled>
+              <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            
+            <button class="pagination__page pagination__page--active" aria-current="page">1</button>
+            <button class="pagination__page">2</button>
+            <button class="pagination__page">3</button>
+            <button class="pagination__page">4</button>
+            <button class="pagination__page">5</button>
+            
+            <button class="pagination__arrow" aria-label="Próxima página">
+              <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+      <p class="demo-label">5 páginas - todas visíveis sem ellipsis</p>
+    </section>
+    
+    <!-- Centralizada -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Centralizada</h2>
+      
+      <div class="demo-frame">
+        <nav class="pagination pagination--centered" aria-label="Paginação centralizada">
+          <div class="pagination__pages">
+            <button class="pagination__arrow" aria-label="Página anterior">
+              <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            
+            <button class="pagination__page">1</button>
+            <span class="pagination__ellipsis">...</span>
+            <button class="pagination__page">7</button>
+            <button class="pagination__page pagination__page--active" aria-current="page">8</button>
+            <button class="pagination__page">9</button>
+            <span class="pagination__ellipsis">...</span>
+            <button class="pagination__page">15</button>
+            
+            <button class="pagination__arrow" aria-label="Próxima página">
+              <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+      <p class="demo-label">Paginação centralizada no container</p>
+    </section>
+    
+    <!-- Interativa -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Exemplo Interativo</h2>
+      
+      <div class="demo-frame">
+        <nav class="pagination" aria-label="Paginação interativa" id="interactive-pagination">
+          <div class="pagination__pages">
+            <button class="pagination__arrow" aria-label="Página anterior" id="prev-btn">
+              <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            
+            <div id="page-buttons"></div>
+            
+            <button class="pagination__arrow" aria-label="Próxima página" id="next-btn">
+              <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+            </button>
+          </div>
+          
+          <div class="pagination__goto">
+            <span class="pagination__goto-label">Ir para página</span>
+            <input type="number" class="pagination__goto-input" id="goto-input" placeholder="" min="1">
+            <button class="pagination__goto-submit" aria-label="Ir para página" id="goto-btn">
+              <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+            </button>
+          </div>
+        </nav>
+        
+        <div style="margin-top: 16px; padding: 16px; background: var(--Background-Neutral-Overlay-Neutral-Overlay-50); border-radius: 8px; text-align: center;">
+          <span style="color: var(--Text-Neutral-Neutral-700);">Exibindo página </span>
+          <strong id="current-page-display" style="color: var(--Text-Primary-Primary-700);">1</strong>
+          <span style="color: var(--Text-Neutral-Neutral-700);"> de </span>
+          <strong style="color: var(--Text-Neutral-Neutral-950);">12</strong>
+        </div>
+      </div>
+      <p class="demo-label">Clique nos números ou use as setas para navegar</p>
+    </section>
+  </div>
+  
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const label = document.getElementById('themeLabel');
+      
+      if (html.getAttribute('data-theme') === 'dark') {
+        html.removeAttribute('data-theme');
+        label.textContent = 'Light';
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        label.textContent = 'Dark';
+      }
+    }
+    
+    // Interactive pagination
+    const totalPages = 12;
+    let currentPage = 1;
+    
+    function renderPagination() {
+      const container = document.getElementById('page-buttons');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const gotoInput = document.getElementById('goto-input');
+      const display = document.getElementById('current-page-display');
+      
+      // Update display
+      display.textContent = currentPage;
+      gotoInput.max = totalPages;
+      gotoInput.placeholder = currentPage;
+      
+      // Update arrow states
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage === totalPages;
+      
+      // Build page buttons
+      let html = '';
+      const pages = getVisiblePages(currentPage, totalPages);
+      
+      pages.forEach((page, index) => {
+        if (page === '...') {
+          html += '<span class="pagination__ellipsis">...</span>';
+        } else {
+          const isActive = page === currentPage;
+          html += `<button class="pagination__page ${isActive ? 'pagination__page--active' : ''}" 
+                          ${isActive ? 'aria-current="page"' : ''}
+                          onclick="goToPage(${page})">${page}</button>`;
+        }
+      });
+      
+      container.innerHTML = html;
+    }
+    
+    function getVisiblePages(current, total) {
+      if (total <= 7) {
+        return Array.from({length: total}, (_, i) => i + 1);
+      }
+      
+      const pages = [];
+      
+      if (current <= 4) {
+        // Start
+        pages.push(1, 2, 3, 4, 5, '...', total);
+      } else if (current >= total - 3) {
+        // End
+        pages.push(1, '...', total - 4, total - 3, total - 2, total - 1, total);
+      } else {
+        // Middle
+        pages.push(1, '...', current - 1, current, current + 1, '...', total);
+      }
+      
+      return pages;
+    }
+    
+    function goToPage(page) {
+      if (page >= 1 && page <= totalPages) {
+        currentPage = page;
+        renderPagination();
+      }
+    }
+    
+    document.getElementById('prev-btn').addEventListener('click', () => goToPage(currentPage - 1));
+    document.getElementById('next-btn').addEventListener('click', () => goToPage(currentPage + 1));
+    document.getElementById('goto-btn').addEventListener('click', () => {
+      const input = document.getElementById('goto-input');
+      const page = parseInt(input.value);
+      if (page) {
+        goToPage(page);
+        input.value = '';
+      }
+    });
+    document.getElementById('goto-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        document.getElementById('goto-btn').click();
+      }
+    });
+    
+    // Initial render
+    renderPagination();
+  </script>
+</body>
+</html>

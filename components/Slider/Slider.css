@@ -1,0 +1,14 @@
+/* Slider — Figma "Slider" (12694:9703 / componente Slider): trilha 8px r100 Neutral Overlay 100; preenchimento e thumb Primary 600;
+   thumb 8px (Propriedade 1=Padrão) e 14px, centrado na trilha (Variante 2). Foco, disabled e arraste: palpite (ver docs/pendencias.md). */
+.slider { --slider-thumb: 8px; position: relative; box-sizing: border-box; height: 8px; min-width: 0; border-radius: 100px; background: var(--Background-Neutral-Overlay-Neutral-Overlay-100); cursor: pointer; touch-action: none; user-select: none; }
+.slider::before { content: ''; position: absolute; inset: -8px 0; } /* área de toque maior que a trilha */
+.slider__fill { position: relative; height: 100%; min-width: var(--slider-thumb); border-radius: 100px; background: var(--Background-Primary-Primary-600); }
+.slider__thumb {
+  position: absolute; right: 0; top: 50%; width: var(--slider-thumb); height: var(--slider-thumb); transform: translateY(-50%); box-sizing: border-box;
+  border-radius: 50%; background: var(--Background-Primary-Primary-600); outline: 0;
+}
+.slider:hover, .slider--dragging, .slider:focus-within { --slider-thumb: 14px; }
+.slider__thumb:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: 2px; }
+.slider--disabled { cursor: not-allowed; }
+.slider--disabled .slider__fill, .slider--disabled .slider__thumb { background: var(--Background-Neutral-Overlay-Neutral-Overlay-300); }
+.slider--disabled:hover { --slider-thumb: 8px; }

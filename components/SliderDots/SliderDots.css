@@ -1,0 +1,5 @@
+/* Slider Dots — Figma 24811:18473: pontos 8×8, gap 4 (3 dots = 32, 4 = 44, 5 = 56); ativo Primary 700, demais Overlay 100. */
+.slider-dots { display: inline-flex; align-items: center; gap: 4px; height: 8px; margin: 0; padding: 0; list-style: none; }
+.slider-dots__dot { appearance: none; border: 0; padding: 0; margin: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--Background-Neutral-Overlay-Neutral-Overlay-100); cursor: pointer; }
+.slider-dots__dot--active { background: var(--Background-Primary-Primary-700); }
+.slider-dots__dot:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: 2px; }

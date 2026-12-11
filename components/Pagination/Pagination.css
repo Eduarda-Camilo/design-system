@@ -1,0 +1,26 @@
+/* Pagination — Figma 5223:314 (462x26): páginas 26px (pad 4/8, r8, borda Neutral 150), atual Primary 700, "Ir para página". Sem hover no Figma. */
+.pagination { display: flex; align-items: center; gap: 24px; font-family: var(--Family-Brand), sans-serif; font-size: var(--Body-XXS-Size); line-height: var(--Body-XXS-Line); color: var(--Text-Neutral-Neutral-900); }
+.pagination__pages { display: flex; align-items: center; gap: 4px; }
+.pagination__goto { display: flex; align-items: center; gap: 4px; }
+.pagination__item {
+  box-sizing: border-box; appearance: none; margin: 0; min-width: 27px; height: 26px; padding: 3px 7px; /* Figma: 4/8 com a borda de 1px por DENTRO (box 27/30), então 3/7 + borda */
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--Stroke-Neutral-Neutral-150); border-radius: 8px; background: transparent;
+  font: inherit; color: inherit; font-weight: var(--Weight-Regular); cursor: pointer;
+}
+.pagination__item--ellipsis { border-color: transparent; cursor: default; }
+.pagination__item--current { background: var(--Background-Primary-Primary-700); border-color: transparent; color: var(--Text-Neutral-Light); font-weight: var(--Weight-Semibold); }
+.pagination__item:focus-visible, .pagination__arrow:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: 1px; }
+.pagination__arrow {
+  appearance: none; border: 0; padding: 0; margin: 0; width: 24px; height: 24px; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; color: var(--Icon-Neutral-Neutral-700);
+}
+.pagination__arrow:disabled { cursor: default; opacity: .4; }
+.pagination__arrow-icon { width: 24px; height: 24px; background-color: currentColor;
+  -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.pagination__input {
+  box-sizing: border-box; width: 56px; height: 26px; padding: 4px 8px; margin: 0; text-align: center;
+  border: 1px solid var(--Stroke-Neutral-Neutral-150); border-radius: 8px; background: transparent;
+  font: inherit; color: var(--Color-Primitives-Neutral-800);
+}
+.pagination__input:focus { outline: 0; border-color: var(--Stroke-Primary-Primary-600); }

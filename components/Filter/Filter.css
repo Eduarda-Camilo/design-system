@@ -1,0 +1,11 @@
+/* Filter — Figma 24451:2598 (354x266): pad 24, gap 16, r8, stroke INSIDE; título 20/30 bold + fechar 24; opções (slot, gap 8); botões XS 34 empilhados gap 8. */
+.filter { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 24px; width: 354px; max-width: 100%;
+  background: var(--Background-Neutral-Neutral-50); box-shadow: inset 0 0 0 1px var(--Stroke-Neutral-Neutral-150); border-radius: 8px; font-family: var(--Family-Brand), sans-serif; }
+.filter__header { display: flex; align-items: flex-start; gap: 16px; }
+.filter__title { margin: 0; flex: 1; font-size: var(--Title-L-Size); line-height: var(--Title-L-Line); font-weight: var(--Weight-Bold); color: var(--Text-Neutral-Neutral-950); }
+.filter__close { appearance: none; border: 0; background: transparent; padding: 0; margin: 0; width: 24px; height: 24px; cursor: pointer; color: var(--Icon-Neutral-Neutral-900); display: flex; align-items: center; justify-content: center; }
+.filter__close:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: 2px; border-radius: 4px; }
+.filter__close-icon { width: 24px; height: 24px; background-color: currentColor; -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.filter__options { display: flex; flex-direction: column; gap: 8px; }
+.filter__actions { display: flex; flex-direction: column; gap: 8px; }
+.filter__actions .btn { height: 34px; min-height: 0; padding-top: 8px; padding-bottom: 8px; }

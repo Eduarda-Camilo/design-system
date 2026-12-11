@@ -1,0 +1,100 @@
+{
+ "key": "card-variations:light",
+ "themeUsed": "light",
+ "items": 10,
+ "meanPct": 64.92,
+ "maxPct": 87.96,
+ "maxDim": 468,
+ "results": [
+  {
+   "name": "V1",
+   "pct": 35.46,
+   "meanAbsDiff": 35.764,
+   "figmaSize": "398x602",
+   "codeSize": "398x738",
+   "dw": 0,
+   "dh": 136
+  },
+  {
+   "name": "V2",
+   "pct": 35.52,
+   "meanAbsDiff": 35.801,
+   "figmaSize": "398x602",
+   "codeSize": "398x738",
+   "dw": 0,
+   "dh": 136
+  },
+  {
+   "name": "V3",
+   "pct": 42.48,
+   "meanAbsDiff": 41.698,
+   "figmaSize": "398x538",
+   "codeSize": "398x738",
+   "dw": 0,
+   "dh": 200
+  },
+  {
+   "name": "V4",
+   "pct": 40.9,
+   "meanAbsDiff": 39.177,
+   "figmaSize": "398x538",
+   "codeSize": "398x738",
+   "dw": 0,
+   "dh": 200
+  },
+  {
+   "name": "V5",
+   "pct": 82.91,
+   "meanAbsDiff": 77.972,
+   "figmaSize": "398x350",
+   "codeSize": "398x738",
+   "dw": 0,
+   "dh": 388
+  },
+  {
+   "name": "V6",
+   "pct": 84.17,
+   "meanAbsDiff": 79.854,
+   "figmaSize": "398x350",
+   "codeSize": "398x738",
+   "dw": 0,
+   "dh": 388
+  },
+  {
+   "name": "V7",
+   "pct": 87.96,
+   "meanAbsDiff": 83.442,
+   "figmaSize": "398x270",
+   "codeSize": "398x738",
+   "dw": 0,
+   "dh": 468
+  },
+  {
+   "name": "V8",
+   "pct": 87.87,
+   "meanAbsDiff": 82.971,
+   "figmaSize": "398x286",
+   "codeSize": "398x738",
+   "dw": 0,
+   "dh": 452
+  },
+  {
+   "name": "V9",
+   "pct": 73.94,
+   "meanAbsDiff": 70.352,
+   "figmaSize": "398x434",
+   "codeSize": "398x766",
+   "dw": 0,
+   "dh": 332
+  },
+  {
+   "name": "V10",
+   "pct": 78.01,
+   "meanAbsDiff": 73.41,
+   "figmaSize": "296x410",
+   "codeSize": "296x846",
+   "dw": 0,
+   "dh": 436
+  }
+ ]
+}

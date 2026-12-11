@@ -1,0 +1,210 @@
+/* ============================================
+   SENAI BR Design System - Elevation Tokens
+   Foundation: Shadow & Elevation Scale
+   ============================================ */
+
+:root {
+  /* Brand Shadows */
+  --shadow-primary: 0 0 10px rgba(232, 73, 16, 0.3);
+  --shadow-secondary: 0 0 10px rgba(22, 65, 148, 0.3);
+
+  /* Semantic Shadows */
+  --shadow-danger: 0 0 10px rgba(227, 26, 26, 0.3);
+  --shadow-warning: 0 0 10px rgba(232, 73, 16, 0.3);
+  --shadow-success: 0 0 10px rgba(1, 181, 116, 0.3);
+  --shadow-info: 0 0 10px rgba(0, 134, 255, 0.3);
+
+  /* Neutral Shadows (Light glow on dark backgrounds) */
+  --shadow-neutral-1: 0 0 5px 1px rgba(255, 255, 255, 0.1);
+  --shadow-neutral-2: 0 0 8px 4px rgba(255, 255, 255, 0.1);
+  --shadow-neutral-3: 0 0 8px 4px rgba(255, 255, 255, 0.2);
+  --shadow-neutral-4: 0 0 8px 4px rgba(255, 255, 255, 0.3);
+  --shadow-neutral-5: 0 0 8px 4px rgba(255, 255, 255, 0.4);
+  --shadow-neutral-6: 0 0 8px 4px rgba(255, 255, 255, 0.5);
+
+  /* Combined with Backdrop Blur (for Neutral 1) */
+  --backdrop-blur-neutral-1: blur(8px);
+}
+
+/* ============================================
+   Elevation Documentation Styles
+   ============================================ */
+
+.elevation-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px;
+  background: #222728;
+  min-height: 100vh;
+}
+
+.elevation-header {
+  margin-bottom: 16px;
+}
+
+.elevation-header h1 {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 64px;
+  color: #FFFFFF;
+  margin: 0 0 8px 0;
+}
+
+.elevation-header .subtitle {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  color: #CBD4D6;
+  margin: 0 0 16px 0;
+}
+
+.elevation-header .description {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  color: #CBD4D6;
+  margin: 0;
+  max-width: 1152px;
+}
+
+.elevation-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.elevation-section-title {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 48px;
+  color: #CBD4D6;
+  margin: 0;
+}
+
+.elevation-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.elevation-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 172px;
+}
+
+.elevation-preview {
+  width: 172px;
+  height: 160px;
+  background: #2A2F30;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.elevation-box {
+  width: 100px;
+  height: 100px;
+  background: #FFFFFF;
+  border-radius: 12px;
+}
+
+/* Brand Shadows */
+.elevation-box--primary {
+  box-shadow: var(--shadow-primary);
+}
+
+.elevation-box--secondary {
+  box-shadow: var(--shadow-secondary);
+}
+
+/* Semantic Shadows */
+.elevation-box--danger {
+  box-shadow: var(--shadow-danger);
+}
+
+.elevation-box--warning {
+  box-shadow: var(--shadow-warning);
+}
+
+.elevation-box--success {
+  box-shadow: var(--shadow-success);
+}
+
+.elevation-box--info {
+  box-shadow: var(--shadow-info);
+}
+
+/* Neutral Shadows */
+.elevation-box--neutral-1 {
+  box-shadow: var(--shadow-neutral-1);
+  backdrop-filter: var(--backdrop-blur-neutral-1);
+}
+
+.elevation-box--neutral-2 {
+  box-shadow: var(--shadow-neutral-2);
+}
+
+.elevation-box--neutral-3 {
+  box-shadow: var(--shadow-neutral-3);
+}
+
+.elevation-box--neutral-4 {
+  box-shadow: var(--shadow-neutral-4);
+}
+
+.elevation-box--neutral-5 {
+  box-shadow: var(--shadow-neutral-5);
+}
+
+.elevation-box--neutral-6 {
+  box-shadow: var(--shadow-neutral-6);
+}
+
+.elevation-label {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #CBD4D6;
+  text-align: center;
+}
+
+.elevation-token {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 11px;
+  line-height: 16px;
+  color: #F37021;
+  background: rgba(243, 112, 33, 0.1);
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+/* Footer */
+.elevation-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 32px;
+  border-top: 1px solid #3A3F40;
+}
+
+.elevation-footer .logo {
+  color: #FFFFFF;
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.elevation-footer .label {
+  font-family: 'SENAI Sans', sans-serif;
+  font-size: 14px;
+  color: #CBD4D6;
+}

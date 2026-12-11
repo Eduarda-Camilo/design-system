@@ -1,0 +1,24 @@
+/* Snackbar — Figma 6029:1429: Desktop 408×64 (pad 12/24/12/16, gap 48) / Mobile 293 (coluna, ação sob o texto). r16, bg Neutral 50, anel 4px Overlay 50 por fora, brilho radial 12% da cor do estado. */
+.snackbar { --sb-color: var(--Icon-Semantic-Info-Info-700); --sb-bg: var(--Background-Semantic-Overlay-Info-Info-Overlay-100);
+  position: relative; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 48px; width: 408px; max-width: 100%; padding: 12px 24px 12px 16px; border-radius: 16px; overflow: hidden;
+  background: var(--Background-Neutral-Neutral-50); box-shadow: 0 0 0 4px var(--Background-Neutral-Overlay-Neutral-Overlay-50); font-family: var(--Family-Brand), sans-serif; }
+.snackbar::before { content: ''; position: absolute; width: 462px; height: 462px; left: -46px; top: -420px; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, var(--sb-color), transparent); opacity: 0.12; }
+.snackbar--danger { --sb-color: var(--Icon-Semantic-Danger-Danger-700); --sb-bg: var(--Background-Semantic-Overlay-Danger-Danger-Overlay-100); }
+.snackbar--success { --sb-color: var(--Icon-Semantic-Sucess-Sucess-700); --sb-bg: var(--Background-Semantic-Overlay-Sucess-Sucess-Overlay-100); }
+.snackbar--warning { --sb-color: var(--Icon-Semantic-Warning-Warning-700); --sb-bg: var(--Background-Semantic-Overlay-Warning-Warning-Overlay-100); }
+.snackbar__main { position: relative; display: flex; align-items: center; gap: 16px; min-width: 0; }
+.snackbar__badge { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: var(--sb-bg); color: var(--sb-color); }
+.snackbar__badge-icon { width: 24px; height: 24px; background-color: currentColor; -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.snackbar__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.snackbar__title { margin: 0; font-size: var(--Body-XS-Size); line-height: var(--Body-XS-Line); font-weight: var(--Weight-Bold); color: var(--Text-Neutral-Neutral-950); }
+.snackbar__description { margin: 0; font-size: var(--Body-XXS-Size); line-height: var(--Body-XXS-Line); color: var(--Text-Neutral-Neutral-900); }
+.snackbar__end { position: relative; display: flex; align-items: center; gap: 24px; flex-shrink: 0; }
+.snackbar__action { appearance: none; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; font: var(--Body-XXS-Weight-Semibold) var(--Body-XXS-Size)/var(--Body-XXS-Line) var(--Family-Brand), sans-serif; color: var(--Text-Neutral-Neutral-700); border-radius: 4px; }
+.snackbar__action:hover { text-decoration: underline; }
+.snackbar__action:focus-visible, .snackbar__close:focus-visible { outline: 2px solid var(--Stroke-Primary-Primary-600); outline-offset: 2px; }
+.snackbar__close { appearance: none; border: 0; background: none; padding: 0; margin: 0; width: 24px; height: 24px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: var(--Icon-Neutral-Neutral-700); border-radius: 4px; }
+.snackbar__close-icon { width: 24px; height: 24px; background-color: currentColor; -webkit-mask: var(--btn-icon) center / 100% 100% no-repeat; mask: var(--btn-icon) center / 100% 100% no-repeat; }
+.snackbar--mobile { width: 293px; align-items: center; gap: 16px; padding: 12px 16px; justify-content: flex-start; }
+.snackbar--mobile .snackbar__main { align-items: center; flex: 1; gap: 16px; }
+.snackbar--mobile .snackbar__body { display: flex; flex-direction: column; gap: 24px; flex: 1; min-width: 0; }
+.snackbar--mobile .snackbar__action { align-self: flex-start; }

@@ -1,0 +1,397 @@
+/**
+ * Color Styles - Design System SENAI BR
+ * Design copiado exatamente do Figma (node 14665:112)
+ * Cards: 188x172px, border-radius 16px, padding 32px 12px 12px 12px
+ */
+
+/* ===========================================
+   RESET & BASE
+   =========================================== */
+* {
+  box-sizing: border-box;
+}
+
+/* ===========================================
+   PAGE LAYOUT
+   =========================================== */
+.color-page {
+  font-family: 'Open Sans', sans-serif;
+  background-color: #FFFFFF;
+  color: #22272A;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+[data-theme="dark"] .color-page {
+  background-color: #22272A;
+  color: #FFFFFF;
+}
+
+.color-page__body {
+  max-width: 2244px;
+  margin: 0 auto;
+  padding: 64px 64px 32px 64px;
+}
+
+/* ===========================================
+   HEADER
+   =========================================== */
+.color-page__header {
+  margin-bottom: 48px;
+}
+
+.color-page__subtitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.color-page__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #E84910;
+}
+
+.color-page__subtitle-text {
+  font-size: 14px;
+  font-weight: 400;
+  color: #617379;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+[data-theme="dark"] .color-page__subtitle-text {
+  color: #A7B5B9;
+}
+
+.color-page__title {
+  font-size: 48px;
+  font-weight: 700;
+  color: #22272A;
+  margin: 0;
+  line-height: 1.2;
+}
+
+[data-theme="dark"] .color-page__title {
+  color: #FFFFFF;
+}
+
+/* ===========================================
+   ROW COLOR (Paleta)
+   =========================================== */
+.row-color {
+  margin-bottom: 48px;
+}
+
+/* ===========================================
+   DESCRIPTION COLOR
+   =========================================== */
+.description-color {
+  margin-bottom: 16px;
+}
+
+.description-color__title {
+  font-size: 24px;
+  font-weight: 400;
+  color: #22272A;
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+[data-theme="dark"] .description-color__title {
+  color: #FFFFFF;
+}
+
+.description-color__text {
+  font-size: 14px;
+  font-weight: 400;
+  color: #617379;
+  margin: 0;
+  max-width: 1200px;
+  line-height: 1.6;
+}
+
+[data-theme="dark"] .description-color__text {
+  color: #A7B5B9;
+}
+
+/* ===========================================
+   COLORS CONTAINER
+   Figma: background branco, border-radius 16px, padding 4px, gap 4px
+   =========================================== */
+.colors-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background-color: #FFFFFF;
+  border-radius: 16px;
+}
+
+[data-theme="dark"] .colors-container {
+  background-color: #383E41;
+}
+
+/* ===========================================
+   CARD COLOR
+   Figma specs: 188x172px, border-radius 16px
+   Padding: 32px top, 12px right/bottom/left
+   Gap between texts: 4px
+   =========================================== */
+.card-color {
+  display: flex;
+  flex-direction: column;
+  width: 188px;
+  height: 172px;
+  padding: 32px 12px 12px 12px;
+  border-radius: 16px;
+  gap: 4px;
+  position: relative;
+}
+
+/* Level (50, 100, 200...) - Bold */
+.card-color__level {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  margin: 0;
+}
+
+/* Hex code (#FFF6ED) - Regular, monospace */
+.card-color__hex {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  margin: 0;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+/* Variable name ($color-brandorange-50) - Regular, monospace */
+.card-color__var {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  margin: 0;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  word-break: break-all;
+}
+
+/* Contrast ratio (contrast-ratio: AAA) - Regular */
+.card-color__contrast {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  margin: 0;
+}
+
+/* Color base badge */
+.card-color__base {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  margin-top: 4px;
+  padding: 2px 8px;
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.card-color--light-text .card-color__base {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.card-color--dark-text .card-color__base {
+  background-color: rgba(34, 39, 42, 0.15);
+}
+
+/* Text color variants - Figma uses #22272A for dark text, #FFFFFF for light */
+.card-color--dark-text {
+  color: #22272A;
+}
+
+.card-color--light-text {
+  color: #FFFFFF;
+}
+
+/* ===========================================
+   GRADIENT CARDS
+   =========================================== */
+.card-gradient {
+  display: flex;
+  flex-direction: column;
+  width: 188px;
+  height: 172px;
+  padding: 32px 12px 12px 12px;
+  border-radius: 16px;
+  gap: 4px;
+  position: relative;
+}
+
+.card-gradient__number {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  margin: 0;
+}
+
+.card-gradient__hex {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  margin: 0;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+.card-gradient__var {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  margin: 0;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+/* ===========================================
+   FOOTER
+   =========================================== */
+.color-page__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 0;
+  margin-top: 48px;
+  border-top: 1px solid #E4E8E9;
+}
+
+[data-theme="dark"] .color-page__footer {
+  border-top-color: #475157;
+}
+
+.color-page__footer-logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #22272A;
+}
+
+[data-theme="dark"] .color-page__footer-logo {
+  color: #FFFFFF;
+}
+
+.color-page__footer-text {
+  font-size: 14px;
+  color: #617379;
+}
+
+[data-theme="dark"] .color-page__footer-text {
+  color: #A7B5B9;
+}
+
+/* ===========================================
+   THEME TOGGLE
+   =========================================== */
+.theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #FFFFFF;
+  border: 1px solid #E4E8E9;
+  border-radius: 24px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #22272A;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: #F5F5F5;
+}
+
+[data-theme="dark"] .theme-toggle {
+  background: #383E41;
+  border-color: #475157;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  background: #475157;
+}
+
+/* ===========================================
+   RESPONSIVE
+   =========================================== */
+@media (max-width: 1600px) {
+  .colors-container {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 1200px) {
+  .color-page__body {
+    padding: 32px;
+  }
+  
+  .card-color,
+  .card-gradient {
+    width: 160px;
+    height: 160px;
+    padding: 24px 10px 10px 10px;
+  }
+  
+  .card-color__level,
+  .card-color__hex,
+  .card-color__var,
+  .card-color__contrast,
+  .card-gradient__number,
+  .card-gradient__hex,
+  .card-gradient__var {
+    font-size: 12px;
+    line-height: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .color-page__body {
+    padding: 24px 16px;
+  }
+  
+  .color-page__title {
+    font-size: 32px;
+  }
+  
+  .card-color,
+  .card-gradient {
+    width: 140px;
+    height: 150px;
+    padding: 20px 8px 8px 8px;
+  }
+  
+  .card-color__var,
+  .card-gradient__var {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-color,
+  .card-gradient {
+    width: calc((100% - 8px) / 3);
+    min-width: 100px;
+    height: auto;
+    min-height: 120px;
+  }
+  
+  .card-color__contrast {
+    display: none;
+  }
+}
