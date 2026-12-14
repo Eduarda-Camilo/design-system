@@ -91,3 +91,13 @@ O `.tgz` final também foi validado fora do projeto com Button/Modal/Card/Icon e
 CI sem testes visuais e publicação por tag foram configurados. A release depende da configuração do escopo npm e token/variável de habilitação; consulte [publicação](docs/PUBLICACAO.md). Não houve execução remota nem publicação. Tudo permanece na cópia isolada, na branch final `codex/etapas-1-a-5`. A [entrega](docs/ENTREGA-CODEX.md) registra as cinco etapas e a comparação antes/depois da limpeza.
 
 Consulte [arquitetura](docs/ARQUITETURA.md), [diagnóstico desta preparação](docs/DIAGNOSTICO-PACOTE.md), [validação](docs/VALIDACAO-PACOTE.md) e [pendências existentes](docs/pendencias.md).
+
+## Entradas por ecossistema: /react, /primevue e /tokens
+
+```ts
+import { Button } from '@eduarda.camilo/design-system/react'; // mesmo conteúdo da entrada "." (React)
+import { DsPreset } from '@eduarda.camilo/design-system/primevue'; // preset PrimeVue 4, sem React
+import '@eduarda.camilo/design-system/tokens'; // variáveis CSS; tokens.json traz os mesmos valores
+```
+
+Para usar o DS em um app Vue + PrimeVue (preset, Habilita, fonte, ícones Material Symbols e componentes sem equivalente), veja [VUE-PRIMEVUE.md](./VUE-PRIMEVUE.md).

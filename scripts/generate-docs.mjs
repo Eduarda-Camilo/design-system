@@ -133,7 +133,9 @@ const base = Object.assign(
   ...readdirSync(cssRoot)
     .filter(
       (file) =>
-        file.endsWith('.css') && !['tokens-light.css', 'tokens-dark.css', 'tokens.css'].includes(file),
+        file.endsWith('.css') &&
+        !file.startsWith('primevue-') &&
+        !['tokens-light.css', 'tokens-dark.css', 'tokens.css'].includes(file),
     )
     .map(collect),
 );

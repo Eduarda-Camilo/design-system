@@ -603,6 +603,28 @@
     "./styles.css": "./lib/styles.css",
     "./base.css": "./lib/base.css",
     "./tema-habilita.css": "./lib/themes/tema-habilita.css",
+    "./react": {
+      "import": {
+        "types": "./lib/types/index.d.ts",
+        "default": "./lib/index.js"
+      },
+      "require": {
+        "types": "./lib/types-cjs/index.d.ts",
+        "default": "./lib/index.cjs"
+      }
+    },
+    "./primevue": {
+      "types": "./lib/types/primevue/index.d.ts",
+      "default": "./lib/primevue.js"
+    },
+    "./tokens": {
+      "style": "./dist/css/tokens.css",
+      "default": "./dist/css/tokens.css"
+    },
+    "./primevue/icons.css": "./dist/css/primevue-icons.css",
+    "./primevue/icons-compat.css": "./dist/css/primevue-icons-compat.css",
+    "./primevue/holographic.css": "./dist/css/primevue-holographic.css",
+    "./tokens.json": "./dist/json/tokens.json",
     "./tokens/*": "./dist/css/*",
     "./tokens/json/*": "./dist/json/*",
     "./tokens/scss/*": "./dist/scss/*",
@@ -674,11 +696,12 @@
   ],
   "peerDependencies": {
     "react": ">=18",
-    "react-dom": ">=18"
+    "react-dom": ">=18",
+    "@primeuix/themes": ">=1 <3"
   },
   "scripts": {
-    "build:tokens": "node build-tokens.js",
-    "build:lib": "npm run package:prepare && vite build && tsc -p tsconfig.build.json && node scripts/prepare-types.mjs && node scripts/build-component-css.mjs",
+    "build:tokens": "node build-tokens.js && node scripts/build-token-entries.mjs && node scripts/build-primevue-icons.mjs && node scripts/build-primevue-effects.mjs",
+    "build:lib": "npm run package:prepare && vite build && vite build -c vite.primevue.config.ts && tsc -p tsconfig.build.json && node scripts/prepare-types.mjs && node scripts/build-component-css.mjs",
     "build": "npm run build:tokens && npm run build:lib && npm run build:layers",
     "dev": "vite",
     "typecheck": "tsc --noEmit",
@@ -692,6 +715,7 @@
     "build:layers": "node scripts/build-layers.mjs",
     "test:package:browser": "node tests/packaging/browser.mjs",
     "consumer:install": "node scripts/install-consumer.mjs",
+    "consumer:install:vue": "node scripts/install-consumer.mjs vue-consumer",
     "typecheck:tooling": "tsc -p tsconfig.tooling.json",
     "test:a11y": "playwright test tests/a11y.spec.ts tests/estrutura.spec.ts",
     "docs:generate": "node scripts/generate-docs.mjs && node scripts/generate-component-readmes.mjs",
@@ -708,7 +732,10 @@
     "changeset": "changeset",
     "version:packages": "changeset version && node scripts/sync-package-versions.mjs",
     "release:publish": "node scripts/publish-packages.mjs",
-    "docs:check": "tsc -p tsconfig.readmes.json"
+    "docs:check": "tsc -p tsconfig.readmes.json",
+    "test:package:primevue": "node --test tests/packaging/primevue.mjs",
+    "test:parity": "node tests/parity/parity.mjs",
+    "test:package:vue": "node tests/packaging/vue-browser.mjs"
   },
   "keywords": [
     "design-system",
@@ -724,6 +751,7 @@
     "@changesets/cli": "2.31.1",
     "@material-symbols/font-300": "^0.50.0",
     "@playwright/test": "^1.65.2",
+    "@primeuix/themes": "^2.0.3",
     "@storybook/addon-a11y": "11.0.3",
     "@storybook/addon-docs": "11.0.3",
     "@storybook/react-vite": "11.0.3",
@@ -746,5 +774,16 @@
   },
   "dependencies": {
     "@fontsource/open-sans": "^5.3.1"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "@primeuix/themes": {
+      "optional": true
+    }
   }
 }
