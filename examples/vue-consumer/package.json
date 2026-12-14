@@ -1,0 +1,22 @@
+{
+  "name": "dn-ds-vue-consumer",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4176 --strictPort",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@eduarda.camilo/design-system": "file:../../artifacts/eduarda.camilo-design-system-0.2.0.tgz",
+    "@fontsource/open-sans": "^5.3.1",
+    "@material-symbols/font-300": "^0.50.0",
+    "@primeuix/themes": "^2.0.3",
+    "primevue": "^4.5.5",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^8.4.2"
+  }
+}

@@ -36,6 +36,10 @@ import { SaveIcon } from '@eduarda.camilo/design-system';
 
 Tema Dark: `<Theme mode="dark">` ou `<html data-theme="dark">`. A fonte Open Sans é autohospedada (`@fontsource/open-sans`): o build não depende do Google Fonts.
 
+## Uso no Vue + PrimeVue
+
+O pacote tem entradas separadas: `/react` (componentes), `/primevue` (preset PrimeVue 4, sem React) e `/tokens` (variáveis CSS e JSON), todas geradas dos mesmos tokens. Guia completo, com ícones Material Symbols e lista de componentes sem equivalente: [docs/VUE-PRIMEVUE.md](docs/VUE-PRIMEVUE.md).
+
 ## Ícones (Material Symbols, fonte local)
 
 Os ícones são os do Figma: **Material Symbols Rounded, weight 300, Fill 0 (outlined), Grade 0**, com o tamanho óptico (`opsz`, 20–48) acompanhando o tamanho do ícone. Usam a **fonte variável** do pacote `@material-symbols/font-300` (`rounded.css`), importada pelo próprio `Icon` e embutida no `styles.css`: não há SVG gerado nem link externo do Google Fonts, e a fonte carrega sozinha.

@@ -6,7 +6,8 @@ import { projectRoot } from './library-entries.mjs';
 const npm = process.env.npm_execpath;
 if (!npm) throw new Error('Execute com npm run consumer:install.');
 const pkg = JSON.parse(readFileSync(resolve(projectRoot, 'package.json'), 'utf8'));
-const root = resolve(projectRoot, 'examples/consumer');
+const name = process.argv[2] ?? 'consumer'; // `consumer` (React) ou `vue-consumer` (Vue + PrimeVue)
+const root = resolve(projectRoot, 'examples', name);
 const file = resolve(root, 'package.json');
 const consumer = JSON.parse(readFileSync(file, 'utf8'));
 const archive = `${pkg.name.replace('@', '').replace('/', '-')}-${pkg.version}.tgz`;

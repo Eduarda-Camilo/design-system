@@ -15,3 +15,4 @@ Thumbs.db
 artifacts/
 .npm-cache/
 examples/consumer/package-lock.json
+examples/vue-consumer/package-lock.json
