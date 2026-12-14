@@ -21,6 +21,7 @@ test('exports /react, /primevue e /tokens apontam para arquivos que existem', ()
     pkg.exports['./tokens.json'],
     pkg.exports['./primevue/icons.css'],
     pkg.exports['./primevue/icons-compat.css'],
+    pkg.exports['./primevue/holographic.css'],
   ]) {
     assert.ok(existsSync(resolve(projectRoot, file)), `faltando: ${file}`);
   }

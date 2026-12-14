@@ -73,8 +73,12 @@ const habilitaOverlays = Object.fromEntries(
   Object.entries(habilitaRoot).filter(([n]) => n.startsWith('Overlay-')),
 );
 
+const overlays = Object.fromEntries(
+  Object.entries(primitives).filter(([name]) => name.startsWith('Overlay-')),
+);
 const tokens = {
   primitives: palettes,
+  overlays,
   light,
   dark,
   size,

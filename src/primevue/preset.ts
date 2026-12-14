@@ -1,6 +1,7 @@
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 import generated from './tokens.generated.json';
+import { dsCss } from './css';
 
 const tokens = generated;
 
@@ -11,6 +12,11 @@ export type DsMode = 'light' | 'dark';
 export interface DsPresetOptions {
   /** `default` = tema padrão (primária laranja). `habilita` = tema Habilita (primária azul, secundária laranja). */
   variant?: DsVariant;
+  /**
+   * Troca os ícones SVG embutidos do PrimeVue (seta do Select, "x" do Dialog/Toast, check, separador do Breadcrumb, selo do Toast)
+   * por Material Symbols via CSS. Exige a fonte `Material Symbols Rounded` carregada no app. Padrão: true.
+   */
+  icons?: boolean;
 }
 
 const STEPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'] as const;
@@ -114,9 +120,25 @@ export function dsPresetDefinition(options: DsPresetOptions = {}) {
     const hoverOverlay = c('Background-Neutral-Overlay-Neutral-Overlay-50');
     const dropShadow = `0 4px 12px ${c('Shadow-Neutral-Overlay-Neutral-Overlay-100')}`;
     const primaryOverlay = (n: number) => c(`Background-Primary-Overlay-Primary-Overlay-${n}`);
+    const overlays = tokens.overlays as Flat;
+    const holo =
+      variant === 'habilita'
+        ? { fillSec: overlays['Overlay-Info-300'], fillSecSoft: overlays['Overlay-Info-100'] }
+        : { fillSec: c('Background-Secondary-Overlay-Secondary-Overlay-300'), fillSecSoft: c('Background-Secondary-Overlay-Secondary-Overlay-100') };
     return {
       t, c, sev, surface, surfaceRaised, stroke, text, textStrong, hoverOverlay, primaryOverlay, disabledText,
       semantic: {
+        // Tokens próprios do DS (viram --p-ds-*): selos de severidade do Toast e preenchimentos do Holographic Gradients.
+        ds: {
+          icon: { primary: c('Icon-Primary-Primary-700') },
+          severity: {
+            info: { icon: sev.info.icon, tint: sev.info.tint },
+            success: { icon: sev.success.icon, tint: sev.success.tint },
+            warn: { icon: sev.warn.icon, tint: sev.warn.tint },
+            danger: { icon: sev.danger.icon, tint: sev.danger.tint },
+          },
+          holo: { ...holo, fillPri: primaryOverlay(300), fillPriSoft: primaryOverlay(100) },
+        },
         primary: {
           color: c('Background-Primary-Primary-700'),
           contrastColor: c('Text-Neutral-Light'),
@@ -202,18 +224,34 @@ export function dsPresetDefinition(options: DsPresetOptions = {}) {
   const dark = scheme('dark');
 
   /** Componentes: só o que o Aura não resolve sozinho a partir de primitive/semantic. */
-  const component = (s: typeof light) => ({
+  const component = (s: typeof light) => {
+    const px = (key: string) => sizeOf(key);
+    const stroke = (name: string) => s.c(name);
+    return {
     button: {
       root: {
-        borderRadius: sizeOf('Corner-XS'),
-        paddingX: sizeOf('Spacing-M'),
-        paddingY: sizeOf('Spacing-XS'),
-        gap: sizeOf('Spacing-XXS'),
+        borderRadius: px('Corner-XS'),
+        paddingX: px('Spacing-M'),
+        paddingY: px('Spacing-XS'),
+        gap: px('Spacing-XXS'),
         iconOnlyWidth: '48px',
         label: { fontWeight: type['Weight-Semibold'] },
-        sm: { fontSize: type['Body-XS-Size'], paddingX: sizeOf('Spacing-S'), paddingY: sizeOf('Spacing-XXS') },
-        lg: { fontSize: type['Body-M-Size'], paddingX: sizeOf('Spacing-L'), paddingY: sizeOf('Spacing-S') },
+        sm: { fontSize: type['Body-XS-Size'], paddingX: px('Spacing-S'), paddingY: px('Spacing-XXS') },
+        lg: { fontSize: type['Body-M-Size'], paddingX: px('Spacing-L'), paddingY: px('Spacing-S') },
       },
+      // Altura fixa (56/48/40), sem borda (o contorno do outline é sombra interna), line-height e raio por tamanho, desabilitado em overlay.
+      css: () => `
+.p-button{box-sizing:border-box;height:48px;border:none;line-height:${type['Body-S-Line']};font-weight:${type['Weight-Semibold']};opacity:1}
+.p-button-lg{height:56px;line-height:${type['Body-M-Line']}}
+.p-button-sm{height:40px;border-radius:${px('Corner-XXS')};line-height:${type['Body-XS-Line']}}
+.p-button-xs{height:32px;padding:${px('Spacing-XXS')} ${px('Spacing-XS')};gap:${px('Spacing-XXXS')};border-radius:${px('Corner-XXS')};font-size:${type['Body-XXS-Size']};line-height:${type['Body-XXS-Line']}}
+.p-button-icon-only{width:48px;padding:0}.p-button-icon-only.p-button-lg{width:56px}.p-button-icon-only.p-button-sm{width:40px}
+.p-button.p-button-outlined{box-shadow:inset 0 0 0 1.5px ${stroke('Stroke-Primary-Primary-700')}}
+.p-button.p-button-outlined:not(:disabled):hover{box-shadow:inset 0 0 0 1.5px ${stroke('Stroke-Primary-Primary-600')}}
+.p-button.p-button-outlined:not(:disabled):active{box-shadow:inset 0 0 0 1.5px ${stroke('Stroke-Primary-Primary-800')}}
+.p-button:disabled:not(.p-button-outlined):not(.p-button-text){background:${s.primaryOverlay(300)};color:${s.c('Text-Neutral-Light')}}
+.p-button.p-button-outlined:disabled{box-shadow:inset 0 0 0 1.5px ${s.primaryOverlay(300)};color:${s.primaryOverlay(300)}}
+.p-button.p-button-text:disabled{color:${s.primaryOverlay(300)}}`,
       colorScheme: {
         root: {
           success: { background: s.sev.success.bg, hoverBackground: pal.success['800'], activeBackground: pal.success['900'], borderColor: s.sev.success.bg, hoverBorderColor: pal.success['800'], activeBorderColor: pal.success['900'], color: s.c('Text-Neutral-Light') },
@@ -230,21 +268,48 @@ export function dsPresetDefinition(options: DsPresetOptions = {}) {
       },
     },
     inputtext: {
-      root: { paddingX: '12px', paddingY: '10px', borderRadius: sizeOf('Corner-XS'), sm: { fontSize: type['Body-XS-Size'], paddingX: '12px', paddingY: '8px' }, lg: { fontSize: type['Body-M-Size'], paddingX: '16px', paddingY: '12px' } },
+      root: { paddingX: px('Spacing-S'), paddingY: px('Spacing-XXS'), borderRadius: px('Corner-XS'), sm: { fontSize: type['Body-XS-Size'], paddingX: px('Spacing-S'), paddingY: '6px' }, lg: { fontSize: type['Body-M-Size'], paddingX: px('Spacing-S'), paddingY: px('Spacing-XS') } },
+      // Alturas do DS: lg 56 / md 48 / sm 40; raios 16 / 12 / 8; linha por tamanho
+      css: () => `
+.p-inputtext{height:48px;line-height:${type['Body-S-Line']};box-sizing:border-box}
+.p-inputtext-lg{height:56px;border-radius:${px('Corner-S')};line-height:${type['Body-M-Line']}}
+.p-inputtext-sm{height:40px;border-radius:${px('Corner-XXS')};line-height:${type['Body-XS-Line']}}`,
+    },
+    select: {
+      root: { sm: { fontSize: type['Body-XS-Size'], paddingX: px('Spacing-XS'), paddingY: '6px' }, lg: { fontSize: type['Body-M-Size'], paddingX: px('Spacing-XS'), paddingY: px('Spacing-XS') } },
+      css: () => `
+.p-select{height:48px;box-sizing:border-box;align-items:center}
+.p-select-label{line-height:${type['Body-S-Line']}}
+.p-select-lg{height:56px;border-radius:${px('Corner-S')}}.p-select-lg .p-select-label{line-height:${type['Body-M-Line']}}
+.p-select-sm{height:40px;border-radius:${px('Corner-XXS')}}.p-select-sm .p-select-label{line-height:${type['Body-XS-Line']}}`,
+    },
+    checkbox: {
+      root: { borderRadius: px('Corner-XXS') },
+      colorScheme: { root: { borderColor: s.c('Stroke-Neutral-Neutral-200'), hoverBorderColor: s.c('Stroke-Primary-Primary-700') } },
+    },
+    toggleswitch: {
+      root: { width: '54px', height: '28px', borderRadius: px('Corner-S'), gap: px('Spacing-4XS'), borderWidth: '0' },
+      handle: { size: '24px' },
+      colorScheme: {
+        root: { background: s.hoverOverlay, hoverBackground: s.hoverOverlay, checkedBackground: s.c('Background-Primary-Primary-700'), checkedHoverBackground: s.c('Background-Primary-Primary-700'), borderColor: 'transparent', hoverBorderColor: 'transparent', checkedBorderColor: 'transparent', checkedHoverBorderColor: 'transparent' },
+        handle: { background: s.c('Background-Primary-Primary-700'), hoverBackground: s.c('Background-Primary-Primary-600'), checkedBackground: s.c('Background-Neutral-Neutral-50'), checkedHoverBackground: s.c('Background-Neutral-Overlay-Neutral-Overlay-700') },
+      },
+      css: () => `.p-toggleswitch-slider{box-shadow:0 0 0 1px ${s.c('Stroke-Neutral-Neutral-200')}}.p-toggleswitch-checked .p-toggleswitch-slider{box-shadow:none}`,
     },
     breadcrumb: {
-      root: { padding: '0', background: 'transparent', gap: sizeOf('Spacing-XXXS'), transitionDuration: '0.2s' },
-      item: { borderRadius: sizeOf('Corner-4XS'), gap: sizeOf('Spacing-XXXS') },
+      root: { padding: '0', background: 'transparent', gap: px('Spacing-XXXS'), transitionDuration: '0.2s' },
+      item: { borderRadius: px('Corner-4XS'), gap: px('Spacing-XXXS') },
       colorScheme: {
         item: { color: s.c('Text-Neutral-Neutral-700'), hoverColor: s.textStrong, icon: { color: s.c('Icon-Neutral-Neutral-700'), hoverColor: s.c('Icon-Neutral-Neutral-900') } },
         separator: { color: s.c('Icon-Neutral-Neutral-500') },
       },
+      css: () => `.p-breadcrumb{font-size:${type['Body-XXS-Size']};line-height:${type['Body-XXS-Line']}}.p-breadcrumb-item-link:hover{font-weight:${type['Weight-Semibold']}}`,
     },
     toast: {
-      root: { width: '408px', borderRadius: sizeOf('Corner-S'), borderWidth: '0', blur: '0' },
+      root: { width: '408px', borderRadius: px('Corner-S'), borderWidth: '0', blur: '0' },
       icon: { size: '24px' },
-      content: { padding: '12px 16px', gap: sizeOf('Spacing-S') },
-      text: { gap: sizeOf('Spacing-4XS') },
+      content: { padding: '12px 16px', gap: px('Spacing-S') },
+      text: { gap: px('Spacing-4XS') },
       summary: { fontWeight: type['Weight-Bold'], fontSize: type['Body-XS-Size'] },
       detail: { fontWeight: type['Weight-Regular'], fontSize: type['Body-XXS-Size'] },
       colorScheme: Object.fromEntries(
@@ -260,15 +325,17 @@ export function dsPresetDefinition(options: DsPresetOptions = {}) {
           },
         ]),
       ),
+      css: () => `.p-toast-summary{line-height:${type['Body-XS-Line']}}.p-toast-detail{line-height:${type['Body-XXS-Line']};margin:0}`,
     },
     dialog: {
-      root: { borderRadius: sizeOf('Corner-S') },
-      header: { padding: sizeOf('Spacing-M'), gap: sizeOf('Spacing-M') },
+      root: { borderRadius: px('Corner-S') },
+      header: { padding: px('Spacing-M'), gap: px('Spacing-M') },
       title: { fontSize: type['Title-L-Size'], fontWeight: type['Weight-Bold'] },
-      content: { padding: `0 ${sizeOf('Spacing-M')} ${sizeOf('Spacing-M')}` },
-      footer: { padding: `0 ${sizeOf('Spacing-M')} ${sizeOf('Spacing-M')}`, gap: sizeOf('Spacing-S') },
+      content: { padding: `0 ${px('Spacing-M')} ${px('Spacing-M')}` },
+      footer: { padding: `0 ${px('Spacing-M')} ${px('Spacing-M')}`, gap: px('Spacing-S') },
+      css: () => `.p-dialog{border:none;box-shadow:inset 0 0 0 1px var(--p-content-border-color)}.p-dialog-title{line-height:${type['Title-L-Line']};color:var(--p-text-hover-color)}`,
     },
-    confirmdialog: { icon: { size: '24px' }, content: { gap: sizeOf('Spacing-S') } },
+    confirmdialog: { icon: { size: '24px' }, content: { gap: px('Spacing-S') } },
     datatable: {
       colorScheme: {
         root: { borderColor: s.stroke },
@@ -279,24 +346,40 @@ export function dsPresetDefinition(options: DsPresetOptions = {}) {
         footerCell: { background: 'transparent', borderColor: s.stroke, color: s.c('Text-Neutral-Neutral-800') },
         footer: { background: 'transparent', borderColor: s.stroke, color: s.c('Text-Neutral-Neutral-800') },
       },
-      headerCell: { padding: '12px 4px', gap: sizeOf('Spacing-XXS') },
-      bodyCell: { padding: '8px 4px' },
+      headerCell: { padding: '12px 4px', gap: px('Spacing-XXS') },
+      bodyCell: { padding: '4px' },
       footerCell: { padding: '12px 4px' },
       columnTitle: { fontWeight: type['Weight-Semibold'] },
+      css: () => `.p-datatable{font-size:${type['Body-XS-Size']};line-height:${type['Body-XS-Line']}}.p-datatable-tbody>tr>td{height:64px;box-sizing:border-box}`,
     },
     tabs: {
+      tab: { padding: `0 ${px('Spacing-M')}`, gap: px('Spacing-XS'), fontWeight: type['Weight-Regular'], borderWidth: '0' },
+      activeBar: { height: '2px', bottom: '0' },
+      tablist: { borderWidth: '0' },
       colorScheme: {
-        tab: { background: 'transparent', hoverBackground: s.primaryOverlay(50), activeBackground: 'transparent', borderColor: s.stroke, hoverBorderColor: s.stroke, activeBorderColor: s.c('Stroke-Primary-Primary-700'), color: s.c('Text-Neutral-Neutral-700'), hoverColor: s.text, activeColor: s.text },
+        tab: { background: 'transparent', hoverBackground: s.primaryOverlay(50), activeBackground: 'transparent', borderColor: 'transparent', hoverBorderColor: 'transparent', activeBorderColor: 'transparent', color: s.c('Text-Neutral-Neutral-900'), hoverColor: s.c('Text-Neutral-Neutral-900'), activeColor: s.c('Text-Neutral-Neutral-900') },
         tabpanel: { background: 'transparent', color: s.text },
         activeBar: { background: s.c('Stroke-Primary-Primary-700') },
       },
+      css: () => `.p-tab{height:48px;box-sizing:border-box;font-family:inherit;font-size:${type['Body-XS-Size']};line-height:${type['Body-XS-Line']}}.p-tab-active{font-weight:${type['Weight-Semibold']}}.p-tab:hover{border-radius:${px('Corner-XXS')} ${px('Corner-XXS')} 0 0}`,
     },
     tooltip: {
-      root: { maxWidth: '240px', gutter: '4px', padding: `${sizeOf('Spacing-XXS')} ${sizeOf('Spacing-XS')}`, borderRadius: sizeOf('Corner-XXS') },
+      root: { maxWidth: '240px', gutter: '4px', padding: `${px('Spacing-XXS')} ${px('Spacing-XS')}`, borderRadius: px('Corner-XXS') },
       colorScheme: { root: { background: s.c('Background-Neutral-Overlay-Neutral-Overlay-900'), color: s.textStrong } },
     },
-    tag: { root: { fontSize: type['Body-XXS-Size'], fontWeight: type['Weight-Semibold'], padding: `${sizeOf('Spacing-4XS')} ${sizeOf('Spacing-XXS')}`, gap: sizeOf('Spacing-XXXS') } },
-  });
+    tag: {
+      root: { fontSize: type['Body-XS-Size'], fontWeight: type['Weight-Regular'], padding: `${px('Spacing-XXXS')} ${px('Spacing-XXS')}`, gap: px('Spacing-XXXS'), borderRadius: px('Corner-XXS') },
+      colorScheme: {
+        success: { background: s.sev.success.tint, color: s.text },
+        info: { background: s.sev.info.tint, color: s.text },
+        warn: { background: s.sev.warn.tint, color: s.text },
+        danger: { background: s.sev.danger.tint, color: s.text },
+        secondary: { background: s.hoverOverlay, color: s.text },
+      },
+      css: () => `.p-tag{line-height:${type['Body-XS-Line']}}`,
+    },
+  };
+  };
 
   const radius = {
     none: sizeOf('Corner-None'),
@@ -365,16 +448,10 @@ function darkSurface(neutral: Scale, dark: { c: (key: string) => string }): Scal
   };
 }
 
-/** CSS global que o Aura não cobre (fonte e tipografia de base). */
-export function dsGlobalCss(): string {
-  const type = tokens.typography as Flat;
-  return `:root{--p-font-family:'${type['Family-Plain']}',sans-serif}.p-component{font-family:var(--p-font-family);font-size:${type['Body-S-Size']};line-height:${type['Body-S-Line']}}`;
-}
-
 type PresetResult = ReturnType<typeof definePreset>;
 
 /** Cria o preset PrimeVue 4 (Aura + tokens do DS). */
 export function createDsPreset(options: DsPresetOptions = {}): PresetResult {
   const definition = dsPresetDefinition(options);
-  return definePreset(Aura, { ...definition, css: () => dsGlobalCss() } as unknown as Parameters<typeof definePreset>[1]);
+  return definePreset(Aura, { ...definition, css: dsCss(options.icons !== false) } as unknown as Parameters<typeof definePreset>[1]);
 }

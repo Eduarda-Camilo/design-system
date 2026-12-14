@@ -1,7 +1,8 @@
 import { createDsPreset } from './preset';
 import iconMap from './icon-map.json';
 
-export { createDsPreset, dsPresetDefinition, dsGlobalCss } from './preset';
+export { createDsPreset, dsPresetDefinition } from './preset';
+export { dsGlobalCss, dsIconCss, dsToastCss } from './css';
 export type { DsPresetOptions, DsVariant, DsMode } from './preset';
 
 /** Preset PrimeVue 4 com o tema padrão do DS (primária laranja). */

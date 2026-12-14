@@ -12,6 +12,7 @@ Cada time importa só o que usa. Tudo é gerado da mesma fonte de tokens (`varia
 | `@eduarda.camilo/design-system/primevue` | Preset PrimeVue 4 (`DsPreset`, `DsHabilitaPreset`, `createDsPreset`) e o mapa de ícones | `@primeuix/themes` (e `primevue`). **Não depende de React.** |
 | `@eduarda.camilo/design-system/primevue/icons.css` | Classes `ms` / `ms-*` (Material Symbols) | fonte Material Symbols |
 | `@eduarda.camilo/design-system/primevue/icons-compat.css` | Faz `pi pi-check` etc. renderizarem Material Symbols, sem mudar o código | fonte Material Symbols |
+| `@eduarda.camilo/design-system/primevue/holographic.css` | Holographic Gradients (mesmo CSS do componente do DS), com as cores do preset | `DsPreset` ou `DsHabilitaPreset` |
 | `@eduarda.camilo/design-system/tokens` | Todas as variáveis CSS (`--Background-Primary-Primary-700`, `--Corner-XS`, ...) num arquivo | nada |
 | `@eduarda.camilo/design-system/tokens.json` | Os mesmos tokens em JSON (chaves = nome da variável sem `--`) | nada |
 
@@ -125,9 +126,11 @@ O tamanho do ícone é `1.5em` (24 px num texto de 16 px, como no DS). Ajuste co
 
 Qualquer prop que aceite uma classe de ícone funciona com `ms ms-*`: `icon` em `Button`, `Tag`, `Chip`, `SplitButton`, `Message`/`InlineMessage` (`icon`), itens de `Menu`/`Menubar`/`TieredMenu`/`ContextMenu`/`PanelMenu`/`Breadcrumb` (`item.icon`, `home.icon`), `Tree` (`expandedIcon`, `collapsedIcon`, `icon` do nó), `Steps`, `TabMenu`, `Timeline`, `ConfirmDialog` (`icon`) e `confirm.require({ icon: 'ms ms-warning' })`.
 
-### 5.3 Ícones SVG internos: use os slots
+### 5.3 Ícones SVG internos
 
-Os ícones embutidos do PrimeVue 4 (seta do `Select`, "x" do `Dialog`, check do `Checkbox` etc.) são componentes SVG, não classes. Para trocá-los, use os slots de cada componente:
+**Os mais visíveis já são trocados pelo preset, via CSS** (a seta do `Select`/`MultiSelect`, o separador do `Breadcrumb`, o "x" do `Dialog` e do `Toast`, o check do `Checkbox` e o selo de severidade do `Toast`), desde que a fonte Material Symbols esteja carregada. Para desligar: `createDsPreset({ icons: false })`. Os demais ícones SVG embutidos continuam sendo trocados pelos slots de cada componente:
+
+Os ícones embutidos do PrimeVue 4 são componentes SVG, não classes. Fora os listados acima, troque-os pelos slots de cada componente:
 
 ```vue
 <Select v-model="valor" :options="opcoes">
@@ -240,9 +243,30 @@ Observações: `pi-info` e `pi-info-circle` usam o mesmo `info` (o ícone do DS)
 | `semantic.colorScheme.light/dark` | `Light Mode` / `Dark Mode`: `surface`, `text`, `content`, `formField` (fundo, borda, foco, inválido), `overlay`, `list`, `navigation`, `highlight`, `mask` |
 | `semantic.focusRing` | 2px sólido `Stroke-Primary-Primary-600`, offset 2px (igual ao `:focus-visible` do DS) |
 | tipografia, espaçamento e raios dos campos | `Spacing-*`, `Corner-*`, `Body-*`, `Title-*`, `Weight-*` |
-| `components` | `button` (tamanhos, raio 12px, variantes outlined/text e severidades pelos fundos semânticos), `inputtext`, `breadcrumb`, `toast`, `dialog`, `confirmdialog`, `datatable`, `tabs`, `tooltip`, `tag`. Os demais componentes herdam do Aura + `semantic` |
+| `components` | `button`, `inputtext`, `select`, `checkbox`, `toggleswitch`, `breadcrumb`, `toast`, `dialog`, `confirmdialog`, `datatable`, `tabs`, `tooltip`, `tag`. Valores de tokens do PrimeVue sempre que existe token; o que o PrimeVue não expõe (altura fixa, sombra interna do outline, raio por tamanho, selo e degradê do Toast) vai em CSS gerado dos mesmos tokens (`css` de cada componente). Os demais componentes herdam do Aura + `semantic` |
 
-## 7. Componentes do DS sem equivalente direto no PrimeVue
+## 7. Toast com degradê e Holographic Gradients
+
+**Toast.** O Snackbar do DS tem um selo circular colorido por severidade e um degradê radial de fundo. O preset reproduz os dois no `Toast` do PrimeVue (selo `info`/`check_circle`/`warning`/`cancel`, degradê de 462 px a 12% de opacidade). As cores vêm de tokens próprios (`--p-ds-severity-*-icon` e `-tint`), claro e escuro.
+
+**Holographic Gradients.** É um fundo, não um componente do PrimeVue: importe o CSS e use o mesmo HTML do componente React.
+
+```ts
+import '@eduarda.camilo/design-system/primevue/holographic.css';
+```
+
+```vue
+<div class="holo holo--notebook">
+  <div v-for="scene in 4" :key="scene" :class="`holo__scene holo__scene--${scene}`" aria-hidden="true">
+    <span v-for="n in 6" :key="n" :class="`holo__blob holo__blob--${n}`" />
+  </div>
+  <div class="holo__content"><!-- conteúdo da página --></div>
+</div>
+```
+
+Classes: `holo--notebook | holo--tablet | holo--mobile | holo--mobile-360` (sem classe = desktop), `holo--static` (sem animação) e `holo--soft` (Overlay 100). As cores seguem a variante do preset: **padrão = Secondary Overlay 300** (100 no `soft`) e **Habilita = Overlay Info 300** (100 no `soft`), mais Primary Overlay 300/100 nas manchas primárias. O fundo usa a superfície do tema (`--p-content-background`).
+
+## 8. Componentes do DS sem equivalente direto no PrimeVue
 
 Levantamento pelos nomes e papéis dos componentes em `src/components/`. Classificação:
 
@@ -254,22 +278,33 @@ Levantamento pelos nomes e papéis dos componentes em `src/components/`. Classif
 
 A fidelidade visual dos equivalentes é do tema (cores, tipografia, raios, estados). Layout interno, tamanhos fixos e animações específicas do DS podem exigir ajustes por componente (`pt` ou CSS do app).
 
-## 8. Limitações conhecidas
+## 9. Paridade com o DS React e o que não dá para igualar
 
-- Os passos de cor que o Figma não define (ex.: `950` em Sucess, Warning, Danger e Info) são **derivados** por interpolação/escurecimento no preset, só para completar a escala do PrimeVue. Os valores do Figma nunca são alterados.
-- O `Toast` do DS indica a severidade com um selo colorido; no PrimeVue o ícone herda a cor do texto. Para o selo igual, use o slot `messageicon`.
-- Só PrimeVue 4 (modo estilizado). Em modo `unstyled` o preset não tem efeito.
-- A entrada `/primevue` é só ESM.
+`npm run test:parity` abre o DS React (`tests/parity/react`) e o app PrimeVue com o preset (`examples/vue-consumer/parity.html`) lado a lado em Chromium e compara estilos computados (altura, raio, padding, borda, fonte, tamanho, peso, linha, cor, fundo, sombra) de Button (lg/md/sm/xs, outline, subtle, desabilitado), InputText e Select (lg/md/sm, erro), Checkbox, Toggle, Tag, Breadcrumb, Tabs, Dialog × Modal, Toast × Snackbar (selo e degradê), DataTable × Table e Holographic Gradients, em 4 cenários: claro, escuro, Habilita claro e Habilita escuro. A lista de pares está em `tests/parity/pairs.mjs`. **Qualquer divergência falha a CI**; divergências aceitas têm que entrar em `tests/parity/known-divergences.mjs` com o motivo (hoje está vazio). Capturas lado a lado ficam em `artifacts/parity-*.png`.
 
-## 9. Como os arquivos são gerados
+O que **não** dá para igualar (ou não é medido):
+
+- **Só o estado de repouso é medido.** Hover, foco, ativo e desabilitado dos campos não são comparados (o botão desabilitado é). Os valores de hover/ativo vêm dos mesmos tokens, mas não há teste.
+- **Estrutura diferente, mesmo visual.** O DS desenha o contorno do outline, a divisória da tabela e o indicador da aba com sombra interna; o PrimeVue usa borda e um elemento de barra. O teste compara cor e espessura resultantes, não a técnica. O PrimeVue anima a barra da aba; o DS não.
+- **Tamanho `xs`.** O PrimeVue só tem `small` e `large`. O Button `xs` existe como classe `p-button-xs`; InputText e Select `xs` não foram criados.
+- **Dialog sem descrição.** O Modal do DS tem título e descrição no cabeçalho; o `Dialog` do PrimeVue só tem título (descrição fica a cargo do conteúdo/slot `header`). O foco inicial do PrimeVue vai para o botão de fechar e mostra o anel de foco (o DS foca o próprio modal).
+- **Ação do Snackbar.** O "Text Button" do Snackbar não existe no Toast do PrimeVue (use o slot `message`).
+- **DataTable × Table.** O Table do DS não tem cabeçalho nem ordenação; o `DataTable` tem. Só linhas e células são comparadas.
+- **Ícones.** Os trocados por CSS são os listados na seção 5.3; os demais dependem de slots. Se a fonte Material Symbols não carregar, o texto da ligadura aparece no lugar do ícone (use `icons: false` se o app não carregar a fonte).
+- **Passos de cor ausentes no Figma** (ex.: `950` em Sucess, Warning, Danger e Info) são derivados por interpolação/escurecimento só para completar a escala do PrimeVue; os valores do Figma nunca são alterados.
+- **Só PrimeVue 4 em modo estilizado.** Em modo `unstyled` o preset não tem efeito. A entrada `/primevue` é só ESM.
+- **Componentes não cobertos pelo teste** herdam do Aura + `semantic` e não têm garantia de paridade (veja a lista da seção 8).
+
+## 10. Como os arquivos são gerados
 
 ```
 variables/*.tokens.json   (export do Figma: fonte única)
    └─ build-tokens.js (Style Dictionary)       → dist/css, dist/json, dist/scss
         └─ scripts/build-token-entries.mjs      → dist/css/tokens.css, dist/json/tokens.json,
         │                                         src/primevue/tokens.generated.json
-        └─ scripts/build-primevue-icons.mjs     → dist/css/primevue-icons*.css  (de src/primevue/icon-map.json)
+        ├─ scripts/build-primevue-icons.mjs     → dist/css/primevue-icons*.css  (de src/primevue/icon-map.json)
+        └─ scripts/build-primevue-effects.mjs   → dist/css/primevue-holographic.css (de components/HolographicGradients)
 src/primevue/preset.ts + tokens.generated.json → lib/primevue.js (vite.primevue.config.ts)
 ```
 
-`npm run build:tokens` roda tudo isso. `src/primevue/tokens.generated.json` é versionado e a CI falha se estiver desatualizado. Testes: `npm run test:package:primevue` (exports, tokens, preset, mapa de ícones) e `npm run test:package:vue` (app Vue + PrimeVue em `examples/vue-consumer`, instalado do `.tgz`, com capturas em `artifacts/`).
+`npm run build:tokens` roda tudo isso. `src/primevue/tokens.generated.json` é versionado e a CI falha se estiver desatualizado. Testes: `npm run test:parity` (DS React × PrimeVue), `npm run test:package:primevue` (exports, tokens, preset, mapa de ícones) e `npm run test:package:vue` (app Vue + PrimeVue em `examples/vue-consumer`, instalado do `.tgz`, com capturas em `artifacts/`).

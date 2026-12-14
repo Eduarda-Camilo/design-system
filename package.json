@@ -623,6 +623,7 @@
     },
     "./primevue/icons.css": "./dist/css/primevue-icons.css",
     "./primevue/icons-compat.css": "./dist/css/primevue-icons-compat.css",
+    "./primevue/holographic.css": "./dist/css/primevue-holographic.css",
     "./tokens.json": "./dist/json/tokens.json",
     "./tokens/*": "./dist/css/*",
     "./tokens/json/*": "./dist/json/*",
@@ -699,7 +700,7 @@
     "@primeuix/themes": ">=1 <3"
   },
   "scripts": {
-    "build:tokens": "node build-tokens.js && node scripts/build-token-entries.mjs && node scripts/build-primevue-icons.mjs",
+    "build:tokens": "node build-tokens.js && node scripts/build-token-entries.mjs && node scripts/build-primevue-icons.mjs && node scripts/build-primevue-effects.mjs",
     "build:lib": "npm run package:prepare && vite build && vite build -c vite.primevue.config.ts && tsc -p tsconfig.build.json && node scripts/prepare-types.mjs && node scripts/build-component-css.mjs",
     "build": "npm run build:tokens && npm run build:lib && npm run build:layers",
     "dev": "vite",
@@ -733,6 +734,7 @@
     "release:publish": "node scripts/publish-packages.mjs",
     "docs:check": "tsc -p tsconfig.readmes.json",
     "test:package:primevue": "node --test tests/packaging/primevue.mjs",
+    "test:parity": "node tests/parity/parity.mjs",
     "test:package:vue": "node tests/packaging/vue-browser.mjs"
   },
   "keywords": [
