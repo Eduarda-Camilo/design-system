@@ -1,5 +1,4 @@
-// Gerado por scripts/build-token-entries.mjs a partir de variables/ e themes/tema-habilita.css. Não edite.
-export const tokens = {
+{
   "primitives": {
     "Primary": {
       "50": "#FFF6ED",
@@ -587,6 +586,4 @@ export const tokens = {
       "Shadow-Semantic-Overlay-Warning-Warning-Overlay-300": "#F976074d"
     }
   }
-} as const;
-
-export type DsTokens = typeof tokens;
+}

@@ -4,7 +4,7 @@
  *
  *   dist/css/tokens.css          -> "@eduarda.camilo/design-system/tokens" (todas as variáveis CSS num arquivo)
  *   dist/json/tokens.json        -> "@eduarda.camilo/design-system/tokens/json/tokens.json"
- *   src/primevue/tokens.generated.ts -> usado pelo preset de "@eduarda.camilo/design-system/primevue"
+ *   src/primevue/tokens.generated.json -> usado pelo preset de "@eduarda.camilo/design-system/primevue"
  *
  * Nada aqui define valores: tudo é lido de dist/css/*.css e themes/tema-habilita.css.
  * Rode `npm run build:tokens` (que chama este script) depois de reexportar variables/.
@@ -14,7 +14,7 @@ import { resolve } from 'node:path';
 import { projectRoot } from './library-entries.mjs';
 
 const OUT = process.env.DS_OUT ?? resolve(projectRoot, 'dist') + '/';
-const GENERATED_TS = process.env.DS_TS_OUT ?? resolve(projectRoot, 'src/primevue/tokens.generated.ts');
+const GENERATED_TS = process.env.DS_TS_OUT ?? resolve(projectRoot, 'src/primevue/tokens.generated.json');
 const read = (file) => readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 const css = (name) => read(resolve(OUT, 'css', name));
 
@@ -114,13 +114,11 @@ const json = {
 };
 writeFileSync(resolve(OUT, 'json/tokens.json'), JSON.stringify(json, null, 2) + '\n');
 
-// ---- src/primevue/tokens.generated.ts ----
-const ts =
-  '// Gerado por scripts/build-token-entries.mjs a partir de variables/ e themes/tema-habilita.css. Não edite.\n' +
-  `export const tokens = ${JSON.stringify(tokens, null, 2)} as const;\n\nexport type DsTokens = typeof tokens;\n`;
+// ---- src/primevue/tokens.generated.json ----
+const generated = JSON.stringify(tokens, null, 2) + '\n';
 mkdirSync(resolve(GENERATED_TS, '..'), { recursive: true });
-writeFileSync(GENERATED_TS, ts);
+writeFileSync(GENERATED_TS, generated);
 
 console.log(
-  `Entradas de tokens: ${Object.keys(light).length} semânticos, ${Object.keys(palettes).length} paletas, tokens.css, tokens.json e src/primevue/tokens.generated.ts`,
+  `Entradas de tokens: ${Object.keys(light).length} semânticos, ${Object.keys(palettes).length} paletas, tokens.css, tokens.json e src/primevue/tokens.generated.json`,
 );

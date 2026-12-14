@@ -267,9 +267,9 @@ A fidelidade visual dos equivalentes é do tema (cores, tipografia, raios, estad
 variables/*.tokens.json   (export do Figma: fonte única)
    └─ build-tokens.js (Style Dictionary)       → dist/css, dist/json, dist/scss
         └─ scripts/build-token-entries.mjs      → dist/css/tokens.css, dist/json/tokens.json,
-        │                                         src/primevue/tokens.generated.ts
+        │                                         src/primevue/tokens.generated.json
         └─ scripts/build-primevue-icons.mjs     → dist/css/primevue-icons*.css  (de src/primevue/icon-map.json)
-src/primevue/preset.ts + tokens.generated.ts   → lib/primevue.js (vite.primevue.config.ts)
+src/primevue/preset.ts + tokens.generated.json → lib/primevue.js (vite.primevue.config.ts)
 ```
 
-`npm run build:tokens` roda tudo isso. `src/primevue/tokens.generated.ts` é versionado e a CI falha se estiver desatualizado. Testes: `npm run test:package:primevue` (exports, tokens, preset, mapa de ícones) e `npm run test:package:vue` (app Vue + PrimeVue em `examples/vue-consumer`, instalado do `.tgz`, com capturas em `artifacts/`).
+`npm run build:tokens` roda tudo isso. `src/primevue/tokens.generated.json` é versionado e a CI falha se estiver desatualizado. Testes: `npm run test:package:primevue` (exports, tokens, preset, mapa de ícones) e `npm run test:package:vue` (app Vue + PrimeVue em `examples/vue-consumer`, instalado do `.tgz`, com capturas em `artifacts/`).

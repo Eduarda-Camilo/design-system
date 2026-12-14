@@ -28,7 +28,7 @@ jobs:
       - run: npm run docs:generate
       - run: npm run docs:check
       - run: npm run storybook:generate
-      - run: git diff --exit-code -- docs/componentes docs/TOKENS-GERADOS.md docs/API-CONSISTENCIA.md stories/generated src/primevue/tokens.generated.ts
+      - run: git diff --exit-code -- docs/componentes docs/TOKENS-GERADOS.md docs/API-CONSISTENCIA.md stories/generated src/primevue/tokens.generated.json
       - run: npm run storybook:build
       - run: npm run package:pack
       - uses: actions/cache@v6

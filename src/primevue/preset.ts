@@ -1,6 +1,8 @@
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
-import { tokens } from './tokens.generated';
+import generated from './tokens.generated.json';
+
+const tokens = generated;
 
 type Flat = Record<string, string>;
 export type DsVariant = 'default' | 'habilita';
@@ -23,8 +25,10 @@ const hex = (value: string) => {
 };
 const toHex = (rgb: number[]) =>
   '#' + rgb.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('').toUpperCase();
-const mix = (a: string, b: string, ratio: number) => {
-  const [x, y] = [hex(a), hex(b)];
+const BLACK = [0, 0, 0];
+const WHITE = [255, 255, 255];
+const mix = (a: string, b: string | number[], ratio: number) => {
+  const [x, y] = [hex(a), typeof b === 'string' ? hex(b) : b];
   return toHex(x.map((c, i) => c + (y[i] - c) * ratio));
 };
 
@@ -44,9 +48,9 @@ function scale(palette: Record<string, string>): Scale {
       const r = (n - Number(lower)) / (Number(upper) - Number(lower));
       out[step] = mix(palette[lower], palette[upper], r);
     } else if (lower) {
-      out[step] = mix(palette[lower], '#000000', 0.35); // fim da escala: escurece o último passo definido
+      out[step] = mix(palette[lower], BLACK, 0.35); // fim da escala: escurece o último passo definido
     } else {
-      out[step] = mix(palette[upper!], '#FFFFFF', 0.35);
+      out[step] = mix(palette[upper!], WHITE, 0.35);
     }
   }
   return out as Scale;
