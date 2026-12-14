@@ -8,6 +8,7 @@
   "exports": {
     "./styles.css": "./dist/styles.css",
     "./base.css": "./dist/base.css",
+    "./tema-habilita.css": "./dist/themes/tema-habilita.css",
     "./*/styles.css": "./dist/styles/*.css",
     "./package.json": "./package.json"
   }

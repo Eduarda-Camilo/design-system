@@ -602,6 +602,7 @@
     },
     "./styles.css": "./lib/styles.css",
     "./base.css": "./lib/base.css",
+    "./tema-habilita.css": "./lib/themes/tema-habilita.css",
     "./tokens/*": "./dist/css/*",
     "./tokens/json/*": "./dist/json/*",
     "./tokens/scss/*": "./dist/scss/*",

@@ -1,0 +1,173 @@
+/**
+ * Tema "habilita" para o Design System (gerado a partir dos tokens exportados do Figma).
+ *
+ * Uso: importe DEPOIS do CSS do pacote.
+ *   import '@eduarda.camilo/design-system/styles.css';
+ *   import './tema-habilita.css';
+ *
+ * Só contém o que mudou em relação ao tema padrão: primária e secundária trocam de lugar
+ * (primária = azul, secundária = laranja) e os overlays acompanham. Neutros e feedback continuam iguais.
+ * O tema padrão não é alterado: sem este arquivo, nada muda.
+ */
+
+/* ---------- 1. Primitivas ---------- */
+:root {
+  /* Color */
+  --Color-Primitives-Primary-50: #ECF9FF;
+  --Color-Primitives-Primary-100: #D1F1FF;
+  --Color-Primitives-Primary-200: #A8E1FD;
+  --Color-Primitives-Primary-300: #6CCBF8;
+  --Color-Primitives-Primary-400: #00A7E4;
+  --Color-Primitives-Primary-500: #007AC8;
+  --Color-Primitives-Primary-700: #123F7E;
+  --Color-Primitives-Primary-800: #0F2352;
+  --Color-Primitives-Primary-900: #091636;
+  --Color-Primitives-Primary-950: #050D22;
+  --Color-Primitives-Primary-600: #105DAE;
+  --Color-Primitives-Secondary-50: #FFF6ED;
+  --Color-Primitives-Secondary-100: #FEEAD6;
+  --Color-Primitives-Secondary-200: #FDD1AB;
+  --Color-Primitives-Secondary-300: #FBB076;
+  --Color-Primitives-Secondary-400: #F8833F;
+  --Color-Primitives-Secondary-500: #F5631A;
+  --Color-Primitives-Secondary-700: #BF340F;
+  --Color-Primitives-Secondary-800: #982B14;
+  --Color-Primitives-Secondary-900: #7A2614;
+  --Color-Primitives-Secondary-950: #421008;
+  --Color-Primitives-Secondary-600: #E84910;
+
+  /* Overlay */
+  --Overlay-Primary-50: #1641940d;
+  --Overlay-Primary-100: #1641941a;
+  --Overlay-Primary-200: #16419433;
+  --Overlay-Primary-300: #1641944d;
+  --Overlay-Primary-400: #16419466;
+  --Overlay-Primary-500: #16419480;
+  --Overlay-Primary-600: #16419499;
+  --Overlay-Primary-700: #164194b2;
+  --Overlay-Primary-800: #164194cc;
+  --Overlay-Primary-900: #164194e5;
+  --Overlay-Secondary-50: #E849100d;
+  --Overlay-Secondary-100: #E849101a;
+  --Overlay-Secondary-200: #E8491033;
+  --Overlay-Secondary-300: #E849104d;
+  --Overlay-Secondary-400: #E8491066;
+  --Overlay-Secondary-500: #E8491080;
+  --Overlay-Secondary-600: #E8491099;
+  --Overlay-Secondary-700: #E84910b2;
+  --Overlay-Secondary-800: #E84910cc;
+  --Overlay-Secondary-900: #E84910e5;
+}
+
+/* ---------- 2. Semânticos, tema claro ---------- */
+:root,
+[data-theme='light'] {
+  /* Brand */
+  --Brand-Text: #105DAE;
+
+  /* Background */
+  --Background-Primary-Primary-300: #6CCBF8;
+  --Background-Primary-Primary-500: #007AC8;
+  --Background-Primary-Primary-600: #105DAE;
+  --Background-Primary-Primary-700: #123F7E;
+  --Background-Primary-Primary-800: #0F2352;
+  --Background-Primary-Overlay-Primary-Overlay-50: #1641940d;
+  --Background-Primary-Overlay-Primary-Overlay-100: #1641941a;
+  --Background-Primary-Overlay-Primary-Overlay-300: #1641944d;
+  --Background-Primary-Overlay-Primary-Overlay-400: #16419466;
+  --Background-Secondary-Secondary-500: #007AC8;
+  --Background-Secondary-Overlay-Secondary-Overlay-50: #E849100d;
+  --Background-Secondary-Overlay-Secondary-Overlay-100: #E849101a;
+  --Background-Secondary-Overlay-Secondary-Overlay-400: #E8491066;
+  --Background-Secondary-Overlay-Secondary-Overlay-300: #E849104d;
+
+  /* Text */
+  --Text-Primary-Primary-600: #105DAE;
+  --Text-Primary-Primary-700: #123F7E;
+  --Text-Primary-Primary-750: #123F7E;
+  --Text-Primary-Primary-800: #0F2352;
+
+  /* Stroke */
+  --Stroke-Primary-Primary-100: #D1F1FF;
+  --Stroke-Primary-Primary-200: #A8E1FD;
+  --Stroke-Primary-Primary-400: #00A7E4;
+  --Stroke-Primary-Primary-600: #105DAE;
+  --Stroke-Primary-Primary-700: #123F7E;
+  --Stroke-Primary-Primary-800: #0F2352;
+
+  /* Icon */
+  --Icon-Primary-Primary-600: #105DAE;
+  --Icon-Primary-Primary-700: #123F7E;
+  --Icon-Primary-Primary-750: #123F7E;
+  --Icon-Primary-Primary-800: #0F2352;
+  --Icon-Secondary-Secondary-900: #105DAE;
+
+  /* Dashboard */
+  --Dashboard-Primary-Primary-200: #A8E1FD;
+  --Dashboard-Primary-Primary-300: #6CCBF8;
+  --Dashboard-Primary-Primary-400: #00A7E4;
+  --Dashboard-Primary-Primary-500: #007AC8;
+  --Dashboard-Primary-Primary-600: #105DAE;
+  --Dashboard-Primary-Primary-900: #091636;
+  --Dashboard-Primary-Overlay-Primary-Overlay-600: #16419499;
+
+  /* Shadow */
+  --Shadow-Primary-Overlay-Primary: #1641944d;
+  --Shadow-Secondary-Overlay-Secondary-Overlay-300: #E849104d;
+  --Shadow-Semantic-Overlay-Warning-Warning-Overlay-300: #F976074d;
+}
+
+/* ---------- 3. Semânticos, tema escuro ---------- */
+[data-theme='dark'] {
+  /* Background */
+  --Background-Primary-Primary-300: #6CCBF8;
+  --Background-Primary-Primary-500: #007AC8;
+  --Background-Primary-Primary-600: #105DAE;
+  --Background-Primary-Primary-700: #123F7E;
+  --Background-Primary-Primary-800: #0F2352;
+  --Background-Primary-Overlay-Primary-Overlay-50: #1641940d;
+  --Background-Primary-Overlay-Primary-Overlay-100: #1641941a;
+  --Background-Primary-Overlay-Primary-Overlay-300: #1641944d;
+  --Background-Primary-Overlay-Primary-Overlay-400: #16419466;
+  --Background-Secondary-Secondary-500: #007AC8;
+  --Background-Secondary-Overlay-Secondary-Overlay-50: #E849100d;
+  --Background-Secondary-Overlay-Secondary-Overlay-100: #E849101a;
+  --Background-Secondary-Overlay-Secondary-Overlay-400: #E8491066;
+  --Background-Secondary-Overlay-Secondary-Overlay-300: #E849104d;
+
+  /* Text */
+  --Text-Primary-Primary-750: #007AC8;
+
+  /* Stroke */
+  --Stroke-Primary-Primary-100: #091636;
+  --Stroke-Primary-Primary-200: #0F2352;
+  --Stroke-Primary-Primary-400: #00A7E4;
+  --Stroke-Primary-Primary-600: #105DAE;
+  --Stroke-Primary-Primary-700: #123F7E;
+  --Stroke-Primary-Primary-800: #0F2352;
+
+  /* Icon */
+  --Icon-Primary-Primary-750: #123F7E;
+  --Icon-Secondary-Secondary-900: #105DAE;
+
+  /* Dashboard */
+  --Dashboard-Primary-Primary-200: #A8E1FD;
+  --Dashboard-Primary-Primary-300: #6CCBF8;
+  --Dashboard-Primary-Primary-400: #00A7E4;
+  --Dashboard-Primary-Primary-500: #007AC8;
+  --Dashboard-Primary-Overlay-Primary-Overlay-600: #164194cc;
+
+  /* Shadow */
+  --Shadow-Primary-Overlay-Primary: #1641944d;
+  --Shadow-Secondary-Overlay-Secondary-Overlay-300: #E849104d;
+  --Shadow-Semantic-Overlay-Warning-Warning-Overlay-300: #F976074d;
+}
+
+/* ---------- 4. Holographic Gradients: usa Overlay Info 300 no lugar de Secondary Overlay 300 ---------- */
+/* O componente lê as cores por --holo-fill-sec (e --holo-fill-pri); basta redefini-las. Nenhuma edição no componente. */
+.holo {
+  --holo-fill-sec: var(--Overlay-Info-300);
+}
+.holo--soft {
+  --holo-fill-sec: var(--Overlay-Info-100); /* variante "soft" usa o passo 100 */
+}

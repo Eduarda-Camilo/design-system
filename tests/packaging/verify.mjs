@@ -79,3 +79,18 @@ test('CSS por componente inclui dependências e mantém a base compartilhada', (
   assert.ok(base.includes('Material Symbols Rounded') && base.includes('Open Sans'));
   assert.doesNotMatch(base, /@import\s|url\(["']?\.{1,2}\//);
 });
+
+test('tema opcional tema-habilita.css é publicado nos dois pacotes sem alterar o tema padrão', () => {
+  const dsCss = JSON.parse(readFileSync(resolve(projectRoot, 'packages/ds-css/package.json'), 'utf8'));
+  for (const [exportPath, manifest, root] of [
+    [pkg.exports['./tema-habilita.css'], pkg, projectRoot],
+    [dsCss.exports['./tema-habilita.css'], dsCss, resolve(projectRoot, 'packages/ds-css')],
+  ]) {
+    assert.ok(exportPath, `${manifest.name}: export ./tema-habilita.css`);
+    const theme = readFileSync(resolve(root, exportPath), 'utf8');
+    assert.match(theme, /--Color-Primitives-Primary-500: #007AC8/);
+    assert.match(theme, /--holo-fill-sec: var\(--Overlay-Info-300\)/);
+  }
+  const base = readFileSync(resolve(projectRoot, 'lib/styles.css'), 'utf8');
+  assert.doesNotMatch(base, /#007AC8/i, 'o CSS padrão não pode conter o azul do tema opcional');
+});

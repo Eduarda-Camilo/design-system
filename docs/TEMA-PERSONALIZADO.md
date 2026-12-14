@@ -114,3 +114,14 @@ import './tema-habilita.css'; // depois do CSS do pacote
 **Valores do JSON sem variável no pacote** (existem no Figma, mas o CSS atual não os gera, então nada a sobrescrever): primitivas `Color-Primitives-Áreas-Eixo-01..10` (300/400/500/700) e `Overlay-Áreas-Eixo-01..10` (50/400), e `Icon-Áreas-Eixo-01..10-900` nos dois temas. Não conferi esses valores com os de antes, porque não há variável para comparar; se o Area Icon usa outras variáveis, me avise os nomes.
 
 **Testado** num app Vite fora do projeto, com o `.tgz`: sem o tema, botão = rgb(191,52,15) (laranja); com o tema, rgb(18,63,126) (azul), claro e escuro; blobs do holográfico passam de Secondary Overlay 300 para Overlay Info 300, e a variante soft para Overlay Info 100; sem erros no console.
+
+### Usar o tema-habilita direto do pacote
+
+O tema também vai dentro dos pacotes npm, como import opcional (o tema laranja padrão continua igual sem ele):
+
+```tsx
+import '@eduarda.camilo/design-system/styles.css';
+import '@eduarda.camilo/design-system/tema-habilita.css'; // depois do CSS do pacote
+```
+
+Quem usa só CSS: `@eduarda.camilo/design-system-css/styles.css` e depois `@eduarda.camilo/design-system-css/tema-habilita.css`. O fonte fica em `themes/tema-habilita.css` no repositório.
