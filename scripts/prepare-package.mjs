@@ -41,7 +41,7 @@ Object.assign(pkg.scripts, {
   'test:package:browser': 'node tests/packaging/browser.mjs',
   'consumer:install': 'node scripts/install-consumer.mjs',
   'typecheck:tooling': 'tsc -p tsconfig.tooling.json',
-  'test:a11y': 'playwright test --config playwright.a11y.config.ts',
+  'test:a11y': 'playwright test tests/a11y.spec.ts tests/estrutura.spec.ts',
   'docs:generate': 'node scripts/generate-docs.mjs && node scripts/generate-component-readmes.mjs',
   'docs:check': 'tsc -p tsconfig.readmes.json',
   'storybook:generate': 'node scripts/generate-storybook.mjs',
@@ -50,9 +50,9 @@ Object.assign(pkg.scripts, {
   'storybook:verify': 'node scripts/verify-storybook.mjs',
   lint: 'node tools/quality/node_modules/eslint/bin/eslint.js .',
   'format:check':
-    'prettier --check "scripts/*.{mjs,mts}" "stories/catalog.tsx" ".storybook/**/*.{ts,tsx}" "examples/consumer/**/*.{ts,tsx,css,html,json}" "tests/packaging/*.{mjs,mts,cts,json}" "tests/a11y-*.spec.ts" "playground/a11y.*" "*.config.{ts,mjs}"',
+    'prettier --check "scripts/*.{mjs,mts}" "stories/catalog.tsx" ".storybook/**/*.{ts,tsx}" "examples/consumer/**/*.{ts,tsx,css,html,json}" "tests/packaging/*.{mjs,mts,cts,json}" "tests/a11y.spec.ts" "tests/estrutura.spec.ts" "*.config.{ts,mjs}"',
   format:
-    'prettier --write "scripts/*.{mjs,mts}" "stories/catalog.tsx" ".storybook/**/*.{ts,tsx}" "examples/consumer/**/*.{ts,tsx,css,html,json}" "tests/packaging/*.{mjs,mts,cts,json}" "tests/a11y-*.spec.ts" "playground/a11y.*" "*.config.{ts,mjs}"',
+    'prettier --write "scripts/*.{mjs,mts}" "stories/catalog.tsx" ".storybook/**/*.{ts,tsx}" "examples/consumer/**/*.{ts,tsx,css,html,json}" "tests/packaging/*.{mjs,mts,cts,json}" "tests/a11y.spec.ts" "tests/estrutura.spec.ts" "*.config.{ts,mjs}"',
   'size:check': 'node scripts/check-package-size.mjs',
   'strict:audit': 'node scripts/audit-strict.mjs',
   'package:pack': 'node scripts/pack-packages.mjs',
